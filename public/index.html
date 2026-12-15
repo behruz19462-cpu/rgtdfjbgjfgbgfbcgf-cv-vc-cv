@@ -217,6 +217,18 @@ async function orders(silent) {
     main(`<h2>🧾 Buyurtmalarim</h2>` + (l.length ? l.map(o => orderCard(o)).join('') : '<div class="empty">Hali buyurtma bermagansiz.<br>Menyudan tanlang va birinchi buyurtmangizni bering 🍽</div>'));
   } catch (e) { toast(e.message); }
 }
+function printReceipt(text) {
+  const url = '/print-receipt?text=' + encodeURIComponent(text || '');
+  window.open(url, '_blank');
+}
+function receiptPanel(o, canPrint = false) {
+  if (!o.receiptText) return '';
+  return `<details onclick="event.stopPropagation()" style="margin-top:10px;text-align:left">
+    <summary style="cursor:pointer;font-weight:700;color:var(--gd)">🧾 Ko'rish — chek #${o.id}</summary>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f7f3;color:#222;padding:10px;border-radius:8px;font:12px/1.45 monospace;margin:8px 0">${esc(o.receiptText)}</pre>
+    ${canPrint ? `<button class="btn2" onclick="event.stopPropagation();printReceipt(this.dataset.receipt)" data-receipt="${esc(o.receiptText)}">🖨 Chekni chiqarish</button>` : ''}
+  </details>`;
+}
 function orderCard(o, extra = '') {
   return `<div class="oc ${o.status}" onclick="openTrack(${o.id})"><div class="oh"><b>#${o.id}</b>${pill(o.status)}</div>${extra}
   <div class="ol">${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join(', ')}</div>
@@ -224,7 +236,7 @@ function orderCard(o, extra = '') {
   ${o.acceptedAt ? `<div class="om">🛵 Kuryer oldi: ${fd(o.acceptedAt)}</div>` : ''}
   ${o.deliveredAt ? `<div class="om">✅ Yetkazilgan: ${fd(o.deliveredAt)}</div>` : ''}
   ${o.cancelledAt ? `<div class="om">❌ Bekor qilingan: ${fd(o.cancelledAt)}</div>` : ''}
-  <div class="ot">${money(o.total)}</div></div>`;
+  <div class="ot">${money(o.total)}</div>${receiptPanel(o, S.mode === 'admin')}</div>`;
 }
 function about() {
   const c = S.cfg;
@@ -532,7 +544,7 @@ function renderTrk() {
   <div class="om">🕒 Berilgan: ${fd(o.createdAt)}</div>
   ${o.acceptedAt ? `<div class="om">🛵 Kuryer oldi: ${fd(o.acceptedAt)}</div>` : ''}
   ${o.deliveredAt ? `<div class="om">✅ Yetkazilgan: ${fd(o.deliveredAt)}</div>` : ''}
-  <div class="line"><span>Taomlar</span><span>${money(o.subtotal)}</span></div><div class="line"><span>Yetkazish</span><span>${money(o.delivery)}</span></div><div class="line t"><span>Jami</span><span>${money(o.total)}</span></div></div>${btns}`;
+  <div class="line"><span>Taomlar</span><span>${money(o.subtotal)}</span></div><div class="line"><span>Yetkazish</span><span>${money(o.delivery)}</span></div><div class="line t"><span>Jami</span><span>${money(o.total)}</span></div>${receiptPanel(o, r === 'admin')}</div>${btns}`;
   tickCar();
 }
 function cancelOrder(id) { ask('Buyurtmani bekor qilasizmi?', async () => { try { T.o = await api(`/orders/${id}/cancel`, 'POST'); renderTrk(); toast('Buyurtma bekor qilindi'); } catch (e) { toast(e.message); } }); }
