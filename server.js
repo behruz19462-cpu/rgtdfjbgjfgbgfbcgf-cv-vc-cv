@@ -14,7 +14,7 @@ const APP_URL = (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || '').r
 const ADMIN_IDS = (process.env.ADMIN_IDS || '').split(',').map(s => s.trim()).filter(Boolean);
 
 const CFG = {
-  name: process.env.CAFE_NAME || 'Green Cafe',
+  name: process.env.CAFE_NAME || 'Focus Pizza',
   lat: parseFloat(process.env.CAFE_LAT || '40.4965'),
   lng: parseFloat(process.env.CAFE_LNG || '72.3125'),
   address: process.env.CAFE_ADDRESS || '',
