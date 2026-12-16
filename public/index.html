@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Kafe</title>
+<title>Focus Pizza</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--f:#e8321e;--fd:#b81d12;--o:#ff7a1a;--fl:#fff1ec;--grad:linear-gradient(135deg,#ff7a1a 0%,#e8321e 55%,#c4161c 100%);--k:#0d0d0d;--k2:#1b1b1b;--bg:#f3f3f3;--mut:#6f6f6f;--ln:#e4e4e4;--r:14px}
+:root{--f:#e32636;--fd:#b51224;--o:#246bce;--fl:#eef4ff;--grad:linear-gradient(135deg,#246bce 0%,#174ea6 100%);--k:#101318;--k2:#202630;--bg:#f5f7fa;--mut:#687386;--ln:#e1e6ee;--r:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--k);overscroll-behavior:none}
 .ic{flex:none;vertical-align:middle}
@@ -169,10 +169,16 @@ const ic = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0
 const catIc = (c, s = 40) => { c = (c || '').toLowerCase(); return ic(c.includes('salqin') ? 'glass' : c.includes('issiq') ? 'cup' : c.includes('fast') ? 'burger' : c.includes('yengil') || c.includes('salat') ? 'leaf' : c.includes('shirin') ? 'cake' : 'menu', s); };
 
 async function api(p, m = 'GET', b) {
-  const r = await fetch('/api' + p, { method: m, headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' }, body: b ? JSON.stringify(b) : undefined });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) { if (j.code === 'phone2' && S.me) { S.me.phone2 = ''; setTimeout(phone2Form, 0); } const er = new Error(j.error || 'Xatolik'); er.code = j.code; throw er; }
-  return j;
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 18000);
+  try {
+    const r = await fetch('/api' + p, { method: m, cache: 'no-store', signal: controller.signal,
+      headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' },
+      body: b !== undefined ? JSON.stringify(b) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { if (j.code === 'phone2' && S.me) { S.me.phone2 = ''; setTimeout(phone2Form, 0); } const er = new Error(j.error || 'Xatolik'); er.code = j.code; throw er; }
+    return j;
+  } catch (e) { if (e.name === 'AbortError') throw new Error('Server javobi kechikyapti. Internetni tekshirib qayta urinib ko‘ring.'); throw e; }
+  finally { clearTimeout(timer); }
 }
 
 const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.parse(localStorage.getItem('cart') || '{}'), mode: 'customer', tab: 'home', q: '', cat: 'Barchasi', out: false, callOpen: null };
@@ -196,7 +202,7 @@ async function boot() {
   catch (e) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
   await loadMenu();
   setMode(S.mode);
-  setInterval(poll, 8000);
+  setInterval(poll, 15000);
 }
 async function loadMenu() { S.menu = await api('/menu'); }
 function modesFor() { return S.me.role === 'admin' ? ['admin', 'courier', 'customer'] : S.me.role === 'courier' ? ['courier', 'customer'] : ['customer']; }
@@ -225,7 +231,13 @@ async function savePhone2() {
   if (!p) return toast("Raqam noto'g'ri. Format: +998901234567");
   try { const r = await api('/me/phone2', 'POST', { phone2: p }); S.me.phone2 = r.phone2; toast('Saqlandi'); go(); } catch (e) { toast(e.message); }
 }
-function poll() { if ($('#sheet').classList.contains('open')) return; if (['orders', 'new', 'mine', 'anew'].includes(S.tab)) go(true); }
+let pollBusy = false;
+async function poll() {
+  if (pollBusy || !$('#main') || $('#sheet').classList.contains('open') || document.visibilityState === 'hidden') return;
+  if (!['orders','new','mine','anew'].includes(S.tab)) return;
+  pollBusy = true;
+  try { await Promise.resolve(go(true)); } finally { pollBusy = false; }
+}
 const main = h => { const m = $('#main'); if (m) m.innerHTML = h; };
 const loading = silent => { if (!silent) main('<div class="empty">Yuklanmoqda…</div>'); };
 
@@ -321,7 +333,46 @@ function about() {
   <button class="btn2" onclick="navTo(${c.lat},${c.lng})">${ic('nav', 18)} Yo'nalish olish</button></div></div>`);
   loadMaps().then(() => { const el = $('#amap'); if (!el) return; const m = newMap(el, c, 16); limitToZones(m); L.marker([c.lat, c.lng], { icon: cafeIcon() }).addTo(m); }).catch(() => { const el = $('#amap'); if (el) el.innerHTML = '<div class="nomap">Xarita yuklanmadi</div>'; });
 }
-const navTo = (lat, lng, p) => { const u = p === 'g' ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` : `https://yandex.com/maps/?rtext=~${lat},${lng}&rtt=auto`; tg && tg.openLink ? tg.openLink(u) : window.open(u, '_blank'); };
+async function navTo(lat, lng, p = 'y') {
+  if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lng))) return toast('Manzil koordinatasi topilmadi');
+  try {
+    const origin = await askLocation(true, 7000);
+    openRouteUrl(origin.lat, origin.lng, lat, lng, p);
+  } catch (e) { chooseNavOrigin(lat, lng, p); }
+}
+function openRouteUrl(olat, olng, lat, lng, p) {
+  const u = p === 'g'
+    ? `https://www.google.com/maps/dir/?api=1&origin=${olat},${olng}&destination=${lat},${lng}&travelmode=driving`
+    : `https://yandex.com/maps/?rtext=${olat},${olng}~${lat},${lng}&rtt=auto`;
+  try { if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank', 'noopener'); } catch(e) { window.location.href=u; }
+}
+function chooseNavOrigin(destLat, destLng, provider = 'y') {
+  const center = cafeLL();
+  sheet(`<h2>Qayerdasiz?</h2><div class="hint">GPS aniqlanmadi. Xaritaning ustiga bosib hozirgi joylashuvingizni belgilang.</div>
+    <div id="routeMap" class="map" style="height:360px"></div>
+    <div id="routeHint" class="hint">Xaritada boshlanish nuqtasini tanlang.</div>
+    <button id="routeGo" class="btn" disabled onclick="finishManualRoute(${destLat},${destLng},'${provider}')">Navigatsiyani boshlash</button>`);
+  loadMaps().then(() => {
+    const el = $('#routeMap'); if (!el) return;
+    const m = newMap(el, center, 14);
+    L.marker([destLat,destLng],{icon:pinIcon()}).addTo(m).bindTooltip('Manzil');
+    let marker = null, chosen = null;
+    m.on('click', e => {
+      chosen = {lat:e.latlng.lat,lng:e.latlng.lng};
+      if (!marker) marker = L.marker(e.latlng,{icon:carIcon()}).addTo(m); else marker.setLatLng(e.latlng);
+      window.__manualRouteOrigin = chosen;
+      $('#routeGo').disabled = false;
+      $('#routeHint').textContent = 'Boshlanish nuqtasi belgilandi.';
+    });
+  }).catch(() => { const el=$('#routeMap'); if(el) el.innerHTML='<div class="nomap">Xarita yuklanmadi. GPS ruxsatini yoqing.</div>'; });
+}
+function finishManualRoute(lat,lng,p) {
+  const o = window.__manualRouteOrigin;
+  if (!o) return toast('Avval xaritada joylashuvingizni belgilang');
+  openRouteUrl(o.lat,o.lng,lat,lng,p);
+  window.__manualRouteOrigin = null;
+  closeSheet();
+}
 
 /* ---------------- XARITA (OpenStreetMap + Leaflet) ---------------- */
 let mapsP = null;
@@ -351,7 +402,7 @@ function newMap(el, c, z = 14) {
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' });
   L.control.layers({ 'Xarita': osm, "Sun'iy yo'ldosh": sat }, null, { position: 'topright', collapsed: true }).addTo(m);
   m.attributionControl.setPrefix(false);
-  setTimeout(() => m.invalidateSize(), 250);
+  setTimeout(() => m.invalidateSize({ pan:false }), 350);
   return m;
 }
 /* ---- Yetkazib berish hududlari ---- */
@@ -404,30 +455,45 @@ function limitToZones(m) {
 }
 
 /* ---- Aniq joylashuv (GPS): Telegram + brauzer, eng aniqini tanlaydi ---- */
-function askLocation(silent, ms = 9000) {
+function askLocation(silent, ms = 12000) {
   const LM = tg && tg.LocationManager;
   const viaLM = () => new Promise((res, rej) => {
-    if (!LM) return rej();
-    LM.init(() => { if (!LM.isLocationAvailable) return rej(); LM.getLocation(d => d && typeof d.latitude === 'number' ? res({ lat: d.latitude, lng: d.longitude, acc: d.horizontal_accuracy }) : rej()); });
+    if (!LM || typeof LM.init !== 'function') return rej(new Error('Telegram GPS mavjud emas'));
+    let settled = false;
+    const timer = setTimeout(() => { if (!settled) { settled = true; rej(new Error('GPS javobi kelmadi')); } }, ms);
+    try { LM.init(() => {
+      if (settled) return;
+      if (!LM.isLocationAvailable) { settled = true; clearTimeout(timer); return rej(new Error('Telegram joylashuv ruxsati yo‘q')); }
+      LM.getLocation(d => {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        d && Number.isFinite(d.latitude) && Number.isFinite(d.longitude)
+          ? res({ lat: d.latitude, lng: d.longitude, acc: d.horizontal_accuracy || null })
+          : rej(new Error('Joylashuv aniqlanmadi'));
+      });
+    }); } catch (e) { settled = true; clearTimeout(timer); rej(e); }
   });
   const viaWeb = () => new Promise((res, rej) => {
-    if (!navigator.geolocation) return rej();
-    let best = null, id, done = false, tm;
-    const fin = () => { if (done) return; done = true; navigator.geolocation.clearWatch(id); clearTimeout(tm); best ? res(best) : rej(); };
-    tm = setTimeout(fin, ms);
-    id = navigator.geolocation.watchPosition(p => { const c = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; if (!best || c.acc < best.acc) best = c; if (c.acc <= 25) fin(); }, () => fin(), { enableHighAccuracy: true, maximumAge: 0, timeout: ms });
+    if (!navigator.geolocation) return rej(new Error('Brauzer GPS ni qo‘llamaydi'));
+    navigator.geolocation.getCurrentPosition(
+      p => res({ lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy }),
+      e => rej(new Error(e.code === 1 ? 'Joylashuvga ruxsat berilmadi' : e.code === 2 ? 'Joylashuv aniqlanmadi' : 'GPS javobi kechikdi')),
+      { enableHighAccuracy:true, maximumAge:0, timeout:ms });
   });
-  return viaLM().then(l => (l.acc && l.acc > 80) ? viaWeb().then(w => (w.acc < l.acc ? w : l)).catch(() => l) : l)
-    .catch(() => viaWeb()).catch(e => { if (!silent) locHelp(); throw e; });
+  return viaLM().catch(() => viaWeb()).then(l => {
+    if (!Number.isFinite(l.lat) || !Number.isFinite(l.lng) || Math.abs(l.lat)>90 || Math.abs(l.lng)>180) throw new Error('GPS koordinatasi noto‘g‘ri');
+    return l;
+  }).catch(e => { if (!silent) { locHelp(); toast(e.message); } throw e; });
 }
 function locHelp() {
   const LM = tg && tg.LocationManager;
-  const msg = "Aniq joylashuv uchun:\n1) Telefoningizda GPS (Joylashuv) ni yoqing\n2) Telegram'ga joylashuvga ruxsat bering";
+  const msg = "Joylashuvni aniqlab bo‘lmadi. Telefon GPS ni yoqing va Telegram/brauzerga joylashuv ruxsatini bering. GPS ishlamasa, xaritada joriy joyingizni qo‘lda belgilang.";
   if (LM && tg.showPopup) {
-    try { tg.showPopup({ title: 'Joylashuv kerak', message: msg, buttons: [{ id: 'set', type: 'default', text: 'Sozlamalarni ochish' }, { type: 'cancel' }] }, id => { if (id === 'set') LM.openSettings(); }); return; } catch (e) {}
+    try { tg.showPopup({ title:'Joylashuv aniqlanmadi', message:msg, buttons:[{id:'set',type:'default',text:'Sozlamalarni ochish'},{type:'cancel'}] }, id => { if(id==='set' && LM.openSettings) LM.openSettings(); }); return; } catch(e) {}
   }
-  toast("Telefonda GPS ni yoqing va Telegram'ga joylashuv ruxsatini bering");
+  toast('Joylashuv aniqlanmadi. GPS ruxsatini yoqing yoki mapdan joylashuvingizni belgilang.');
 }
+
 async function revGeo(lat, lng) {
   try {
     const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=${lat}&lon=${lng}&accept-language=uz`);
@@ -524,7 +590,11 @@ function myLoc() {
     if (PM.map) { PM.map.setView([l.lat, l.lng], 18); if (PM.acc) PM.acc.remove(); if (l.acc) PM.acc = L.circle([l.lat, l.lng], { radius: l.acc, color: '#e8321e', weight: 1, fillOpacity: .08, interactive: false }).addTo(PM.map); }
     setB(l.lat, l.lng);
     if (l.acc) toast('Aniqlik: ±' + Math.round(l.acc) + ' m');
-  }).catch(() => {});
+  }).catch(() => {
+    const h = $('#hint');
+    if (h) h.innerHTML = '<b>Joylashuv aniqlanmadi.</b> Iltimos, xaritani bosib yoki belgini surib manzilingizni qo‘lda belgilang.';
+    toast('GPS ishlamadi — mapdan joylashuvingizni belgilang');
+  });
 }
 async function placeOrder() {
   const b = $('#confirm'); b.disabled = true;
@@ -584,6 +654,7 @@ function renderTrk() {
     if (o.status === 'new' && !o.handedAt) btns += `<button class="btn" onclick="handoff(${o.id})">${ic('box', 18)} Kuryerga topshirish</button>`;
     if (o.status === 'new' && o.handedAt) btns += `<div class="hint" style="margin-top:8px">Kuryerlarga yuborilgan. Kuryer qabul qilishini kuting.</div>`;
     if (['new', 'accepted'].includes(o.status)) btns += `<button class="btn red" onclick="cancelOrder(${o.id})">Buyurtmani bekor qilish</button>`;
+    btns += `<button class="btn2 red" onclick="delOrder(${o.id})">${ic('trash', 18)} Buyurtmani bazadan o'chirish</button>`;
   }
   $('#trk').innerHTML = `<div class="stb">${ic(STI[k], 24)}<span>${label}</span></div>${courierBox(o)}
   <div class="oc ${k}"><div class="oh"><b>Holat</b>${pill(o)}</div>
@@ -612,14 +683,24 @@ function handoff(id) {
     catch (e) { toast(e.message); }
   });
 }
+function delOrder(id) {
+  ask(`Buyurtma #${id} butunlay o'chirilsinmi?`, async () => {
+    try { await api('/admin/orders/' + id, 'DELETE'); if (T && T.id === id) closeSheet(); toast("Buyurtma o'chirildi"); go(true); }
+    catch (e) { toast(e.message); }
+  });
+}
 
 /* ---------------- KURYER ---------------- */
 let geoT = null;
 const zoneBanner = () => S.out ? `<div class="outb">${ic('warn', 22)}<div><b>Siz hududdan tashqaridasiz</b><small>Yetkazib berish hududlari: ${esc(zoneNames())}</small></div></div>` : '';
 function setOut(v) { S.out = v; const z = $('#zb'); if (z) z.innerHTML = zoneBanner(); }
 const checkZone = () => askLocation(true).then(l => { setOut(!inZone(l.lat, l.lng)); return l; }).catch(() => {});
-function courierNav(lat, lng, p) {
-  askLocation(true, 4000).then(l => { if (!inZone(l.lat, l.lng)) { setOut(true); toast('Siz hududdan tashqaridasiz'); } navTo(lat, lng, p); }).catch(() => navTo(lat, lng, p));
+async function courierNav(lat, lng, p) {
+  try {
+    const l = await askLocation(false, 10000);
+    if (!inZone(l.lat,l.lng)) { setOut(true); toast('Siz yetkazib berish hududidan tashqaridasiz'); }
+    openRouteUrl(l.lat,l.lng,lat,lng,p);
+  } catch(e) { chooseNavOrigin(lat,lng,p); }
 }
 let geoBusy = false;
 function ensureGeo(on) {
@@ -652,7 +733,7 @@ async function cHist(silent) {
 }
 
 /* ---------------- ADMIN ---------------- */
-const admCard = o => orderCard(o, `<div class="om">${esc(o.userName)} · ${esc(o.phone)}${o.courierName ? ` · Kuryer: ${esc(o.courierName)}` : ''}</div>`);
+const admCard = o => orderCard(o, `<div class="om">${esc(o.userName)} · ${esc(o.phone)}${o.courierName ? ` · Kuryer: ${esc(o.courierName)}` : ''}</div><button class="sm red" style="margin-top:8px" onclick="event.stopPropagation();delOrder(${o.id})">${ic('trash', 15)} Buyurtmani o'chirish</button>`);
 async function aNew(silent) {
   loading(silent);
   try {
@@ -684,6 +765,7 @@ function prodForm(id) {
   <img id="pv" class="prev" src="${esc(p.image)}" style="${p.image ? '' : 'display:none'}">
   <label>Rasm</label><input type="file" id="pf" accept="image/*" onchange="upImg(this)">
   <input id="pim" type="hidden" value="${esc(p.image)}">
+  ${id && p.image ? `<button class="sm red" type="button" onclick="clearProdImage(${id})">${ic('trash', 15)} Rasmni o'chirish</button>` : ''}
   <label>Nomi</label><input id="pn" value="${esc(p.name)}" placeholder="Masalan: Lavash">
   <label>Turi (tanlang yoki yangisini yozing)</label><input id="pc" list="cl" value="${esc(p.category)}" placeholder="Salqin ichimlik, Fastfood…"><datalist id="cl">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
   <div class="row"><div style="flex:1"><label>Narxi (so'm)</label><input id="pp" type="number" inputmode="numeric" value="${esc(p.price)}"></div><div style="flex:1"><label>Chegirma %</label><input id="pd" type="number" inputmode="numeric" value="${esc(p.discount || 0)}"></div></div>
@@ -704,7 +786,8 @@ async function saveProd(id) {
   const b = { name: $('#pn').value, category: $('#pc').value, price: $('#pp').value, discount: $('#pd').value, description: $('#pds').value, image: $('#pim').value };
   try { await api(id ? '/admin/products/' + id : '/admin/products', id ? 'PUT' : 'POST', b); await loadMenu(); closeSheet(); toast('Saqlandi'); aProd(); } catch (e) { toast(e.message); }
 }
-function delProd(id) { ask("Mahsulot o'chirilsinmi?", async () => { try { await api('/admin/products/' + id, 'DELETE'); aProd(); } catch (e) { toast(e.message); } }); }
+function delProd(id) { ask("Mahsulot o'chirilsinmi? Uning rasmi va aksiyasi ham o'chadi.", async () => { try { await api('/admin/products/' + id, 'DELETE'); aProd(); } catch (e) { toast(e.message); } }); }
+async function clearProdImage(id) { ask("Mahsulot rasmi butunlay o'chirilsinmi?", async () => { try { await api('/admin/products/' + id + '/image', 'DELETE'); $('#pim').value = ''; const pv = $('#pv'); if (pv) { pv.src = ''; pv.style.display = 'none'; } toast("Rasm o'chirildi"); aProd(); } catch (e) { toast(e.message); } }); }
 
 async function aPromo() {
   await loadMenu();
