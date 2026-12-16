@@ -55,18 +55,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--f)}
 .qty button{width:30px;height:32px;border:0;background:none;font-size:20px;color:var(--f);font-weight:700}
 .qty span{min-width:18px;text-align:center;font-weight:700;font-size:14px}
 .oc{background:#fff;border-radius:var(--r);padding:12px;margin-bottom:10px;border:1px solid var(--ln);border-left:5px solid var(--f)}
-.oc.cancelled{border-left-color:#c8c8c8;opacity:.8}.oc.new{border-left-color:var(--k)}.oc.delivered{border-left-color:var(--k)}.oc.prep{border-left-color:var(--o)}
+.oc.cancelled{border-left-color:#c8c8c8;opacity:.8}.oc.new{border-left-color:var(--k)}.oc.delivered{border-left-color:var(--k)}.oc.prep,.oc.sent{border-left-color:var(--o)}
 .oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .ol{font-size:13.5px;margin:4px 0}.om{font-size:12px;color:var(--mut);margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .om a{color:var(--fd);font-weight:700}
 .ot{font-weight:800;margin-top:6px}
 .pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:12px;background:#eee;color:#444}
-.pill.new{background:var(--k);color:var(--o)}.pill.prep{background:#fff0e0;color:#b45309}.pill.way{background:var(--grad);color:#fff}.pill.delivered{background:var(--k);color:#fff}.pill.cancelled{background:#eee;color:#777}
+.pill.new{background:var(--k);color:var(--o)}.pill.sent{background:#fff0e0;color:#b45309}.pill.prep{background:#fff0e0;color:#b45309}.pill.way{background:var(--grad);color:#fff}.pill.delivered{background:var(--k);color:#fff}.pill.cancelled{background:#eee;color:#777}
 .stl{display:flex;align-items:center;gap:8px;margin:8px 0 4px;padding:9px 11px;border-radius:10px;font-weight:700;font-size:13.5px;background:#f4f4f4;color:var(--k)}
 .stl.prep{background:#fff0e0;color:#b45309}.stl.way{background:var(--grad);color:#fff}.stl.delivered{background:var(--k);color:#fff}.stl.cancelled{color:#777}
 .cbox{margin:6px 0 2px;background:var(--k);color:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid var(--f)}
 .cb1{display:flex;align-items:center;gap:10px}.cb1 small{display:block;color:#a8a8a8;font-size:11px}.cb1 b{font-size:14px}
-.cb1 .cph{margin-left:auto;color:var(--o);font-weight:800;font-size:14px;text-decoration:underline}
+.phs{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.phs .cph{color:var(--o);font-weight:800;font-size:14px;text-decoration:underline}
 .callbtn{display:none;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:var(--grad);color:#fff!important;text-decoration:none;font-weight:800;border-radius:10px;padding:12px}
 .cbox.open .callbtn{display:flex}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
@@ -106,7 +106,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--f)}
 .ur{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;border:1px solid var(--ln)}
 .ur small{color:var(--mut);display:block}.ur select{width:auto;margin:0;padding:6px 8px;font-size:13px}
 .prev{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px}
-.leaflet-tile-pane{filter:grayscale(1) contrast(.95) brightness(1.04)}
+.osm-gray{filter:grayscale(.8) contrast(.95) brightness(1.04)}
+.leaflet-control-layers{border-radius:10px!important;border:2px solid #0d0d0d!important}
 .leaflet-container{font-family:inherit}
 .zlabel{background:#0d0d0d;color:#ff7a1a;border:0;font-weight:700;font-size:11px;box-shadow:none;padding:2px 7px}
 .zlabel:before{display:none}
@@ -170,7 +171,7 @@ const catIc = (c, s = 40) => { c = (c || '').toLowerCase(); return ic(c.includes
 async function api(p, m = 'GET', b) {
   const r = await fetch('/api' + p, { method: m, headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' }, body: b ? JSON.stringify(b) : undefined });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Xatolik');
+  if (!r.ok) { if (j.code === 'phone2' && S.me) { S.me.phone2 = ''; setTimeout(phone2Form, 0); } const er = new Error(j.error || 'Xatolik'); er.code = j.code; throw er; }
   return j;
 }
 
@@ -178,16 +179,16 @@ const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.pa
 const TABS = {
   customer: [['home', 'menu', 'Asosiy'], ['orders', 'receipt', 'Buyurtmalar'], ['about', 'info', 'Biz haqimizda'], ['promos', 'flame', 'Aksiyalar']],
   courier: [['new', 'inbox', 'Yangi'], ['mine', 'bike', 'Faol'], ['hist', 'chart', 'Tarix']],
-  admin: [['aorders', 'receipt', 'Buyurtma'], ['aprod', 'menu', 'Menyu'], ['apromo', 'flame', 'Aksiya'], ['ausers', 'users', 'Xodim'], ['aset', 'sliders', 'Kafe']]
+  admin: [['anew', 'inbox', 'Yangi'], ['ahist', 'chart', 'Tarix'], ['aprod', 'menu', 'Menyu'], ['apromo', 'flame', 'Aksiya'], ['ausers', 'users', 'Xodim'], ['aset', 'sliders', 'Kafe']]
 };
-const VIEWS = { home, orders, about, promos, new: cNew, mine: cMine, hist: cHist, aorders: aOrders, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
+const VIEWS = { home, orders, about, promos, new: cNew, mine: cMine, hist: cHist, anew: aNew, ahist: aHist, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
 const MODE_NAMES = { admin: 'Admin', courier: 'Kuryer', customer: 'Mijoz' };
 
 /* ---- buyurtma holatlari ---- */
-const ST = { new: 'Yangi', prep: 'Tayyorlanmoqda', way: 'Yetkazilmoqda', delivered: 'Yetkazildi', cancelled: 'Bekor qilindi' };
+const ST = { new: 'Yangi', sent: 'Kuryer kutilmoqda', prep: 'Tayyorlanmoqda', way: 'Yetkazilmoqda', delivered: 'Yetkazildi', cancelled: 'Bekor qilindi' };
 const MSG = { prep: 'Buyurtmangiz tayyorlanmoqda', way: 'Buyurtmangiz yetkazilmoqda', delivered: 'Buyurtmangiz yetkazildi', cancelled: 'Buyurtma bekor qilingan' };
-const STI = { new: 'inbox', prep: 'chef', way: 'bike', delivered: 'check', cancelled: 'x' };
-const stKey = o => o.status === 'cancelled' || o.status === 'delivered' ? o.status : o.status === 'accepted' ? (o.handedAt ? 'way' : 'prep') : (S.mode === 'customer' ? 'prep' : 'new');
+const STI = { new: 'inbox', sent: 'clock', prep: 'chef', way: 'bike', delivered: 'check', cancelled: 'x' };
+const stKey = o => o.status === 'cancelled' || o.status === 'delivered' ? o.status : o.status === 'accepted' ? 'way' : S.mode === 'customer' ? 'prep' : (S.mode === 'admin' && o.handedAt ? 'sent' : 'new');
 const pill = o => { const k = stKey(o); return `<span class="pill ${k}">${ST[k]}</span>`; };
 
 async function boot() {
@@ -199,7 +200,7 @@ async function boot() {
 }
 async function loadMenu() { S.menu = await api('/menu'); }
 function modesFor() { return S.me.role === 'admin' ? ['admin', 'courier', 'customer'] : S.me.role === 'courier' ? ['courier', 'customer'] : ['customer']; }
-function setMode(m) { S.mode = m; S.tab = TABS[m][0][0]; shell(); go(); if (m !== 'courier') ensureGeo(false); }
+function setMode(m) { S.mode = m; S.tab = TABS[m][0][0]; shell(); go(); if (m !== 'courier') ensureGeo(false); else api('/courier/orders?type=mine').then(l => ensureGeo(l.length > 0)).catch(() => {}); }
 function setTab(t) { S.tab = t; shell(); go(); }
 function shell() {
   const modes = modesFor();
@@ -208,8 +209,23 @@ function shell() {
   <main id="main"></main><div id="cartbar"></div>
   <nav>${TABS[S.mode].map(([k, i, n]) => `<button class="${k === S.tab ? 'on' : ''}" onclick="setTab('${k}')"><span>${ic(i, 22)}</span>${n}</button>`).join('')}</nav>`;
 }
-function go(silent) { (VIEWS[S.tab])(silent); cartBar(); }
-function poll() { if ($('#sheet').classList.contains('open')) return; if (['orders', 'new', 'mine', 'aorders'].includes(S.tab)) go(true); }
+function go(silent) {
+  if (S.mode === 'courier' && S.me.role === 'courier' && !S.me.phone2) { phone2Form(); cartBar(); return; }
+  (VIEWS[S.tab])(silent); cartBar();
+}
+function phone2Form() {
+  main(`<h2>Qo'shimcha raqam</h2><div class="stb">${ic('phone', 24)}<span>Telegram raqamingiz: ${esc(S.me.phone || '')}</span></div>
+  <div class="hint">Kuryer sifatida ishlash uchun qo'shimcha telefon raqam kiritish majburiy. Buyurtmani olganingizdan keyin mijozga ikkala raqam ko'rinadi.</div>
+  <input id="p2" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" value="+998">
+  <button class="btn" onclick="savePhone2()">Saqlash</button>`);
+}
+async function savePhone2() {
+  const d = ($('#p2').value || '').replace(/\D/g, '');
+  const p = d.length === 9 ? '+998' + d : d.length === 12 && d.startsWith('998') ? '+' + d : '';
+  if (!p) return toast("Raqam noto'g'ri. Format: +998901234567");
+  try { const r = await api('/me/phone2', 'POST', { phone2: p }); S.me.phone2 = r.phone2; toast('Saqlandi'); go(); } catch (e) { toast(e.message); }
+}
+function poll() { if ($('#sheet').classList.contains('open')) return; if (['orders', 'new', 'mine', 'anew'].includes(S.tab)) go(true); }
 const main = h => { const m = $('#main'); if (m) m.innerHTML = h; };
 const loading = silent => { if (!silent) main('<div class="empty">Yuklanmoqda…</div>'); };
 
@@ -275,15 +291,17 @@ function receiptPanel(o, canPrint = false) {
 }
 /* Kuryer: telefon raqami; bosilganda "Qo'ng'iroq qilish" tugmasi chiqadi */
 function courierBox(o) {
-  if (S.mode !== 'customer' || o.status !== 'accepted' || !o.handedAt || !o.courierPhone) return '';
+  if (S.mode !== 'customer' || o.status !== 'accepted' || !o.courierPhone) return '';
+  const ph = [o.courierPhone, o.courierPhone2].filter(Boolean);
   return `<div class="cbox ${S.callOpen === o.id ? 'open' : ''}" onclick="event.stopPropagation();toggleCall(${o.id},this)">
-    <div class="cb1">${ic('bike', 22)}<div><small>Kuryer</small><b>${esc(o.courierName || 'Kuryer')}</b></div><span class="cph">${esc(o.courierPhone)}</span></div>
-    <a class="callbtn" href="tel:${esc(o.courierPhone)}" onclick="event.stopPropagation()">${ic('phone', 18)} Qo'ng'iroq qilish</a></div>`;
+    <div class="cb1">${ic('bike', 22)}<div><small>Kuryer</small><b>${esc(o.courierName || 'Kuryer')}</b></div></div>
+    <div class="phs">${ph.map(p => `<span class="cph">${esc(p)}</span>`).join('')}</div>
+    ${ph.map(p => `<a class="callbtn" href="tel:${esc(p)}" onclick="event.stopPropagation()">${ic('phone', 18)} Qo'ng'iroq qilish: ${esc(p)}</a>`).join('')}</div>`;
 }
 function toggleCall(id, el) { S.callOpen = S.callOpen === id ? null : id; el.classList.toggle('open', S.callOpen === id); }
 function orderCard(o, extra = '') {
   const k = stKey(o);
-  const handBtn = S.mode === 'admin' && o.status === 'accepted' && !o.handedAt ? `<button class="sm fire" onclick="event.stopPropagation();handoff(${o.id})">${ic('box', 15)} Kuryerga topshirish</button>` : '';
+  const handBtn = S.mode === 'admin' && o.status === 'new' && !o.handedAt ? `<button class="sm fire" onclick="event.stopPropagation();handoff(${o.id})">${ic('box', 15)} Kuryerga topshirish</button>` : '';
   return `<div class="oc ${k}" onclick="openTrack(${o.id})"><div class="oh"><b>#${o.id}</b>${pill(o)}</div>${extra}
   ${S.mode === 'customer' ? `<div class="stl ${k}">${ic(STI[k], 18)}<span>${MSG[k]}</span></div>` : ''}${courierBox(o)}
   <div class="ol">${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join(', ')}</div>
@@ -303,7 +321,7 @@ function about() {
   <button class="btn2" onclick="navTo(${c.lat},${c.lng})">${ic('nav', 18)} Yo'nalish olish</button></div></div>`);
   loadMaps().then(() => { const el = $('#amap'); if (!el) return; const m = newMap(el, c, 16); limitToZones(m); L.marker([c.lat, c.lng], { icon: cafeIcon() }).addTo(m); }).catch(() => { const el = $('#amap'); if (el) el.innerHTML = '<div class="nomap">Xarita yuklanmadi</div>'; });
 }
-const navTo = (lat, lng) => { const u = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`; tg && tg.openLink ? tg.openLink(u) : window.open(u, '_blank'); };
+const navTo = (lat, lng, p) => { const u = p === 'g' ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` : `https://yandex.com/maps/?rtext=~${lat},${lng}&rtt=auto`; tg && tg.openLink ? tg.openLink(u) : window.open(u, '_blank'); };
 
 /* ---------------- XARITA (OpenStreetMap + Leaflet) ---------------- */
 let mapsP = null;
@@ -329,7 +347,9 @@ const pinIcon = () => L.divIcon({ className: '', html: pinSvg, iconSize: [40, 48
 const cafeLL = () => ({ lat: S.cfg.lat, lng: S.cfg.lng });
 function newMap(el, c, z = 14) {
   const m = L.map(el, { zoomControl: true, attributionControl: true, zoomAnimation: false }).setView([c.lat, c.lng], z);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
+  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'osm-gray', attribution: '© OpenStreetMap' }).addTo(m);
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' });
+  L.control.layers({ 'Xarita': osm, "Sun'iy yo'ldosh": sat }, null, { position: 'topright', collapsed: true }).addTo(m);
   m.attributionControl.setPrefix(false);
   setTimeout(() => m.invalidateSize(), 250);
   return m;
@@ -383,20 +403,22 @@ function limitToZones(m) {
   m.setMaxBounds(bd.pad(0.2)); m.setMinZoom(11);
 }
 
-/* ---- Aniq joylashuv (GPS): Telegram LocationManager ---- */
-function askLocation(silent) {
-  return new Promise((res, rej) => {
-    const LM = tg && tg.LocationManager;
-    const fallback = () => {
-      if (!navigator.geolocation) return rej(new Error('na'));
-      navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }), () => rej(new Error('denied')), { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
-    };
-    if (!LM) return fallback();
-    LM.init(() => {
-      if (!LM.isLocationAvailable) return fallback();
-      LM.getLocation(d => { if (d && typeof d.latitude === 'number') res({ lat: d.latitude, lng: d.longitude, acc: d.horizontal_accuracy }); else rej(new Error('denied')); });
-    });
-  }).catch(e => { if (!silent) locHelp(); throw e; });
+/* ---- Aniq joylashuv (GPS): Telegram + brauzer, eng aniqini tanlaydi ---- */
+function askLocation(silent, ms = 9000) {
+  const LM = tg && tg.LocationManager;
+  const viaLM = () => new Promise((res, rej) => {
+    if (!LM) return rej();
+    LM.init(() => { if (!LM.isLocationAvailable) return rej(); LM.getLocation(d => d && typeof d.latitude === 'number' ? res({ lat: d.latitude, lng: d.longitude, acc: d.horizontal_accuracy }) : rej()); });
+  });
+  const viaWeb = () => new Promise((res, rej) => {
+    if (!navigator.geolocation) return rej();
+    let best = null, id, done = false, tm;
+    const fin = () => { if (done) return; done = true; navigator.geolocation.clearWatch(id); clearTimeout(tm); best ? res(best) : rej(); };
+    tm = setTimeout(fin, ms);
+    id = navigator.geolocation.watchPosition(p => { const c = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; if (!best || c.acc < best.acc) best = c; if (c.acc <= 25) fin(); }, () => fin(), { enableHighAccuracy: true, maximumAge: 0, timeout: ms });
+  });
+  return viaLM().then(l => (l.acc && l.acc > 80) ? viaWeb().then(w => (w.acc < l.acc ? w : l)).catch(() => l) : l)
+    .catch(() => viaWeb()).catch(e => { if (!silent) locHelp(); throw e; });
 }
 function locHelp() {
   const LM = tg && tg.LocationManager;
@@ -407,8 +429,12 @@ function locHelp() {
   toast("Telefonda GPS ni yoqing va Telegram'ga joylashuv ruxsatini bering");
 }
 async function revGeo(lat, lng) {
-  try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=uz`); const j = await r.json(); return j.display_name || null; }
-  catch (e) { return null; }
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=${lat}&lon=${lng}&accept-language=uz`);
+    const j = await r.json(), a = j.address || {};
+    const parts = [a.road || a.pedestrian || a.footway || a.residential, a.house_number, a.neighbourhood || a.suburb || a.quarter, a.village || a.town || a.city || a.city_district].filter(Boolean);
+    return parts.length ? parts.join(', ') : (j.display_name || null);
+  } catch (e) { return null; }
 }
 function openCafe() {
   const c = S.cfg;
@@ -441,7 +467,8 @@ function openCheckout() {
   P = { lat: null, lng: null };
   sheet(`<h2>Yetkazib berish manzili</h2><div id="map" class="map"></div>
   <button class="btn2" style="margin-top:0" onclick="myLoc()">${ic('pin', 18)} Mening joylashuvim</button>
-  <div class="hint" id="hint">Xaritadan manzilni belgilang: bosing yoki belgini suring</div>
+  <div class="row"><input id="qs" placeholder="Ko'cha yoki joy nomini qidiring"><button class="sm fire" style="margin:0 0 8px;height:46px;flex:none" onclick="searchAddr()">Qidirish</button></div>
+  <div class="hint" id="hint">Xaritadan manzilni belgilang: bosing yoki belgini suring. Aniqroq ko'rish uchun xaritadagi qatlam tugmasidan «Sun'iy yo'ldosh»ni tanlang.</div>
   <input id="addr" placeholder="Manzil (ko'cha, uy, mo'ljal)">
   <input id="phone" type="tel" placeholder="Telefon: +998 ..." value="${esc(S.me.phone || localStorage.getItem('phone') || '')}" ${S.me.phone ? 'readonly' : ''}>
   <input id="note" placeholder="Izoh (ixtiyoriy)">
@@ -469,11 +496,23 @@ function setB(lat, lng) {
   if (!inZone(lat, lng)) { toast('Bu hududga yetkazib berilmaydi. Faqat: ' + zoneNames()); if (PM.b && P.lat != null) PM.b.setLatLng([P.lat, P.lng]); return; }
   P.lat = lat; P.lng = lng;
   const b = $('#confirm'); if (b) b.disabled = false;
-  const h = $('#hint'); if (h) h.textContent = 'Manzil belgilandi';
+  const h = $('#hint'); if (h) h.textContent = "Manzil belgilandi. Uy raqami va mo'ljalni o'zingiz yozib qo'ying";
   if (!PM.map) return;
   if (!PM.b) { PM.b = L.marker([lat, lng], { icon: pinIcon(), draggable: true }).addTo(PM.map); PM.b.on('dragend', () => { const p = PM.b.getLatLng(); setB(p.lat, p.lng); }); }
   else PM.b.setLatLng([lat, lng]);
   revGeo(lat, lng).then(a => { const el = $('#addr'); if (el && !el.dataset.manual) el.value = a || `${lat.toFixed(5)}, ${lng.toFixed(5)}`; });
+}
+async function searchAddr() {
+  const q = ($('#qs').value || '').trim(); if (q.length < 3) return toast('Kamida 3 ta harf yozing');
+  const zs = zonesOf(); let vb = '';
+  if (zs.length) { let a = 90, b = 180, c = -90, d = -180; zs.forEach(z => { const dl = z.r / 111320, dn = z.r / (111320 * Math.cos(rad(z.lat))); a = Math.min(a, z.lat - dl); c = Math.max(c, z.lat + dl); b = Math.min(b, z.lng - dn); d = Math.max(d, z.lng + dn); }); vb = `&viewbox=${b},${c},${d},${a}&bounded=1`; }
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=uz&limit=8&accept-language=uz&q=${encodeURIComponent(q)}${vb}`);
+    const f = (await r.json()).find(x => inZone(+x.lat, +x.lon));
+    if (!f) return toast("Topilmadi. Xaritadan o'zingiz belgilang");
+    if (PM.map) PM.map.setView([+f.lat, +f.lon], 18);
+    setB(+f.lat, +f.lon);
+  } catch (e) { toast('Qidiruv ishlamadi, xaritadan belgilang'); }
 }
 document.addEventListener('input', e => { if (['addr', 'sa'].includes(e.target.id)) e.target.dataset.manual = '1'; });
 function myLoc() {
@@ -482,7 +521,7 @@ function myLoc() {
       const h = $('#hint'); if (h) h.innerHTML = `<b style="color:var(--fd)">Siz hududdan tashqaridasiz.</b> Yetkazib berish hududlari: ${esc(zoneNames())}. Xaritada shu hudud ichidan manzil belgilang.`;
       toast('Siz hududdan tashqaridasiz'); return;
     }
-    if (PM.map) PM.map.setView([l.lat, l.lng], 17);
+    if (PM.map) { PM.map.setView([l.lat, l.lng], 18); if (PM.acc) PM.acc.remove(); if (l.acc) PM.acc = L.circle([l.lat, l.lng], { radius: l.acc, color: '#e8321e', weight: 1, fillOpacity: .08, interactive: false }).addTo(PM.map); }
     setB(l.lat, l.lng);
     if (l.acc) toast('Aniqlik: ±' + Math.round(l.acc) + ' m');
   }).catch(() => {});
@@ -523,7 +562,7 @@ function trackMap() {
 function updCourier() {
   if (!T || !T.map) return;
   const o = T.o, c = o.courier;
-  const live = o.status === 'accepted' && c && c.loc && Date.now() + T.skew - c.loc.t < 45000;
+  const live = o.status === 'accepted' && c && c.loc && Date.now() + T.skew - c.loc.t < 60000;
   if (live) { const ll = [c.loc.lat, c.loc.lng]; if (!T.car) T.car = L.marker(ll, { icon: carIcon(), zIndexOffset: 900 }).addTo(T.map); else T.car.setLatLng(ll); }
   else if (T.car) { T.car.remove(); T.car = null; }
 }
@@ -534,16 +573,16 @@ async function refreshTrk() {
 function renderTrk() {
   const o = T.o, r = S.mode, k = stKey(o);
   let label = MSG[k] || ST[k];
-  if (r !== 'customer') label = { new: 'Yangi buyurtma', prep: 'Kuryer qabul qildi · kafe topshirishi kutilmoqda', way: 'Kuryerga topshirilgan · yetkazilmoqda', delivered: 'Yetkazib berildi', cancelled: 'Bekor qilingan' }[k];
+  if (r !== 'customer') label = { new: r === 'admin' ? 'Yangi buyurtma. Kuryerga topshiring' : 'Yangi buyurtma', sent: 'Kuryerlarga yuborilgan. Qabul qilishini kutilmoqda', way: 'Kuryer qabul qildi. Yetkazilmoqda', delivered: 'Yetkazib berildi', cancelled: 'Bekor qilingan' }[k];
   let btns = '';
   if (r === 'customer' && ['new', 'accepted'].includes(o.status)) btns = `<button class="btn red" onclick="cancelOrder(${o.id})">Buyurtmani bekor qilish</button>`;
   if (r === 'courier') {
     if (o.status === 'new') btns = `<button class="btn" onclick="acceptOrder(${o.id})">Buyurtmani qabul qilish</button>`;
-    else if (o.status === 'accepted' && o.courierId === S.me.id) btns = `<button class="btn" onclick="deliverOrder(${o.id})">${ic('box', 18)} Yetkazib berdim</button><button class="btn2" onclick="courierNav(${o.lat},${o.lng})">${ic('nav', 18)} Navigatsiya (Google Maps)</button>`;
+    else if (o.status === 'accepted' && o.courierId === S.me.id) btns = `<button class="btn" onclick="deliverOrder(${o.id})">${ic('box', 18)} Yetkazib berdim</button><div class="row"><button class="btn2" onclick="courierNav(${o.lat},${o.lng},'y')">${ic('nav', 18)} Yandex</button><button class="btn2" onclick="courierNav(${o.lat},${o.lng},'g')">${ic('nav', 18)} Google</button></div>`;
   }
   if (r === 'admin') {
-    if (o.status === 'accepted' && !o.handedAt) btns += `<button class="btn" onclick="handoff(${o.id})">${ic('box', 18)} Kuryerga topshirish</button>`;
-    if (o.status === 'new') btns += `<div class="hint" style="margin-top:8px">Kuryer buyurtmani qabul qilgach, uni kuryerga topshirish mumkin.</div>`;
+    if (o.status === 'new' && !o.handedAt) btns += `<button class="btn" onclick="handoff(${o.id})">${ic('box', 18)} Kuryerga topshirish</button>`;
+    if (o.status === 'new' && o.handedAt) btns += `<div class="hint" style="margin-top:8px">Kuryerlarga yuborilgan. Kuryer qabul qilishini kuting.</div>`;
     if (['new', 'accepted'].includes(o.status)) btns += `<button class="btn red" onclick="cancelOrder(${o.id})">Buyurtmani bekor qilish</button>`;
   }
   $('#trk').innerHTML = `<div class="stb">${ic(STI[k], 24)}<span>${label}</span></div>${courierBox(o)}
@@ -551,10 +590,10 @@ function renderTrk() {
   <div class="ol">${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join('<br>')}</div>
   <div class="om">${ic('pin', 13)} ${esc(o.address || 'Xarita nuqtasi')}</div>
   ${r !== 'customer' ? `<div class="om">${ic('phone', 13)} ${esc(o.userName)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div>` : ''}
-  ${r !== 'customer' && o.courierName ? `<div class="om">${ic('bike', 13)} Kuryer: ${esc(o.courierName)}${o.courierPhone ? ` · <a href="tel:${esc(o.courierPhone)}">${esc(o.courierPhone)}</a>` : ''}</div>` : ''}
+  ${r !== 'customer' && o.courierName ? `<div class="om">${ic('bike', 13)} Kuryer: ${esc(o.courierName)}${[o.courierPhone, o.courierPhone2].filter(Boolean).map(p => ` · <a href="tel:${esc(p)}">${esc(p)}</a>`).join('')}</div>` : ''}
   ${o.note ? `<div class="om">Izoh: ${esc(o.note)}</div>` : ''}
   <div class="om">${ic('clock', 13)} Berilgan: ${fd(o.createdAt)}</div>
-  ${o.handedAt && o.status === 'accepted' ? `<div class="om">${ic('bike', 13)} Kuryerga topshirilgan: ${fd(o.handedAt)}</div>` : ''}
+  ${o.handedAt && r !== 'customer' ? `<div class="om">${ic('box', 13)} Kuryerlarga yuborilgan: ${fd(o.handedAt)}</div>` : ''}
   ${o.deliveredAt ? `<div class="om">${ic('check', 13)} Yetkazilgan: ${fd(o.deliveredAt)}</div>` : ''}
   <div class="line"><span>Taomlar</span><span>${money(o.subtotal)}</span></div><div class="line"><span>Yetkazish</span><span>${money(o.delivery)}</span></div><div class="line t"><span>Jami</span><span>${money(o.total)}</span></div>${receiptPanel(o, r === 'admin')}</div>${btns}`;
   updCourier();
@@ -579,12 +618,13 @@ let geoT = null;
 const zoneBanner = () => S.out ? `<div class="outb">${ic('warn', 22)}<div><b>Siz hududdan tashqaridasiz</b><small>Yetkazib berish hududlari: ${esc(zoneNames())}</small></div></div>` : '';
 function setOut(v) { S.out = v; const z = $('#zb'); if (z) z.innerHTML = zoneBanner(); }
 const checkZone = () => askLocation(true).then(l => { setOut(!inZone(l.lat, l.lng)); return l; }).catch(() => {});
-function courierNav(lat, lng) {
-  askLocation(true).then(l => { if (!inZone(l.lat, l.lng)) { setOut(true); toast('Siz hududdan tashqaridasiz'); } navTo(lat, lng); }).catch(() => navTo(lat, lng));
+function courierNav(lat, lng, p) {
+  askLocation(true, 4000).then(l => { if (!inZone(l.lat, l.lng)) { setOut(true); toast('Siz hududdan tashqaridasiz'); } navTo(lat, lng, p); }).catch(() => navTo(lat, lng, p));
 }
+let geoBusy = false;
 function ensureGeo(on) {
-  const send = () => askLocation(true).then(l => { setOut(!inZone(l.lat, l.lng)); return api('/courier/location', 'POST', { lat: l.lat, lng: l.lng }); }).catch(() => {});
-  if (on && geoT === null) { geoT = setInterval(send, 8000); send(); }
+  const send = () => { if (geoBusy) return; geoBusy = true; askLocation(true, 4000).then(l => { setOut(!inZone(l.lat, l.lng)); return api('/courier/location', 'POST', { lat: l.lat, lng: l.lng }); }).catch(() => {}).then(() => { geoBusy = false; }); };
+  if (on && geoT === null) { geoT = setInterval(send, 5000); send(); }
   else if (!on && geoT !== null) { clearInterval(geoT); geoT = null; }
 }
 async function cNew(silent) {
@@ -612,12 +652,23 @@ async function cHist(silent) {
 }
 
 /* ---------------- ADMIN ---------------- */
-async function aOrders(silent) {
+const admCard = o => orderCard(o, `<div class="om">${esc(o.userName)} · ${esc(o.phone)}${o.courierName ? ` · Kuryer: ${esc(o.courierName)}` : ''}</div>`);
+async function aNew(silent) {
   loading(silent);
   try {
-    const l = await api('/admin/orders'); const dn = l.filter(o => o.status === 'delivered');
-    main(`<h2>Buyurtmalar tarixi</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Jami</span></div><div class="stat"><b>${dn.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(dn.reduce((s, o) => s + o.total, 0)).replace(" so'm", '')}</b><span>Daromad</span></div></div>` +
-      (l.length ? l.map(o => orderCard(o, `<div class="om">${esc(o.userName)} · ${esc(o.phone)}${o.courierName ? ` · Kuryer: ${esc(o.courierName)}` : ''}</div>`)).join('') : '<div class="empty">Buyurtmalar hali yo\'q</div>'));
+    const l = (await api('/admin/orders')).filter(o => ['new', 'accepted'].includes(o.status));
+    const w = o => o.status === 'new' && !o.handedAt;
+    l.sort((a, b) => (w(b) - w(a)) || b.id - a.id);
+    main(`<h2>Yangi buyurtmalar</h2><div class="stats"><div class="stat"><b>${l.filter(w).length}</b><span>Topshirish kerak</span></div><div class="stat"><b>${l.filter(o => o.status === 'new' && o.handedAt).length}</b><span>Kuryer kutilmoqda</span></div><div class="stat"><b>${l.filter(o => o.status === 'accepted').length}</b><span>Yo'lda</span></div></div>` +
+      (l.length ? l.map(admCard).join('') : '<div class="empty">Hozircha yangi buyurtma yo\'q</div>'));
+  } catch (e) { toast(e.message); }
+}
+async function aHist(silent) {
+  loading(silent);
+  try {
+    const l = (await api('/admin/orders')).filter(o => ['delivered', 'cancelled'].includes(o.status)); const dn = l.filter(o => o.status === 'delivered');
+    main(`<h2>Buyurtmalar tarixi</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Jami</span></div><div class="stat"><b>${dn.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(dn.reduce((a, o) => a + o.total, 0)).replace(" so'm", '')}</b><span>Daromad</span></div></div>` +
+      (l.length ? l.map(admCard).join('') : '<div class="empty">Tarix hali bo\'sh</div>'));
   } catch (e) { toast(e.message); }
 }
 async function aProd() {
