@@ -251,6 +251,29 @@ nav button.on:after{background:linear-gradient(90deg,#c9a24a,#e3c36f)}
 .reci .rn{flex:1;min-width:0}.reci .rn b{display:block;font-size:14px}.reci .rn span{font-size:13px;color:#8a6a1c;font-weight:700}
 .recf{padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
 .recf .btn{margin:0}.recf .btn.no{background:#fff;color:#00352b;border:1.5px solid var(--ln);box-shadow:none}
+
+/* ===== Maxsus aksiyalar ===== */
+.wallet{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#00352b,#00483a);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;border:1px solid #c9a24a66;box-shadow:var(--sh2)}
+.wallet>div:first-child{display:flex;align-items:center;gap:10px}.wallet svg{color:#e3c36f}.wallet b{font-size:19px;display:block}.wallet small{color:#e3c36f;font-size:12px}
+.wsm{background:#c9a24a;color:#00352b;font-weight:800;border-radius:999px;padding:6px 12px;font-size:12.5px}
+.fxc{display:flex;gap:12px;background:#fff;border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:var(--sh1);border-left:5px solid #c9a24a}
+.fxc .fi{width:46px;height:46px;border-radius:14px;background:#e6f2ed;color:#00483a;display:flex;align-items:center;justify-content:center;flex:none}
+.fxc .fb{flex:1;min-width:0}.fxc b{font-size:15px}.fxc p{margin:3px 0 8px;font-size:12.5px;color:var(--mut);line-height:1.35}
+.fxc .btn{margin:0;padding:10px;font-size:14px}.fxc .grid{margin-top:8px}
+.prog{height:9px;border-radius:9px;background:#e6f2ed;overflow:hidden;margin:4px 0 2px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#e3c36f)}
+.cds{display:flex;flex-wrap:wrap;gap:6px}.cds span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#eef0ea;color:#8b9488}.cds span.on{background:#00483a;color:#e3c36f}
+.coin{display:block;font-size:11.5px;font-weight:800;color:#8a6a1c;margin-top:1px}
+.aut{position:absolute;bottom:6px;left:6px;background:#00352bdd;color:#e3c36f;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
+.wh{position:relative;width:min(78vw,300px);height:min(78vw,300px);margin:10px auto 16px}
+.whl{width:100%;height:100%;border-radius:50%;border:6px solid #c9a24a;box-shadow:0 10px 30px #0004;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
+.wp{position:absolute;left:50%;top:-12px;margin-left:-12px;width:0;height:0;border:12px solid transparent;border-top:22px solid #00352b;z-index:2}
+.fxres{text-align:center;padding:30px 10px}.fxres svg{color:#c9a24a}.fxres p{font-size:16px;font-weight:700;margin:8px 0 18px}
+.cpn{margin:6px 0}.cpn b{font-size:13px}.cpb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cp{border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#00352b}.cp.on{background:#00483a;color:#e3c36f;border-color:#00483a}
+.pk,.sw{display:flex;align-items:center;font-size:14px;margin:4px 2px;color:var(--k);font-weight:500}.pk input,.sw input{width:auto;margin:0 8px 0 0}
+.pkl{max-height:170px;overflow:auto;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:6px 8px;margin-bottom:8px}
+.fxl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px;margin-bottom:6px;box-shadow:var(--sh1);cursor:pointer}.fxl small{display:block;color:var(--mut)}.fxl .on{color:#118a5a;font-weight:700}
+.chips.wr{flex-wrap:wrap;overflow:visible}
 </style>
 </head>
 <body>
@@ -309,6 +332,10 @@ const I = (() => {
     chev: p('M9 18l6-6-6-6')
   };
 })();
+I.coin = '<circle cx="12" cy="12" r="10"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>';
+I.gift = '<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>';
+I.star = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>';
+I.timer = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>';
 const ic = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n] || ''}</svg>`;
 const catIc = (c, s = 40) => { c = (c || '').toLowerCase(); return ic(c.includes('salqin') ? 'glass' : c.includes('issiq') ? 'cup' : c.includes('fast') ? 'burger' : c.includes('yengil') || c.includes('salat') ? 'leaf' : c.includes('shirin') ? 'cake' : 'menu', s); };
 
@@ -325,7 +352,7 @@ async function api(p, m = 'GET', b) {
   finally { clearTimeout(timer); }
 }
 
-const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.parse(localStorage.getItem('cart') || '{}'), mode: 'customer', tab: 'home', q: '', cat: 'Barchasi', out: false, callOpen: null };
+const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.parse(localStorage.getItem('cart') || '{}'), custom: JSON.parse(localStorage.getItem('custom') || '{}'), skew: 0, mode: 'customer', tab: 'home', q: '', cat: 'Barchasi', out: false, callOpen: null };
 const TABS = {
   customer: [['home', 'menu', 'Asosiy'], ['orders', 'receipt', 'Buyurtmalar'], ['about', 'info', 'Biz haqimizda'], ['promos', 'flame', 'Aksiyalar']],
   courier: [['new', 'inbox', 'Yangi'], ['mine', 'bike', 'Faol'], ['hist', 'chart', 'Tarix']],
@@ -342,13 +369,15 @@ const stKey = o => o.status === 'cancelled' || o.status === 'delivered' ? o.stat
 const pill = o => { const k = stKey(o); return `<span class="pill ${k}">${ST[k]}</span>`; };
 
 async function boot() {
-  try { const d = await api('/me'); S.me = d.user; S.cfg = fixCfg(d.cfg); S.mode = d.user.role; }
+  let d = null;
+  try { d = await api('/me'); S.me = d.user; S.cfg = fixCfg(d.cfg); S.mode = d.user.role; }
   catch (e) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
   await loadMenu();
   setMode(S.mode);
+  if (d && d.welcome) setTimeout(() => toast(`Xush kelibsiz! Sizga ${d.welcome} tanga sovg'a qilindi`), 2600);
   setInterval(poll, 15000);
 }
-async function loadMenu() { S.menu = await api('/menu'); }
+async function loadMenu() { S.menu = await api('/menu'); S.skew = (S.menu.now || Date.now()) - Date.now(); }
 function modesFor() { return S.me.role === 'admin' ? ['admin', 'courier', 'customer'] : S.me.role === 'courier' ? ['courier', 'customer'] : ['customer']; }
 function setMode(m) { S.mode = m; S.tab = TABS[m][0][0]; shell(); go(); if (m !== 'courier') ensureGeo(false); else api('/courier/orders?type=mine').then(l => ensureGeo(l.length > 0, l.map(o => o.id))).catch(() => {}); }
 function setTab(t) { S.tab = t; shell(); go(); }
@@ -386,13 +415,14 @@ const main = h => { const m = $('#main'); if (m) m.innerHTML = h; };
 const loading = silent => { if (!silent) main('<div class="empty">Yuklanmoqda…</div>'); };
 
 /* ---------------- MIJOZ ---------------- */
-const cartItems = () => Object.entries(S.cart).map(([id, q]) => ({ p: S.menu.products.find(x => x.id == id), q })).filter(x => x.p && x.q > 0);
+const cartItems = () => Object.entries(S.cart).map(([id, q]) => ({ p: /^c/.test(id) ? (S.custom[id] ? { id, name: S.custom[id].name, final: S.custom[id].final, category: 'Konstruktor', custom: true } : null) : S.menu.products.find(x => x.id == id), q })).filter(x => x.p && x.q > 0);
+const saveCart = () => { localStorage.setItem('cart', JSON.stringify(S.cart)); localStorage.setItem('custom', JSON.stringify(S.custom)); };
 const cartSub = () => cartItems().reduce((s, x) => s + x.p.final * x.q, 0);
 function addCart(id, d) {
   const was = S.cart[id] || 0;
   const q = Math.max(0, Math.min(50, (S.cart[id] || 0) + d));
   if (q) S.cart[id] = q; else delete S.cart[id];
-  localStorage.setItem('cart', JSON.stringify(S.cart));
+  saveCart();
   cartBar();
   if (S.tab === 'home') renderList(); else if (S.tab === 'promos') promos();
   if ($('#co')) renderCo();
@@ -425,10 +455,31 @@ function cartBar() {
 }
 const qtyCtl = id => { const q = S.cart[id] || 0; return q ? `<div class="qty"><button onclick="addCart(${id},-1)">−</button><span>${q}</span><button onclick="addCart(${id},1)">+</button></div>` : `<button class="add" onclick="addCart(${id},1)">${ic('plus', 20)}</button>`; };
 function prodCard(p) {
-  return `<div class="card"><div class="img">${p.image ? `<img src="${esc(p.image)}" loading="lazy">` : catIc(p.category, 44)}${p.discount ? `<b class="badge">-${p.discount}%</b>` : ''}</div>
+  return `<div class="card"><div class="img">${p.image ? `<img src="${esc(p.image)}" loading="lazy">` : catIc(p.category, 44)}${p.discount ? `<b class="badge">-${p.discount}%</b>` : ''}${p.au ? `<b class="aut">${ic('timer', 12)} <span data-at="${p.id}">${mmss(p.au.e - Date.now() - S.skew)}</span></b>` : ''}</div>
   <div class="nm">${esc(p.name)}</div><div class="ds">${esc(p.description || '')}</div>
-  <div class="pr"><div>${p.discount ? `<s>${money(p.price)}</s>` : ''}<strong>${money(p.final)}</strong></div>${qtyCtl(p.id)}</div></div>`;
+  <div class="pr"><div>${p.discount ? `<s>${money(p.price)}</s>` : ''}<strong ${p.au ? `data-ap="${p.id}"` : ''}>${money(p.final)}</strong>${coinTag(p)}</div>${qtyCtl(p.id)}</div></div>`;
 }
+const coinOf = p => { const c = (S.menu.fx || {}).coin; return c && c.pct > 0 ? Math.round(p.final * c.pct / 100 / c.cv) : 0; };
+const coinTag = p => { const n = coinOf(p); return n ? `<span class="coin" data-ac="${p.id}">+${n} tanga</span>` : ''; };
+const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return p2(Math.floor(t / 60)) + ':' + p2(t % 60); };
+function auNow(p) {
+  const a = p.au; if (!a) return null; const n = Date.now() + S.skew; if (n >= a.e) return null;
+  return { d: a.f + (a.t - a.f) * (n - a.s) / (a.e - a.s), left: a.e - n };
+}
+let auBusy = false;
+setInterval(() => {
+  if (!S.menu || !S.menu.products) return;
+  let ended = false, any = false;
+  S.menu.products.forEach(p => {
+    if (!p.au) return; const r = auNow(p); if (!r) { ended = true; return; }
+    any = true; p.discount = Math.round(r.d); p.final = Math.round(p.price * (1 - r.d / 100) / 100) * 100;
+    document.querySelectorAll(`[data-ap="${p.id}"]`).forEach(e => e.textContent = money(p.final));
+    document.querySelectorAll(`[data-ac="${p.id}"]`).forEach(e => e.textContent = '+' + coinOf(p) + ' tanga');
+    document.querySelectorAll(`[data-at="${p.id}"]`).forEach(e => e.textContent = mmss(r.left));
+  });
+  if (any && S.menu.products.some(p => p.au && S.cart[p.id])) { cartBar(); if ($('#co')) renderCo(); }
+  if (ended && !auBusy) { auBusy = true; loadMenu().then(() => { go(true); }).catch(() => {}).finally(() => { auBusy = false; }); }
+}, 1000);
 function promoCard(r) {
   const p = r.product;
   return `<div class="pc"><div class="pi">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 38)}</div><div><div class="pt">${ic('flame', 14)} -${r.percent}% · ${esc(r.title)}</div><div class="pn">${esc(p.name)}</div><div class="pp"><s>${money(p.price)}</s><b>${money(p.final)}</b></div><button class="pa" onclick="addCart(${p.id},1)">Savatga ${S.cart[p.id] ? '(' + S.cart[p.id] + ')' : '+'}</button></div></div>`;
@@ -447,8 +498,66 @@ function renderList() {
   $('#list').innerHTML = ps.length ? ps.map(prodCard).join('') : '<div class="empty" style="grid-column:1/3">Hech narsa topilmadi</div>';
 }
 function promos() {
-  const r = S.menu.promos;
-  main(r.length ? `<h2>Aksiyalar</h2><div class="grid" style="grid-template-columns:1fr">${r.map(x => `<div class="hs" style="display:block">${promoCard(x).replace('min-width:250px', '')}</div>`).join('')}</div>` : '<div class="empty">Hozircha aksiya yo\'q. Tez orada yangilari qo\'shiladi</div>');
+  promosView();
+  loadMenu().then(() => { if (S.tab === 'promos' && !$('#sheet').classList.contains('open')) promosView(); }).catch(() => {});
+}
+const fxc = (icn, title, text, extra = '') => `<div class="fxc"><div class="fi">${ic(icn, 26)}</div><div class="fb"><b>${esc(title)}</b><p>${text}</p>${extra}</div></div>`;
+const leftTxt = (k, h) => { const l = ((S.menu.me.cd || {})[k] || 0) + h * 3600000 - (Date.now() + S.skew); if (l <= 0) return ''; const m = Math.ceil(l / 60000); return `${Math.floor(m / 60)} soat ${m % 60} daq.`; };
+function promosView() {
+  const fx = S.menu.fx || {}, me = S.menu.me || { coins: 0, coupons: [], cards: [] }, coin = fx.coin || { cv: 20 }, r = S.menu.promos;
+  let h = `<h2>Aksiyalar</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${me.coins || 0} tanga</b><small>≈ ${money((me.coins || 0) * coin.cv)} chegirma</small></div></div><div class="wsm">${(me.coupons || []).length} ta kupon</div></div>`;
+  if ((me.coupons || []).length) h += `<div class="cpb" style="margin-bottom:10px">${me.coupons.map(c => `<span class="pill new">${esc(c.label)}</span>`).join('')}</div>`;
+  if (fx.auction) {
+    const ap = S.menu.products.filter(p => p.au);
+    h += fxc('timer', fx.auction.title, ap.length ? 'Narx har soniyada tushyapti! Vaqt tugamasdan oling.' : 'Hozir auksion yo‘q. Tez orada boshlanadi.', ap.length ? `<div class="grid">${ap.map(prodCard).join('')}</div>` : '');
+  }
+  if (fx.wheel) { const l = leftTxt('wheel', fx.wheel.cool); h += fxc('star', fx.wheel.title, 'Barabanni aylantiring va tanga, chegirma yoki tekin taom yuting.', `<button class="btn" ${l ? 'disabled' : ''} onclick="openWheel()">${l ? 'Keyingisi: ' + l : 'Aylantirish'}</button>`); }
+  if (fx.box) h += fxc('gift', fx.box.title, `Ichidan tekin mahsulot chiqadi. Narxi: ${fx.box.cost} tanga.`, `<button class="btn" onclick="ask('${fx.box.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('box'))">Ochish · ${fx.box.cost} tanga</button>`);
+  if (fx.chest) h += fxc('gift', fx.chest.title, `Katta sovrinlar: tanga, chegirma va tekin taomlar. Narxi: ${fx.chest.cost} tanga.`, `<button class="btn" onclick="ask('${fx.chest.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('chest'))">Ochish · ${fx.chest.cost} tanga</button>`);
+  if (fx.mdisc) { const l = leftTxt('mdisc', fx.mdisc.cool); h += fxc('flame', fx.mdisc.title, `Tasodifiy chegirma: ${fx.mdisc.min}% dan ${fx.mdisc.max}% gacha!`, `<button class="btn" ${l ? 'disabled' : ''} onclick="fxOpen('mdisc')">${l ? 'Keyingisi: ' + l : 'Chegirmani ochish'}</button>`); }
+  const sets = S.menu.products.filter(p => p.set);
+  if (sets.length) h += fxc('users', 'Setlar', 'Birga olsangiz arzonroq: dostlar va oila uchun.', `<div class="grid">${sets.map(prodCard).join('')}</div>`);
+  if (fx.builder) h += fxc('chef', fx.builder.title, `O‘zingiz hohlagan ${esc(fx.builder.base).toLowerCase()}ni yig‘ing. Narxi ${money(fx.builder.basePrice)} dan.`, `<button class="btn" onclick="openBuilder()">Yig‘ish</button>`);
+  if (fx.collector) { const cs = fx.collector.cards, own = me.cards || []; h += fxc('star', fx.collector.title, `Har buyurtmada bitta kartochka. Hammasini yig‘sangiz: ${esc(fx.collector.reward)}.`, `<div class="cds">${cs.map(c => `<span class="${own.includes(c) ? 'on' : ''}">${esc(c)}</span>`).join('')}</div>`); }
+  if (fx.loyal) { const n = me.loyal || 0, need = fx.loyal.need; h += fxc('receipt', 'Doimiy mijoz sovg‘asi', `${need} ta buyurtmadan keyin ${esc(fx.loyal.name)} tekin!`, `<div class="prog"><i style="width:${Math.min(100, n / need * 100)}%"></i></div><small>${n} / ${need} buyurtma</small>`); }
+  if (fx.cashback) h += fxc('coin', 'Keshbek', `Har xariddan ${fx.cashback.pct}% tangada qaytadi. Mahsulotlar tagida +tanga ko‘rinadi. Tangani buyurtmada chegirma sifatida ishlating.`);
+  if (fx.welcome) h += fxc('gift', 'Yangi mijozga sovg‘a', `Birinchi kirishda ${fx.welcome.coins} tanga beriladi.`);
+  h += r.length ? `<h3>Chegirmali mahsulotlar</h3><div class="grid" style="grid-template-columns:1fr">${r.map(x => `<div class="hs" style="display:block">${promoCard(x).replace('min-width:250px', '')}</div>`).join('')}</div>` : '';
+  if (!r.length && !Object.keys(fx).filter(k => k !== 'coin').length) h += '<div class="empty">Hozircha aksiya yo\'q. Tez orada yangilari qo\'shiladi</div>';
+  main(h);
+}
+function openWheel() {
+  const w = S.menu.fx.wheel, n = w.prizes.length, seg = 360 / n, cols = ['#00483a', '#c9a24a'];
+  const grad = 'conic-gradient(' + w.prizes.map((_, i) => `${cols[i % 2]} ${i * seg}deg ${(i + 1) * seg}deg`).join(',') + ')';
+  sheet(`<h2>${esc(w.title)}</h2><div class="wh"><i class="wp"></i><div id="whl" class="whl" style="background:${grad}"></div></div>
+  <div class="hint" id="whr">Sovrinlar: ${w.prizes.map(esc).join(' · ')}</div><button id="spb" class="btn" onclick="spin()">Aylantirish</button>`);
+}
+async function spin() {
+  const b = $('#spb'); b.disabled = true;
+  try {
+    const r = await api('/fx/wheel', 'POST'), w = S.menu.fx.wheel, seg = 360 / w.prizes.length;
+    $('#whl').style.transform = `rotate(${360 * 6 - (r.idx + .5) * seg}deg)`;
+    S.menu.me = r.me;
+    setTimeout(() => { $('#whr').innerHTML = `<b style="font-size:16px;color:#00352b">${esc(r.text)}</b>`; b.textContent = 'Yopish'; b.disabled = false; b.onclick = closeSheet; }, 4400);
+  } catch (e) { toast(e.message); b.disabled = false; }
+}
+async function fxOpen(kind) {
+  try { const r = await api('/fx/' + kind, 'POST'); S.menu.me = r.me; sheet(`<div class="fxres">${ic('gift', 56)}<h2>Tabriklaymiz!</h2><p>${esc(r.text)}</p><button class="btn" onclick="closeSheet()">Zo'r!</button></div>`); }
+  catch (e) { toast(e.message); }
+}
+let B = {};
+const bPrice = () => { const b = S.menu.fx.builder; return b.basePrice + b.groups.reduce((t, g, gi) => t + (B.sel[gi] != null ? g.opts[B.sel[gi]].p : 0), 0); };
+function openBuilder() { B = { sel: {} }; const b = S.menu.fx.builder; sheet(`<h2>${esc(b.title)}</h2><div class="hint">Har guruhdan bittasini tanlang (tanlamasangiz o‘tkazib yuboriladi).</div><div id="bd"></div><button class="btn" onclick="addBuilt()">Savatga qo‘shish</button>`); renderB(); }
+function renderB() {
+  const b = S.menu.fx.builder;
+  $('#bd').innerHTML = b.groups.map((g, gi) => `<h3>${esc(g.g)}</h3><div class="chips wr">${g.opts.map((o, oi) => `<button class="chip ${B.sel[gi] === oi ? 'on' : ''}" onclick="B.sel[${gi}]=B.sel[${gi}]===${oi}?undefined:${oi};renderB()">${esc(o.n)}${o.p ? ' +' + money(o.p) : ''}</button>`).join('')}</div>`).join('') + `<div class="line t"><span>${esc(b.base)}</span><span>${money(bPrice())}</span></div>`;
+}
+function addBuilt() {
+  const b = S.menu.fx.builder, opts = [], names = [];
+  b.groups.forEach((g, gi) => { if (B.sel[gi] != null) { opts.push(g.g + '|' + g.opts[B.sel[gi]].n); names.push(g.opts[B.sel[gi]].n); } });
+  const k = 'c' + Date.now();
+  S.custom[k] = { name: `${b.base}: ${names.join(', ') || 'oddiy'}`, final: bPrice(), opts }; S.cart[k] = 1; saveCart();
+  closeSheet(); toast('Savatga qo‘shildi');
 }
 async function orders(silent) {
   loading(silent);
@@ -697,7 +806,7 @@ function closeSheet() {
 }
 function openCheckout() {
   if (!cartItems().length) return;
-  P = { lat: null, lng: null };
+  P = { lat: null, lng: null, cp: [], coins: false };
   sheet(`<h2>Yetkazib berish manzili</h2><div id="map" class="map"></div>
   <button class="btn2" style="margin-top:0" onclick="myLoc()">${ic('pin', 18)} Mening joylashuvim</button>
   <div class="row"><input id="qs" placeholder="Ko'cha yoki joy nomini qidiring"><button class="sm fire" style="margin:0 0 8px;height:46px;flex:none" onclick="searchAddr()">Qidirish</button></div>
@@ -710,12 +819,27 @@ function openCheckout() {
   renderCo();
   loadMaps().then(initPick).catch(() => { $('#map').innerHTML = '<div class="nomap">Xarita yuklanmadi.<br>«Mening joylashuvim» tugmasi orqali manzilni yuboring.</div>'; });
 }
+function coCalc() {
+  const sub = cartSub(), me = S.menu.me || {}, coin = (S.menu.fx || {}).coin || { cv: 20, maxp: 50 };
+  let disc = 0;
+  (me.coupons || []).forEach(c => { if (c.kind === 'percent' && (P.cp || []).includes(c.id)) disc = Math.round(sub * c.value / 100); });
+  let cu = 0; if (P.coins) cu = Math.max(0, Math.min(me.coins || 0, Math.floor(Math.floor((sub - disc) * coin.maxp / 100) / coin.cv)));
+  return { sub, disc, cu, cv: cu * coin.cv, fee: S.cfg.deliveryFee };
+}
+function togCp(id) {
+  P.cp = P.cp || []; const cs = S.menu.me.coupons, c = cs.find(x => x.id === id);
+  if (P.cp.includes(id)) P.cp = P.cp.filter(x => x !== id);
+  else { if (c.kind === 'percent') P.cp = P.cp.filter(x => (cs.find(y => y.id === x) || {}).kind !== 'percent'); P.cp.push(id); }
+  renderCo();
+}
 function renderCo() {
   const it = cartItems();
   if (!it.length) { closeSheet(); return; }
-  const fee = S.cfg.deliveryFee, sub = cartSub();
-  $('#co').innerHTML = it.map(x => `<div class="coi"><div style="flex:1">${esc(x.p.name)}<br><small style="color:var(--mut)">${money(x.p.final)}</small></div><div class="qty"><button onclick="addCart(${x.p.id},-1)">−</button><span>${x.q}</span><button onclick="addCart(${x.p.id},1)">+</button></div></div>`).join('') +
-    `<div class="line"><span>Taomlar</span><span>${money(sub)}</span></div><div class="line"><span>Yetkazib berish</span><span>${money(fee)}</span></div><div class="line t"><span>Jami</span><span>${money(sub + fee)}</span></div>`;
+  const m = S.menu.me || {}, c = coCalc(); P.cp = (P.cp || []).filter(id => (m.coupons || []).some(x => x.id === id));
+  const cps = m.coupons || [];
+  $('#co').innerHTML = it.map(x => `<div class="coi"><div style="flex:1">${esc(x.p.name)}<br><small style="color:var(--mut)">${money(x.p.final)}</small></div><div class="qty"><button onclick="addCart('${x.p.id}',-1)">−</button><span>${x.q}</span><button onclick="addCart('${x.p.id}',1)">+</button></div></div>`).join('') +
+    (cps.length || m.coins ? `<div class="cpn"><b>Kupon va tangalar</b><div class="cpb">${cps.map(k => `<button class="cp ${(P.cp || []).includes(k.id) ? 'on' : ''}" onclick="togCp('${k.id}')">${esc(k.label)}</button>`).join('')}${m.coins ? `<button class="cp ${P.coins ? 'on' : ''}" onclick="P.coins=!P.coins;renderCo()">${m.coins} tanga ishlatish</button>` : ''}</div></div>` : '') +
+    `<div class="line"><span>Taomlar</span><span>${money(c.sub)}</span></div>${c.disc ? `<div class="line"><span>Kupon chegirmasi</span><span>−${money(c.disc)}</span></div>` : ''}${c.cu ? `<div class="line"><span>Tanga (${c.cu} ta)</span><span>−${money(c.cv)}</span></div>` : ''}<div class="line"><span>Yetkazib berish</span><span>${money(c.fee)}</span></div><div class="line t"><span>Jami</span><span>${money(Math.max(0, c.sub - c.disc - c.cv) + c.fee)}</span></div>`;
   const b = $('#confirm'); if (b) b.disabled = P.lat == null;
 }
 function initPick() {
@@ -769,8 +893,8 @@ async function placeOrder() {
   if (phone.length < 7) { toast('Telefon raqamini kiriting'); b.disabled = false; return; }
   localStorage.setItem('phone', phone);
   try {
-    const o = await api('/orders', 'POST', { items: cartItems().map(x => ({ id: x.p.id, qty: x.q })), lat: P.lat, lng: P.lng, address: $('#addr').value, phone, note: $('#note').value });
-    S.cart = {}; localStorage.setItem('cart', '{}');
+    const o = await api('/orders', 'POST', { items: cartItems().map(x => x.p.custom ? { id: x.p.id, qty: x.q, opts: S.custom[x.p.id].opts } : { id: x.p.id, qty: x.q }), coupons: P.cp, useCoins: P.coins, lat: P.lat, lng: P.lng, address: $('#addr').value, phone, note: $('#note').value });
+    S.cart = {}; S.custom = {}; saveCart(); loadMenu().catch(() => {});
     closeSheet(); toast('Buyurtma qabul qilindi'); S.tab = 'orders'; shell(); go(); openTrack(o.id);
   } catch (e) { toast(e.message); b.disabled = false; }
 }
@@ -944,7 +1068,7 @@ async function aHist(silent) {
 }
 async function aProd() {
   await loadMenu();
-  const l = S.menu.products;
+  const l = S.menu.products.filter(p => !p.set);
   main(`<h2>Mahsulotlar</h2><button class="btn" style="margin:0 0 10px" onclick="prodForm()">${ic('plus', 18)} Mahsulot qo'shish</button>` +
     (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;flex:none">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 24)}</div><div style="min-width:0"><b>${esc(p.name)}</b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">${ic('edit', 15)}</button><button class="sm red" onclick="delProd(${p.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
 }
@@ -979,16 +1103,39 @@ async function saveProd(id) {
 function delProd(id) { ask("Mahsulot o'chirilsinmi? Uning rasmi va aksiyasi ham o'chadi.", async () => { try { await api('/admin/products/' + id, 'DELETE'); aProd(); } catch (e) { toast(e.message); } }); }
 async function clearProdImage(id) { ask("Mahsulot rasmi butunlay o'chirilsinmi?", async () => { try { await api('/admin/products/' + id + '/image', 'DELETE'); $('#pim').value = ''; const pv = $('#pv'); if (pv) { pv.src = ''; pv.style.display = 'none'; } toast("Rasm o'chirildi"); aProd(); } catch (e) { toast(e.message); } }); }
 
+let AFX = null;
 async function aPromo() {
   await loadMenu();
   try {
-    const l = await api('/admin/promos');
-    main(`<h2>Aksiyalar</h2><button class="btn" style="margin:0 0 10px" onclick="promoForm()">${ic('plus', 18)} Aksiya qo'shish</button>` +
+    const l = await api('/admin/promos'); AFX = await api('/admin/fx');
+    main(`<h2>Maxsus aksiyalar</h2>` + Object.keys(AFX.schema).map((k, i) => `<div class="fxl" onclick="fxForm('${k}')"><div><b>${i + 1}. ${esc(AFX.schema[k].t)}</b><small class="${AFX.vals[k].on ? 'on' : ''}">${AFX.vals[k].on ? 'Faol' : 'O\'chiq'}</small></div>${ic('chev', 18)}</div>`).join('') +
+      `<h2 style="margin-top:18px">Mahsulot aksiyalari</h2><button class="btn" style="margin:0 0 10px" onclick="promoForm()">${ic('plus', 18)} Aksiya qo'shish</button>` +
       (l.length ? l.map(r => `<div class="ur"><div><b>${esc(r.title)}</b><small>${esc(r.productName)} · -${r.percent}% · ${r.active ? 'Faol' : 'O\'chiq'}</small></div><div style="flex:none"><button class="sm" onclick="togPromo(${r.id})">${r.active ? 'O\'chirish' : 'Yoqish'}</button><button class="sm red" onclick="delPromo(${r.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Aksiya yo\'q. Biror taomga chegirma bering — u menyu boshida chiqadi.</div>'));
   } catch (e) { toast(e.message); }
 }
+function fxInput(key, kind, label, v, opts) {
+  const id = 'fx_' + key;
+  if (kind === 'num') return `<label>${esc(label)}</label><input id="${id}" type="number" inputmode="decimal" value="${esc(v)}">`;
+  if (kind === 'text') return `<label>${esc(label)}</label><input id="${id}" value="${esc(v)}">`;
+  if (kind === 'area') return `<label>${esc(label)}</label><textarea id="${id}" rows="7">${esc(v)}</textarea>`;
+  if (kind === 'sel') return `<label>${esc(label)}</label><select id="${id}">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+  const ps = S.menu.products.filter(p => !p.set);
+  if (kind === 'prod') return `<label>${esc(label)}</label><select id="${id}"><option value="0">— tanlang —</option>${ps.map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>`;
+  return `<label>${esc(label)}</label><div class="pkl">${ps.map(p => `<label class="pk"><input type="checkbox" class="fxp_${key}" value="${p.id}" ${(v || []).includes(p.id) ? 'checked' : ''}>${esc(p.name)}</label>`).join('') || 'Avval mahsulot qo\'shing'}</div>`;
+}
+function fxForm(k) {
+  const s = AFX.schema[k], v = AFX.vals[k];
+  const au = k === 'auction' ? (() => { const run = v.startedAt && Date.now() < v.startedAt + v.mins * 60000; return `<div class="row"><button class="btn" style="margin-top:0" onclick="fxAu('start')">${run ? 'Qayta boshlash' : 'Auksionni boshlash'}</button>${run ? `<button class="btn red" style="margin-top:0" onclick="fxAu('stop')">To'xtatish</button>` : ''}</div><div class="hint">${run ? 'Auksion hozir ketyapti.' : 'Avval sozlamani saqlang, keyin boshlang.'}</div>` })() : '';
+  sheet(`<h2>${esc(s.t)}</h2><label class="sw"><input type="checkbox" id="fx_on" ${v.on ? 'checked' : ''}> Yoqilgan</label>${s.f.map(([key, kind, label, , opts]) => fxInput(key, kind, label, v[key], opts)).join('')}<button class="btn" onclick="saveFx('${k}')">Saqlash</button>${au}`);
+}
+async function saveFx(k) {
+  const b = { on: $('#fx_on').checked };
+  AFX.schema[k].f.forEach(([key, kind]) => { b[key] = kind === 'prods' ? [...document.querySelectorAll('.fxp_' + key + ':checked')].map(e => e.value) : $('#fx_' + key).value; });
+  try { await api('/admin/fx/' + k, 'PUT', b); closeSheet(); toast('Saqlandi'); aPromo(); } catch (e) { toast(e.message); }
+}
+async function fxAu(a) { try { await api('/admin/fx/auction/' + a, 'POST'); closeSheet(); toast(a === 'start' ? 'Auksion boshlandi' : 'To\'xtatildi'); aPromo(); } catch (e) { toast(e.message); } }
 function promoForm() {
-  sheet(`<h2>Yangi aksiya</h2><label>Mahsulot</label><select id="rp">${S.menu.products.map(p => `<option value="${p.id}">${esc(p.name)} (${money(p.price)})</option>`).join('')}</select>
+  sheet(`<h2>Yangi aksiya</h2><label>Mahsulot</label><select id="rp">${S.menu.products.filter(p => !p.set).map(p => `<option value="${p.id}">${esc(p.name)} (${money(p.price)})</option>`).join('')}</select>
   <label>Aksiya nomi</label><input id="rt" placeholder="Masalan: Kun taomi">
   <label>Chegirma %</label><input id="rc" type="number" inputmode="numeric" placeholder="20">
   <button class="btn" onclick="savePromo()">Aksiyani yoqish</button>`);
