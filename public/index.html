@@ -274,6 +274,29 @@ nav button.on:after{background:linear-gradient(90deg,#c9a24a,#e3c36f)}
 .pkl{max-height:170px;overflow:auto;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:6px 8px;margin-bottom:8px}
 .fxl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px;margin-bottom:6px;box-shadow:var(--sh1);cursor:pointer}.fxl small{display:block;color:var(--mut)}.fxl .on{color:#118a5a;font-weight:700}
 .chips.wr{flex-wrap:wrap;overflow:visible}
+
+/* ===== RGB baraban, profil, sovrinlar ===== */
+@keyframes rgbspin{to{transform:rotate(360deg)}}
+@keyframes rgbhue{to{filter:hue-rotate(360deg)}}
+@keyframes blink{50%{opacity:.25}}
+.wh{width:min(80vw,310px);height:min(80vw,310px);margin:18px auto 22px;padding:0}
+.wh .rgb{position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);animation:rgbspin 3s linear infinite;filter:blur(1px);box-shadow:0 0 28px #f0f8,0 0 50px #0ff6}
+.wh .rim{position:absolute;inset:-6px;border-radius:50%;background:#00201a;box-shadow:inset 0 0 0 3px #c9a24a}
+.wh .bulbs{position:absolute;inset:-11px;border-radius:50%;animation:rgbhue 4s linear infinite}
+.wh .bulbs i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #ff0;animation:blink 1s infinite}
+.whl{position:relative;border:0!important;box-shadow:inset 0 0 22px #0008,0 6px 18px #0006!important}
+.whl b{position:absolute;left:50%;top:50%;width:50%;height:0;transform-origin:0 0;font-size:11.5px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}
+.whl b span{position:absolute;right:14px;top:-7px;max-width:42%;overflow:hidden;text-overflow:ellipsis;text-align:right;display:block}
+.whc{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(#f0d98a,#c9a24a);border:4px solid #00352b;z-index:2;display:flex;align-items:center;justify-content:center;color:#00352b;box-shadow:0 0 18px #0008}
+.wp{top:-26px;border-top-color:#ff2d6f;filter:drop-shadow(0 0 6px #ff2d6f);z-index:4}
+.opb{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1f;color:#e3c36f;display:flex;align-items:center;justify-content:center;margin-right:10px;flex:none}
+.qrb{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:var(--sh1);margin-bottom:10px;border-left:5px solid #c9a24a}
+.qrb .qr{display:flex;justify-content:center;margin:8px 0}
+.code5{font-size:30px;font-weight:800;letter-spacing:.3em;color:#00352b}
+.pid{font-size:10.5px;color:var(--mut);font-weight:700}
+.boxb{background:linear-gradient(135deg,#00352b,#00483a);color:#fff;border-radius:16px;padding:12px;margin:8px 0;border:1px solid #c9a24a66}
+.boxb .prog{background:#ffffff26}
+.giftb{background:#fbf3df;border:1.5px solid #e8d28f;border-radius:14px;padding:9px 12px;margin:6px 0;font-size:13px;color:#8a6a1c;font-weight:700}
 </style>
 </head>
 <body>
@@ -336,6 +359,9 @@ I.coin = '<circle cx="12" cy="12" r="10"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 
 I.gift = '<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>';
 I.star = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>';
 I.timer = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>';
+I.user='<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>';
+I.chat='<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>';
+I.scan='<path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>';
 const ic = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n] || ''}</svg>`;
 const catIc = (c, s = 40) => { c = (c || '').toLowerCase(); return ic(c.includes('salqin') ? 'glass' : c.includes('issiq') ? 'cup' : c.includes('fast') ? 'burger' : c.includes('yengil') || c.includes('salat') ? 'leaf' : c.includes('shirin') ? 'cake' : 'menu', s); };
 
@@ -354,11 +380,11 @@ async function api(p, m = 'GET', b) {
 
 const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.parse(localStorage.getItem('cart') || '{}'), custom: JSON.parse(localStorage.getItem('custom') || '{}'), skew: 0, mode: 'customer', tab: 'home', q: '', cat: 'Barchasi', out: false, callOpen: null };
 const TABS = {
-  customer: [['home', 'menu', 'Asosiy'], ['orders', 'receipt', 'Buyurtmalar'], ['about', 'info', 'Biz haqimizda'], ['promos', 'flame', 'Aksiyalar']],
+  customer: [['home', 'menu', 'Asosiy'], ['orders', 'receipt', 'Buyurtmalar'], ['about', 'info', 'Biz haqimizda'], ['promos', 'flame', 'Aksiyalar'], ['profile', 'user', 'Profil']],
   courier: [['new', 'inbox', 'Yangi'], ['mine', 'bike', 'Faol'], ['hist', 'chart', 'Tarix']],
-  admin: [['anew', 'inbox', 'Yangi'], ['ahist', 'chart', 'Tarix'], ['aprod', 'menu', 'Menyu'], ['apromo', 'flame', 'Aksiya'], ['ausers', 'users', 'Xodim'], ['aset', 'sliders', 'Kafe']]
+  admin: [['anew', 'inbox', 'Yangi'], ['ahist', 'chart', 'Tarix'], ['aprod', 'menu', 'Menyu'], ['apromo', 'flame', 'Aksiya'], ['agift', 'gift', "Sovg'a"], ['ausers', 'users', 'Xodim'], ['aset', 'sliders', 'Kafe']]
 };
-const VIEWS = { home, orders, about, promos, new: cNew, mine: cMine, hist: cHist, anew: aNew, ahist: aHist, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
+const VIEWS = { home, orders, about, promos, profile, agift, new: cNew, mine: cMine, hist: cHist, anew: aNew, ahist: aHist, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
 const MODE_NAMES = { admin: 'Admin', courier: 'Kuryer', customer: 'Mijoz' };
 
 /* ---- buyurtma holatlari ---- */
@@ -376,6 +402,7 @@ async function boot() {
   setMode(S.mode);
   if (d && d.welcome) setTimeout(() => toast(`Xush kelibsiz! Sizga ${d.welcome} tanga sovg'a qilindi`), 2600);
   setInterval(poll, 15000);
+  if (S.me.role === 'customer') setTimeout(askPhoneOnce, 2800);
 }
 async function loadMenu() { S.menu = await api('/menu'); S.skew = (S.menu.now || Date.now()) - Date.now(); }
 function modesFor() { return S.me.role === 'admin' ? ['admin', 'courier', 'customer'] : S.me.role === 'courier' ? ['courier', 'customer'] : ['customer']; }
@@ -383,7 +410,7 @@ function setMode(m) { S.mode = m; S.tab = TABS[m][0][0]; shell(); go(); if (m !=
 function setTab(t) { S.tab = t; shell(); go(); }
 function shell() {
   const modes = modesFor();
-  $('#app').innerHTML = `<header><div class="logo"><div><span class="bn">${esc(BRAND)}</span><small>${esc(S.me.name)}</small></div></div>
+  $('#app').innerHTML = `<header><div class="logo">${S.mode === 'customer' ? `<button class="opb" onclick="openSupport()">${ic('chat', 20)}</button>` : ''}<div><span class="bn">${esc(BRAND)}</span><small>${esc(S.me.name)}</small></div></div>
   <div class="hr">${modes.length > 1 ? `<select class="mode" onchange="setMode(this.value)">${modes.map(m => `<option value="${m}" ${m === S.mode ? 'selected' : ''}>${MODE_NAMES[m]}</option>`).join('')}</select>` : ''}<img class="hlogo" src="${LOGO}" alt="Şehir Cafe"></div></header>
   <main id="main"></main><div id="cartbar"></div>
   <nav>${TABS[S.mode].map(([k, i, n]) => `<button class="${k === S.tab ? 'on' : ''}" onclick="setTab('${k}')"><span>${ic(i, 22)}</span>${n}</button>`).join('')}</nav>`;
@@ -456,10 +483,10 @@ function cartBar() {
 const qtyCtl = id => { const q = S.cart[id] || 0; return q ? `<div class="qty"><button onclick="addCart(${id},-1)">−</button><span>${q}</span><button onclick="addCart(${id},1)">+</button></div>` : `<button class="add" onclick="addCart(${id},1)">${ic('plus', 20)}</button>`; };
 function prodCard(p) {
   return `<div class="card"><div class="img">${p.image ? `<img src="${esc(p.image)}" loading="lazy">` : catIc(p.category, 44)}${p.discount ? `<b class="badge">-${p.discount}%</b>` : ''}${p.au ? `<b class="aut">${ic('timer', 12)} <span data-at="${p.id}">${mmss(p.au.e - Date.now() - S.skew)}</span></b>` : ''}</div>
-  <div class="nm">${esc(p.name)}</div><div class="ds">${esc(p.description || '')}</div>
+  <div class="nm">${esc(p.name)} <span class="pid">#${p.id}</span></div>${p.gift ? `<div class="giftb" style="margin:0 0 4px;padding:4px 8px">Sizga: ${esc(p.gift)}</div>` : ''}<div class="ds">${esc(p.description || '')}</div>
   <div class="pr"><div>${p.discount ? `<s>${money(p.price)}</s>` : ''}<strong ${p.au ? `data-ap="${p.id}"` : ''}>${money(p.final)}</strong>${coinTag(p)}</div>${qtyCtl(p.id)}</div></div>`;
 }
-const coinOf = p => { const c = (S.menu.fx || {}).coin; return c && c.pct > 0 ? Math.round(p.final * c.pct / 100 / c.cv) : 0; };
+const coinOf = p => { const c = (S.menu.fx || {}).coin; if (!c) return 0; const pc = p.cashback > 0 ? p.cashback : c.pct; return pc > 0 ? Math.round(p.final * pc / 100 / c.cv) : 0; };
 const coinTag = p => { const n = coinOf(p); return n ? `<span class="coin" data-ac="${p.id}">+${n} tanga</span>` : ''; };
 const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return p2(Math.floor(t / 60)) + ':' + p2(t % 60); };
 function auNow(p) {
@@ -485,13 +512,15 @@ function promoCard(r) {
   return `<div class="pc"><div class="pi">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 38)}</div><div><div class="pt">${ic('flame', 14)} -${r.percent}% · ${esc(r.title)}</div><div class="pn">${esc(p.name)}</div><div class="pp"><s>${money(p.price)}</s><b>${money(p.final)}</b></div><button class="pa" onclick="addCart(${p.id},1)">Savatga ${S.cart[p.id] ? '(' + S.cart[p.id] + ')' : '+'}</button></div></div>`;
 }
 function home() {
-  main(`<div class="search"><input id="q" placeholder="Taom yoki ichimlik qidiring" value="${esc(S.q)}" oninput="S.q=this.value;renderList()"></div><div id="promostrip"></div><div class="chips" id="chips"></div><div id="list" class="grid"></div>`);
+  main(`<div class="search"><input id="q" placeholder="Taom yoki ichimlik qidiring" value="${esc(S.q)}" oninput="S.q=this.value;renderList()"></div><div id="austrip"></div><div id="promostrip"></div><div class="chips" id="chips"></div><div id="list" class="grid"></div>`);
   renderList();
 }
 function renderList() {
   const q = S.q.trim().toLowerCase();
   const cats = ['Barchasi', ...new Set(S.menu.products.map(p => p.category))];
   if (!cats.includes(S.cat)) S.cat = 'Barchasi';
+  const aup = S.menu.products.filter(p => p.au);
+  $('#austrip').innerHTML = !q && aup.length ? `<div class="sec">${ic('timer', 18)} Teskari auksion</div><div class="hint">Narx har soniyada tushyapti. Vaqt tugamasdan oling!</div><div class="grid" style="margin-bottom:8px">${aup.map(prodCard).join('')}</div>` : '';
   $('#promostrip').innerHTML = !q && S.menu.promos.length ? `<div class="sec">${ic('flame', 18)} Aksiyalar</div><div class="hs">${S.menu.promos.map(promoCard).join('')}</div>` : '';
   $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === S.cat ? 'on' : ''}" onclick="S.cat=this.textContent;renderList()">${esc(c)}</button>`).join('');
   const ps = S.menu.products.filter(p => (S.cat === 'Barchasi' || p.category === S.cat) && (!q || (p.name + ' ' + p.category + ' ' + (p.description || '')).toLowerCase().includes(q)));
@@ -507,13 +536,14 @@ function promosView() {
   const fx = S.menu.fx || {}, me = S.menu.me || { coins: 0, coupons: [], cards: [] }, coin = fx.coin || { cv: 20 }, r = S.menu.promos;
   let h = `<h2>Aksiyalar</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${me.coins || 0} tanga</b><small>≈ ${money((me.coins || 0) * coin.cv)} chegirma</small></div></div><div class="wsm">${(me.coupons || []).length} ta kupon</div></div>`;
   if ((me.coupons || []).length) h += `<div class="cpb" style="margin-bottom:10px">${me.coupons.map(c => `<span class="pill new">${esc(c.label)}</span>`).join('')}</div>`;
-  if (fx.auction) {
+  if (false) {
     const ap = S.menu.products.filter(p => p.au);
     h += fxc('timer', fx.auction.title, ap.length ? 'Narx har soniyada tushyapti! Vaqt tugamasdan oling.' : 'Hozir auksion yo‘q. Tez orada boshlanadi.', ap.length ? `<div class="grid">${ap.map(prodCard).join('')}</div>` : '');
   }
+  h += fxc('coin', "Tanga sovg'a", 'Yig‘gan tangalaringizga sovg‘a oling. Sovg‘a uchun QR kod beriladi.', `<button class="btn" onclick="openShop()">Do‘konni ochish</button>`);
   if (fx.wheel) { const l = leftTxt('wheel', fx.wheel.cool); h += fxc('star', fx.wheel.title, 'Barabanni aylantiring va tanga, chegirma yoki tekin taom yuting.', `<button class="btn" ${l ? 'disabled' : ''} onclick="openWheel()">${l ? 'Keyingisi: ' + l : 'Aylantirish'}</button>`); }
-  if (fx.box) h += fxc('gift', fx.box.title, `Ichidan tekin mahsulot chiqadi. Narxi: ${fx.box.cost} tanga.`, `<button class="btn" onclick="ask('${fx.box.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('box'))">Ochish · ${fx.box.cost} tanga</button>`);
-  if (fx.chest) h += fxc('gift', fx.chest.title, `Katta sovrinlar: tanga, chegirma va tekin taomlar. Narxi: ${fx.chest.cost} tanga.`, `<button class="btn" onclick="ask('${fx.chest.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('chest'))">Ochish · ${fx.chest.cost} tanga</button>`);
+  if (false) h += fxc('gift', fx.box.title, `Ichidan tekin mahsulot chiqadi. Narxi: ${fx.box.cost} tanga.`, `<button class="btn" onclick="ask('${fx.box.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('box'))">Ochish · ${fx.box.cost} tanga</button>`);
+  if (false) h += fxc('gift', fx.chest.title, `Katta sovrinlar: tanga, chegirma va tekin taomlar. Narxi: ${fx.chest.cost} tanga.`, `<button class="btn" onclick="ask('${fx.chest.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('chest'))">Ochish · ${fx.chest.cost} tanga</button>`);
   if (fx.mdisc) { const l = leftTxt('mdisc', fx.mdisc.cool); h += fxc('flame', fx.mdisc.title, `Tasodifiy chegirma: ${fx.mdisc.min}% dan ${fx.mdisc.max}% gacha!`, `<button class="btn" ${l ? 'disabled' : ''} onclick="fxOpen('mdisc')">${l ? 'Keyingisi: ' + l : 'Chegirmani ochish'}</button>`); }
   const sets = S.menu.products.filter(p => p.set);
   if (sets.length) h += fxc('users', 'Setlar', 'Birga olsangiz arzonroq: dostlar va oila uchun.', `<div class="grid">${sets.map(prodCard).join('')}</div>`);
@@ -527,10 +557,12 @@ function promosView() {
   main(h);
 }
 function openWheel() {
-  const w = S.menu.fx.wheel, n = w.prizes.length, seg = 360 / n, cols = ['#00483a', '#c9a24a'];
-  const grad = 'conic-gradient(' + w.prizes.map((_, i) => `${cols[i % 2]} ${i * seg}deg ${(i + 1) * seg}deg`).join(',') + ')';
-  sheet(`<h2>${esc(w.title)}</h2><div class="wh"><i class="wp"></i><div id="whl" class="whl" style="background:${grad}"></div></div>
-  <div class="hint" id="whr">Sovrinlar: ${w.prizes.map(esc).join(' · ')}</div><button id="spb" class="btn" onclick="spin()">Aylantirish</button>`);
+  const w = S.menu.fx.wheel, n = w.prizes.length, seg = 360 / n, cols = ['#00483a', '#c9a24a', '#0b6b55', '#8a6a1c'];
+  const grad = 'conic-gradient(' + w.prizes.map((_, i) => `${cols[i % 4]} ${i * seg}deg ${(i + 1) * seg}deg`).join(',') + ')';
+  const lab = w.prizes.map((p, i) => `<b style="transform:rotate(${(i + .5) * seg - 90}deg)"><span>${esc(p)}</span></b>`).join('');
+  const bulbs = Array.from({ length: 24 }, (_, i) => `<i style="transform:rotate(${i * 15}deg) translateY(-${'${R}'}px);animation-delay:${(i % 6) * .15}s"></i>`).join('');
+  sheet(`<h2 style="text-align:center">${esc(w.title)}</h2><div class="wh"><div class="rgb"></div><div class="rim"></div><div class="bulbs">${bulbs.replace(/\$\{R\}/g, 160)}</div><i class="wp"></i><div class="whc">${ic('star', 24)}</div><div id="whl" class="whl" style="background:${grad}">${lab}</div></div>
+  <div class="hint" id="whr" style="text-align:center">Aylantiring va sovrin yuting!</div><button id="spb" class="btn" onclick="spin()">Aylantirish</button>`);
 }
 async function spin() {
   const b = $('#spb'); b.disabled = true;
@@ -538,7 +570,7 @@ async function spin() {
     const r = await api('/fx/wheel', 'POST'), w = S.menu.fx.wheel, seg = 360 / w.prizes.length;
     $('#whl').style.transform = `rotate(${360 * 6 - (r.idx + .5) * seg}deg)`;
     S.menu.me = r.me;
-    setTimeout(() => { $('#whr').innerHTML = `<b style="font-size:16px;color:#00352b">${esc(r.text)}</b>`; b.textContent = 'Yopish'; b.disabled = false; b.onclick = closeSheet; }, 4400);
+    setTimeout(() => { $('#whr').innerHTML = `<b style="font-size:16px;color:#00352b">${esc(r.text)}</b>`; b.textContent = 'Yopish'; b.disabled = false; b.onclick = closeSheet; if (r.code) prizeQr(r.code, r.text); }, 4400);
   } catch (e) { toast(e.message); b.disabled = false; }
 }
 async function fxOpen(kind) {
@@ -813,6 +845,7 @@ function openCheckout() {
   <div class="hint" id="hint">Xaritadan manzilni belgilang: bosing yoki belgini suring. Aniqroq ko'rish uchun xaritadagi qatlam tugmasidan «Sun'iy yo'ldosh»ni tanlang.</div>
   <input id="addr" placeholder="Manzil (ko'cha, uy, mo'ljal)">
   <input id="phone" type="tel" placeholder="Telefon: +998 ..." value="${esc(S.me.phone || localStorage.getItem('phone') || '')}" ${S.me.phone ? 'readonly' : ''}>
+  <input id="phone2" type="tel" placeholder="Qo'shimcha bog'lanish raqami (ixtiyoriy)" value="${esc(S.me.phone2 || '')}">
   <input id="note" placeholder="Izoh (ixtiyoriy)">
   <h3>Buyurtmangiz</h3><div id="co"></div>
   <button id="confirm" class="btn" disabled onclick="placeOrder()">Buyurtmani tasdiqlash</button>`);
@@ -839,8 +872,13 @@ function renderCo() {
   const cps = m.coupons || [];
   $('#co').innerHTML = it.map(x => `<div class="coi"><div style="flex:1">${esc(x.p.name)}<br><small style="color:var(--mut)">${money(x.p.final)}</small></div><div class="qty"><button onclick="addCart('${x.p.id}',-1)">−</button><span>${x.q}</span><button onclick="addCart('${x.p.id}',1)">+</button></div></div>`).join('') +
     (cps.length || m.coins ? `<div class="cpn"><b>Kupon va tangalar</b><div class="cpb">${cps.map(k => `<button class="cp ${(P.cp || []).includes(k.id) ? 'on' : ''}" onclick="togCp('${k.id}')">${esc(k.label)}</button>`).join('')}${m.coins ? `<button class="cp ${P.coins ? 'on' : ''}" onclick="P.coins=!P.coins;renderCo()">${m.coins} tanga ishlatish</button>` : ''}</div></div>` : '') +
-    `<div class="line"><span>Taomlar</span><span>${money(c.sub)}</span></div>${c.disc ? `<div class="line"><span>Kupon chegirmasi</span><span>−${money(c.disc)}</span></div>` : ''}${c.cu ? `<div class="line"><span>Tanga (${c.cu} ta)</span><span>−${money(c.cv)}</span></div>` : ''}<div class="line"><span>Yetkazib berish</span><span>${money(c.fee)}</span></div><div class="line t"><span>Jami</span><span>${money(Math.max(0, c.sub - c.disc - c.cv) + c.fee)}</span></div>`;
+    `${boxInfo(c.sub)}<div class="line"><span>Taomlar</span><span>${money(c.sub)}</span></div>${c.disc ? `<div class="line"><span>Kupon chegirmasi</span><span>−${money(c.disc)}</span></div>` : ''}${c.cu ? `<div class="line"><span>Tanga (${c.cu} ta)</span><span>−${money(c.cv)}</span></div>` : ''}<div class="line"><span>Yetkazib berish</span><span>${money(c.fee)}</span></div><div class="line t"><span>Jami</span><span>${money(Math.max(0, c.sub - c.disc - c.cv) + c.fee)}</span></div>`;
   const b = $('#confirm'); if (b) b.disabled = P.lat == null;
+}
+function boxInfo(sub) {
+  const b = (S.menu.fx || {}).box, mn = b && b.min; if (!mn) return '';
+  const ok = sub >= mn;
+  return `<div class="boxb"><b>${ic('gift', 16)} Sirli quti</b><div class="prog"><i style="width:${Math.min(100, sub / mn * 100)}%"></i></div><small>${ok ? 'Quti ochiladi! Sovg‘a keyingi buyurtmangizga qo‘shiladi.' : money(mn - sub) + ' ga ko‘proq buyurtma bering — quti ochiladi'}</small></div>`;
 }
 function initPick() {
   const A = cafeLL();
@@ -893,7 +931,7 @@ async function placeOrder() {
   if (phone.length < 7) { toast('Telefon raqamini kiriting'); b.disabled = false; return; }
   localStorage.setItem('phone', phone);
   try {
-    const o = await api('/orders', 'POST', { items: cartItems().map(x => x.p.custom ? { id: x.p.id, qty: x.q, opts: S.custom[x.p.id].opts } : { id: x.p.id, qty: x.q }), coupons: P.cp, useCoins: P.coins, lat: P.lat, lng: P.lng, address: $('#addr').value, phone, note: $('#note').value });
+    const o = await api('/orders', 'POST', { items: cartItems().map(x => x.p.custom ? { id: x.p.id, qty: x.q, opts: S.custom[x.p.id].opts } : { id: x.p.id, qty: x.q }), coupons: P.cp, useCoins: P.coins, lat: P.lat, lng: P.lng, address: $('#addr').value, phone, note: $('#note').value, phone2: ($('#phone2') || {}).value || '' });
     S.cart = {}; S.custom = {}; saveCart(); loadMenu().catch(() => {});
     closeSheet(); toast('Buyurtma qabul qilindi'); S.tab = 'orders'; shell(); go(); openTrack(o.id);
   } catch (e) { toast(e.message); b.disabled = false; }
@@ -1070,7 +1108,7 @@ async function aProd() {
   await loadMenu();
   const l = S.menu.products.filter(p => !p.set);
   main(`<h2>Mahsulotlar</h2><button class="btn" style="margin:0 0 10px" onclick="prodForm()">${ic('plus', 18)} Mahsulot qo'shish</button>` +
-    (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;flex:none">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 24)}</div><div style="min-width:0"><b>${esc(p.name)}</b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">${ic('edit', 15)}</button><button class="sm red" onclick="delProd(${p.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
+    (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;flex:none">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 24)}</div><div style="min-width:0"><b>${esc(p.name)} <span class="pid">ID ${p.id}</span></b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">${ic('edit', 15)}</button><button class="sm red" onclick="delProd(${p.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
 }
 function prodForm(id) {
   const p = id ? S.menu.products.find(x => x.id === id) : { name: '', category: '', price: '', discount: 0, description: '', image: '' };
@@ -1083,6 +1121,7 @@ function prodForm(id) {
   <label>Nomi</label><input id="pn" value="${esc(p.name)}" placeholder="Masalan: Lavash">
   <label>Turi (tanlang yoki yangisini yozing)</label><input id="pc" list="cl" value="${esc(p.category)}" placeholder="Salqin ichimlik, Fastfood…"><datalist id="cl">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
   <div class="row"><div style="flex:1"><label>Narxi (so'm)</label><input id="pp" type="number" inputmode="numeric" value="${esc(p.price)}"></div><div style="flex:1"><label>Chegirma %</label><input id="pd" type="number" inputmode="numeric" value="${esc(p.discount || 0)}"></div></div>
+  <label>Keshbek (tanga %)</label><input id="pcb" type="number" inputmode="numeric" value="${esc(p.cashback || 0)}">
   <label>Tavsif</label><input id="pds" value="${esc(p.description)}" placeholder="Qisqacha tavsif">
   <button class="btn" onclick="saveProd(${id || 0})">Saqlash</button>`);
 }
@@ -1097,7 +1136,7 @@ function upImg(inp) {
   fr.readAsDataURL(f);
 }
 async function saveProd(id) {
-  const b = { name: $('#pn').value, category: $('#pc').value, price: $('#pp').value, discount: $('#pd').value, description: $('#pds').value, image: $('#pim').value };
+  const b = { name: $('#pn').value, category: $('#pc').value, price: $('#pp').value, discount: $('#pd').value, cashback: $('#pcb').value, description: $('#pds').value, image: $('#pim').value };
   try { await api(id ? '/admin/products/' + id : '/admin/products', id ? 'PUT' : 'POST', b); await loadMenu(); closeSheet(); toast('Saqlandi'); aProd(); } catch (e) { toast(e.message); }
 }
 function delProd(id) { ask("Mahsulot o'chirilsinmi? Uning rasmi va aksiyasi ham o'chadi.", async () => { try { await api('/admin/products/' + id, 'DELETE'); aProd(); } catch (e) { toast(e.message); } }); }
@@ -1220,6 +1259,95 @@ async function saveSet() {
     toast('Kafe sozlamalari saqlandi'); shell(); aSet();
   } catch (e) { toast(e.message); }
 }
+
+/* ===== YANGI: QR sovrin, profil, tanga do'koni, operator, skaner ===== */
+let qrP = null;
+const loadQr = () => qrP || (qrP = new Promise((res, rej) => { if (window.QRCode) return res(); const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = () => res(); sc.onerror = () => { qrP = null; rej(); }; document.head.appendChild(sc); }));
+const drawQr = (el, code) => loadQr().then(() => { if (el) { el.innerHTML = ''; new QRCode(el, { text: String(code), width: 170, height: 170, colorDark: '#00352b' }); } }).catch(() => { if (el) el.textContent = ''; });
+const prizeHtml = p => `<div class="qrb"><b>${esc(p.name)}</b><div class="qr" data-qr="${esc(p.code)}"></div><div class="code5">${esc(p.code)}</div><div class="hint">Kafeda adminga ko‘rsating${p.exp ? '. Amal qiladi: ' + fd(p.exp) + ' gacha' : ''}</div></div>`;
+const fillQr = () => document.querySelectorAll('[data-qr]').forEach(e => { if (!e.firstChild) drawQr(e, e.dataset.qr); });
+function prizeQr(code, name) { sheet(`<h2>Sovrin kodingiz</h2>${prizeHtml({ code, name })}<button class="btn" onclick="closeSheet()">Yopish</button>`); fillQr(); }
+
+async function profile() {
+  loading();
+  const me = S.me, mm = S.menu.me || {};
+  try {
+    const [pz, os] = await Promise.all([api('/me/prizes').catch(() => []), api('/orders/mine').catch(() => [])]);
+    const act = pz.filter(p => !p.used && (!p.exp || p.exp > Date.now() + S.skew));
+    main(`<h2>Profil</h2><div class="wallet"><div>${ic('user', 30)}<div><b>${esc(me.name)}</b><small>${esc(me.phone || 'Raqam ulanmagan')}</small></div></div><div class="wsm">${mm.coins || 0} tanga</div></div>
+    ${me.phone ? '' : `<button class="btn" style="margin:0 0 8px" onclick="linkPhone()">${ic('phone', 18)} Telegramdan raqamni ulash</button>`}
+    <label>Qo‘shimcha bog‘lanish raqami (ixtiyoriy)</label><div class="row"><input id="p2b" type="tel" placeholder="+998 ..." value="${esc(me.phone2 || '')}"><button class="sm fire" style="margin:0 0 8px;height:46px" onclick="saveP2b()">Saqlash</button></div>
+    ${(mm.gifts || []).map(g => `<div class="giftb">${ic('gift', 16)} Keyingi buyurtmangizga: ${esc(g)}</div>`).join('')}
+    <h3>Sovrinlarim (${act.length})</h3>${act.map(prizeHtml).join('') || '<div class="empty" style="padding:14px">Hozircha sovrin yo‘q</div>'}
+    <h3>Buyurtmalarim</h3>${os.length ? os.map(o => orderCard(o)).join('') : '<div class="empty" style="padding:14px">Buyurtma yo‘q</div>'}`);
+    fillQr();
+  } catch (e) { toast(e.message); }
+}
+function linkPhone() {
+  if (tg && tg.requestContact) tg.requestContact(ok => { if (!ok) return toast('Ruxsat berilmadi'); toast('Raqam olinmoqda…'); setTimeout(async () => { try { const d = await api('/me'); S.me = d.user; toast('Raqam ulandi'); go(); } catch (e) { toast(e.message); } }, 2500); });
+  else toast('Bu funksiya faqat Telegram ichida ishlaydi');
+}
+async function saveP2b() {
+  const d = ($('#p2b').value || '').replace(/\D/g, ''), p = d.length === 9 ? '+998' + d : d.length === 12 && d.startsWith('998') ? '+' + d : '';
+  if (!p) return toast("Raqam noto'g'ri. Format: +998901234567");
+  try { const r = await api('/me/phone2', 'POST', { phone2: p }); S.me.phone2 = r.phone2; toast('Saqlandi'); } catch (e) { toast(e.message); }
+}
+function openSupport() {
+  sheet(`<h2>Qanday yordam bera olamiz?</h2><div class="hint">Xabaringiz to‘g‘ridan-to‘g‘ri operatorga yetkaziladi.</div><textarea id="sup" rows="5" placeholder="Savol yoki muammoingizni yozing"></textarea><button class="btn" onclick="sendSupport()">${ic('chat', 18)} Yuborish</button>`);
+}
+async function sendSupport() {
+  const t = ($('#sup').value || '').trim(); if (t.length < 2) return toast('Xabar yozing');
+  try { await api('/support', 'POST', { text: t }); closeSheet(); toast('Xabar operatorga yuborildi'); } catch (e) { toast(e.message); }
+}
+async function openShop() {
+  try {
+    const l = await api('/shop'), c = S.menu.me.coins || 0;
+    sheet(`<h2>Tanga sovg'a</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${c} tanga</b><small>Hisobingizda</small></div></div></div>` + (l.map(i => `<div class="fxl" style="cursor:default"><div><b>${esc(i.name)}</b><small>${i.cost} tanga</small></div><button class="sm fire" style="margin:0" ${c < i.cost ? 'disabled' : ''} onclick="buyShop('${i.id}')">Olish</button></div>`).join('') || '<div class="empty">Hozircha sovg‘a yo‘q</div>'));
+  } catch (e) { toast(e.message); }
+}
+function buyShop(id) { ask('Tangalaringiz yechiladi. Davom etamizmi?', async () => { try { const r = await api('/shop/' + id + '/buy', 'POST'); S.menu.me = r.me || S.menu.me; closeSheet(); prizeQr(r.code, r.text || 'Sovg‘a'); } catch (e) { toast(e.message); } }); }
+function askPhoneOnce() { if (S.me.phone || !tg || !tg.requestContact || sessionStorage.getItem('pa')) return; sessionStorage.setItem('pa', 1); sheet(`<div class="fxres">${ic('phone', 56)}<h2>Raqamingizni ulang</h2><p>Buyurtma va sovrinlar uchun Telegram raqamingiz kerak.</p><button class="btn" onclick="closeSheet();linkPhone()">Ruxsat berish</button></div>`); }
+
+/* ---- ADMIN: sovg'a sozlamalari + skaner ---- */
+let G = null;
+async function agift() {
+  loading();
+  try {
+    G = await api('/admin/gift'); const c = G.cfg || {}, K = { wheel: 'Omad barabani', box: 'Sirli quti', shop: "Tanga sovg'a" };
+    main(`<h2>Sovg'a tizimi</h2><button class="btn" style="margin:0 0 10px" onclick="openScan()">${ic('scan', 18)} Skanerlash / kod kiritish</button>
+    <h3>Umumiy sozlamalar</h3>
+    <label>1 tanga = necha so'm</label><input id="g_cs" type="number" value="${esc(c.coinSom || 20)}">
+    <label>Sirli quti: buyurtma chegarasi (so'm). Shundan ortiq buyurtmada quti ochiladi</label><input id="g_bm" type="number" value="${esc(c.boxMin || 0)}">
+    <label>Sirli quti sovrini amal qilish muddati (soat)</label><input id="g_bh" type="number" value="${esc(c.boxHours || 72)}">
+    <button class="btn" style="margin-top:0" onclick="saveGift()">Saqlash</button>
+    ${Object.keys(K).map(k => `<h3>${K[k]} sovrinlari</h3>${G.prizes.filter(p => p.kind === k).map(p => `<div class="ur"><div><b>${esc(p.name)}</b><small>${esc(p.type)}${p.productId ? ' · mahsulot ID ' + p.productId : ''}${p.value ? ' · ' + p.value : ''} · ${p.hours || 0} soat${k === 'shop' ? ' · ' + p.cost + ' tanga' : ' · ehtimol ' + (p.weight || 1)}</small></div><button class="sm red" onclick="delPrize('${p.id}')">${ic('trash', 15)}</button></div>`).join('') || '<div class="hint">Hali yo‘q</div>'}<button class="btn2" style="margin-top:0" onclick="prizeForm('${k}')">${ic('plus', 18)} Qo'shish</button>`).join('')}`);
+  } catch (e) { toast(e.message); }
+}
+async function saveGift() { try { await api('/admin/gift', 'PUT', { coinSom: $('#g_cs').value, boxMin: $('#g_bm').value, boxHours: $('#g_bh').value }); toast('Saqlandi'); } catch (e) { toast(e.message); } }
+function prizeForm(k) {
+  sheet(`<h2>Yangi sovrin</h2><label>Sovrin nomi (mijozga ko'rinadi)</label><input id="pz_n" placeholder="Masalan: Choy yoki Lavashga -20%">
+  <label>Turi</label><select id="pz_t" onchange="document.getElementById('pz_v').placeholder=this.value==='discount'?'Chegirma %':this.value==='coin'?'Tanga soni':'Kerak emas'"><option value="item">Tekin narsa (kafeda olinadi, QR kod)</option><option value="discount">Mahsulotga chegirma % (buyurtmada)</option><option value="free">Tekin mahsulot (buyurtmaga qo'shiladi)</option><option value="coin">Tanga</option></select>
+  <input id="pz_v" type="number" placeholder="Kerak emas"><label>Mahsulot ID (chegirma / tekin mahsulot uchun)</label><input id="pz_p" type="number" placeholder="Masalan: 3" oninput="document.getElementById('pz_pn').textContent=((S.menu.products.find(x=>x.id==this.value)||{}).name)||''"><div class="hint" id="pz_pn"></div>
+  <label>Amal qilish muddati (soat)</label><input id="pz_h" type="number" value="72">
+  ${k === 'shop' ? '<label>Narxi (tanga)</label><input id="pz_c" type="number">' : '<label>Tushish ehtimoli (1, 2, 3…)</label><input id="pz_w" type="number" value="1">'}
+  <button class="btn" onclick="savePrize('${k}')">Saqlash</button>`);
+}
+async function savePrize(k) {
+  try { await api('/admin/prizes', 'POST', { kind: k, name: $('#pz_n').value, type: $('#pz_t').value, value: $('#pz_v').value, productId: $('#pz_p').value, hours: $('#pz_h').value, weight: $('#pz_w') ? $('#pz_w').value : 1, cost: $('#pz_c') ? $('#pz_c').value : 0 }); closeSheet(); toast('Qo‘shildi'); agift(); } catch (e) { toast(e.message); }
+}
+function delPrize(id) { ask("O'chirilsinmi?", async () => { try { await api('/admin/prizes/' + id, 'DELETE'); agift(); } catch (e) { toast(e.message); } }); }
+function openScan() {
+  sheet(`<h2>Sovrinni tekshirish</h2>${tg && tg.showScanQrPopup ? `<button class="btn" style="margin-top:0" onclick="camScan()">${ic('scan', 18)} Kamera bilan skanerlash</button>` : ''}<label>Yoki 5 xonali kod</label><input id="sc" inputmode="numeric" maxlength="5" placeholder="12345"><button class="btn" onclick="checkCode($('#sc').value)">Tekshirish</button><div id="scr"></div>`);
+}
+function camScan() { tg.showScanQrPopup({ text: 'Mijoz QR kodini ko‘rsating' }, t => { tg.closeScanQrPopup(); $('#sc').value = t; checkCode(t); return true; }); }
+async function checkCode(code) {
+  code = String(code || '').trim();
+  try {
+    const r = await api('/admin/scan', 'POST', { code });
+    $('#scr').innerHTML = `<div class="qrb"><b>${esc(r.name)}</b><div class="hint">Mijoz: ${esc(r.userName || '')}</div><div class="hint">${r.valid ? 'Kod yaroqli' : 'Yaroqsiz: ' + esc(r.reason || '')}</div></div>${r.valid ? `<button class="btn" onclick="redeemCode('${esc(code)}')">${ic('check', 18)} Sovrinni berdim (kodni o‘chirish)</button>` : ''}`;
+  } catch (e) { toast(e.message); }
+}
+async function redeemCode(code) { try { await api('/admin/scan/redeem', 'POST', { code }); closeSheet(); toast('Sovrin berildi, kod yaroqsiz qilindi'); } catch (e) { toast(e.message); } }
 
 boot();
 </script>
