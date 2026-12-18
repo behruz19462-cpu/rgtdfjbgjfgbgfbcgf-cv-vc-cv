@@ -297,6 +297,14 @@ nav button.on:after{background:linear-gradient(90deg,#c9a24a,#e3c36f)}
 .boxb{background:linear-gradient(135deg,#00352b,#00483a);color:#fff;border-radius:16px;padding:12px;margin:8px 0;border:1px solid #c9a24a66}
 .boxb .prog{background:#ffffff26}
 .giftb{background:#fbf3df;border:1.5px solid #e8d28f;border-radius:14px;padding:9px 12px;margin:6px 0;font-size:13px;color:#8a6a1c;font-weight:700}
+/* ===== Teskari narx (AKSIYA) ===== */
+.rvb{position:relative;border:2px solid #c9a24a;border-radius:22px;padding:24px 10px 10px;margin:16px 0 12px;background:linear-gradient(160deg,#fffaf0,#f6ecd0);box-shadow:0 10px 30px #c9a24a33}
+.rvt{position:absolute;top:-13px;left:16px;background:linear-gradient(135deg,#c9a24a,#e3c36f);color:#00352b;font-weight:800;font-size:12px;letter-spacing:.1em;padding:5px 13px;border-radius:999px;display:flex;align-items:center;gap:5px;box-shadow:0 4px 12px #c9a24a66}
+.rvh{display:flex;align-items:center;gap:10px;padding:0 4px 10px;color:#8a6a1c}
+.rvh b{display:block;font-size:18px;color:#00352b;letter-spacing:-.01em}
+.rvh small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.rvb .grid{gap:10px}
+.rvb .card{border:1.5px solid #e8d28f}
 </style>
 </head>
 <body>
@@ -380,11 +388,11 @@ async function api(p, m = 'GET', b) {
 
 const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.parse(localStorage.getItem('cart') || '{}'), custom: JSON.parse(localStorage.getItem('custom') || '{}'), skew: 0, mode: 'customer', tab: 'home', q: '', cat: 'Barchasi', out: false, callOpen: null };
 const TABS = {
-  customer: [['home', 'menu', 'Asosiy'], ['orders', 'receipt', 'Buyurtmalar'], ['about', 'info', 'Biz haqimizda'], ['promos', 'flame', 'Aksiyalar'], ['profile', 'user', 'Profil']],
+  customer: [['home', 'menu', 'Asosiy'], ['about', 'info', 'Biz haqimizda'], ['promos', 'flame', 'Aksiyalar'], ['profile', 'user', 'Profil']],
   courier: [['new', 'inbox', 'Yangi'], ['mine', 'bike', 'Faol'], ['hist', 'chart', 'Tarix']],
-  admin: [['anew', 'inbox', 'Yangi'], ['ahist', 'chart', 'Tarix'], ['aprod', 'menu', 'Menyu'], ['apromo', 'flame', 'Aksiya'], ['agift', 'gift', "Sovg'a"], ['ausers', 'users', 'Xodim'], ['aset', 'sliders', 'Kafe']]
+  admin: [['anew', 'inbox', 'Yangi'], ['ahist', 'chart', 'Tarix'], ['aprod', 'menu', 'Menyu'], ['apromo', 'flame', 'Aksiya'], ['ausers', 'users', 'Xodim'], ['aset', 'sliders', 'Kafe']]
 };
-const VIEWS = { home, orders, about, promos, profile, agift, new: cNew, mine: cMine, hist: cHist, anew: aNew, ahist: aHist, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
+const VIEWS = { home, about, promos, profile, new: cNew, mine: cMine, hist: cHist, anew: aNew, ahist: aHist, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
 const MODE_NAMES = { admin: 'Admin', courier: 'Kuryer', customer: 'Mijoz' };
 
 /* ---- buyurtma holatlari ---- */
@@ -434,7 +442,8 @@ async function savePhone2() {
 let pollBusy = false;
 async function poll() {
   if (pollBusy || !$('#main') || $('#sheet').classList.contains('open') || document.visibilityState === 'hidden') return;
-  if (!['orders','new','mine','anew'].includes(S.tab)) return;
+  if (!['profile','new','mine','anew'].includes(S.tab)) return;
+  const ae = document.activeElement; if (ae && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName)) return;
   pollBusy = true;
   try { await Promise.resolve(go(true)); } finally { pollBusy = false; }
 }
@@ -444,7 +453,8 @@ const loading = silent => { if (!silent) main('<div class="empty">Yuklanmoqda…
 /* ---------------- MIJOZ ---------------- */
 const cartItems = () => Object.entries(S.cart).map(([id, q]) => ({ p: /^c/.test(id) ? (S.custom[id] ? { id, name: S.custom[id].name, final: S.custom[id].final, category: 'Konstruktor', custom: true } : null) : S.menu.products.find(x => x.id == id), q })).filter(x => x.p && x.q > 0);
 const saveCart = () => { localStorage.setItem('cart', JSON.stringify(S.cart)); localStorage.setItem('custom', JSON.stringify(S.custom)); };
-const cartSub = () => cartItems().reduce((s, x) => s + x.p.final * x.q, 0);
+const unitP = p => p.sf != null ? Math.min(p.final, p.sf) : p.final;
+const cartSub = () => cartItems().reduce((s, x) => s + unitP(x.p) * x.q, 0);
 function addCart(id, d) {
   const was = S.cart[id] || 0;
   const q = Math.max(0, Math.min(50, (S.cart[id] || 0) + d));
@@ -512,18 +522,29 @@ function promoCard(r) {
   return `<div class="pc"><div class="pi">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 38)}</div><div><div class="pt">${ic('flame', 14)} -${r.percent}% · ${esc(r.title)}</div><div class="pn">${esc(p.name)}</div><div class="pp"><s>${money(p.price)}</s><b>${money(p.final)}</b></div><button class="pa" onclick="addCart(${p.id},1)">Savatga ${S.cart[p.id] ? '(' + S.cart[p.id] + ')' : '+'}</button></div></div>`;
 }
 function home() {
-  main(`<div class="search"><input id="q" placeholder="Taom yoki ichimlik qidiring" value="${esc(S.q)}" oninput="S.q=this.value;renderList()"></div><div id="austrip"></div><div id="promostrip"></div><div class="chips" id="chips"></div><div id="list" class="grid"></div>`);
+  main(`<div class="search"><input id="q" placeholder="Taom yoki ichimlik qidiring" value="${esc(S.q)}" oninput="S.q=this.value;renderList()"></div><div id="austrip"></div><div id="topfx"></div><div id="promostrip"></div><div class="chips" id="chips"></div><div id="list" class="grid"></div>`);
   renderList();
 }
 function renderList() {
-  const q = S.q.trim().toLowerCase();
-  const cats = ['Barchasi', ...new Set(S.menu.products.map(p => p.category))];
+  if (!$('#list')) return;
+  const q = S.q.trim().toLowerCase(), fxs = S.menu.fx || {}, mc = (S.menu.me || {}).coins || 0;
+  const base = S.menu.products.filter(p => !p.set);
+  const cats = ['Barchasi', ...new Set(base.map(p => p.category))];
   if (!cats.includes(S.cat)) S.cat = 'Barchasi';
-  const aup = S.menu.products.filter(p => p.au);
-  $('#austrip').innerHTML = !q && aup.length ? `<div class="sec">${ic('timer', 18)} Teskari auksion</div><div class="hint">Narx har soniyada tushyapti. Vaqt tugamasdan oling!</div><div class="grid" style="margin-bottom:8px">${aup.map(prodCard).join('')}</div>` : '';
+  const aup = base.filter(p => p.au), auT = (fxs.auction && fxs.auction.title) || 'Teskari narx';
+  $('#austrip').innerHTML = !q && aup.length ? `<div class="rvb"><span class="rvt">${ic('flame', 13)} AKSIYA</span><div class="rvh">${ic('timer', 26)}<div><b>${esc(auT)}</b><small>Narx har soniyada tushyapti. Vaqt tugamasdan oling!</small></div></div><div class="grid">${aup.map(prodCard).join('')}</div></div>` : '';
+  let t = '';
+  if (!q) {
+    if (fxs.builder) t += fxc('chef', fxs.builder.title, `O‘zingiz hohlagan ${esc(fxs.builder.base).toLowerCase()}ni yig‘ing. Narxi ${money(fxs.builder.basePrice)} dan.`, `<button class="btn" onclick="openBuilder()">Yig‘ish</button>`);
+    const sets = S.menu.products.filter(p => p.set);
+    if (sets.length) t += `<div class="sec">${ic('users', 18)} Yangi setlar</div><div class="hint">Birga olsangiz arzonroq: dostlar va oila uchun.</div><div class="grid" style="margin-bottom:10px">${sets.map(prodCard).join('')}</div>`;
+    if (fxs.shop) t += fxc('coin', fxs.shop.title || 'Tangangizni almashtiring', `Hisobingizda: <b>${mc} tanga</b>. Tangalaringizni sovg‘aga almashtiring. Sovg‘a uchun QR kod beriladi.`, `<button class="btn" onclick="openShop()">Almashtirish</button>`);
+  }
+  $('#topfx').innerHTML = t;
   $('#promostrip').innerHTML = !q && S.menu.promos.length ? `<div class="sec">${ic('flame', 18)} Aksiyalar</div><div class="hs">${S.menu.promos.map(promoCard).join('')}</div>` : '';
   $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === S.cat ? 'on' : ''}" onclick="S.cat=this.textContent;renderList()">${esc(c)}</button>`).join('');
-  const ps = S.menu.products.filter(p => (S.cat === 'Barchasi' || p.category === S.cat) && (!q || (p.name + ' ' + p.category + ' ' + (p.description || '')).toLowerCase().includes(q)));
+  const src = q ? S.menu.products : base;
+  const ps = src.filter(p => (S.cat === 'Barchasi' || p.category === S.cat) && (!q || (p.name + ' ' + p.category + ' ' + (p.description || '')).toLowerCase().includes(q)));
   $('#list').innerHTML = ps.length ? ps.map(prodCard).join('') : '<div class="empty" style="grid-column:1/3">Hech narsa topilmadi</div>';
 }
 function promos() {
@@ -536,24 +557,13 @@ function promosView() {
   const fx = S.menu.fx || {}, me = S.menu.me || { coins: 0, coupons: [], cards: [] }, coin = fx.coin || { cv: 20 }, r = S.menu.promos;
   let h = `<h2>Aksiyalar</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${me.coins || 0} tanga</b><small>≈ ${money((me.coins || 0) * coin.cv)} chegirma</small></div></div><div class="wsm">${(me.coupons || []).length} ta kupon</div></div>`;
   if ((me.coupons || []).length) h += `<div class="cpb" style="margin-bottom:10px">${me.coupons.map(c => `<span class="pill new">${esc(c.label)}</span>`).join('')}</div>`;
-  if (false) {
-    const ap = S.menu.products.filter(p => p.au);
-    h += fxc('timer', fx.auction.title, ap.length ? 'Narx har soniyada tushyapti! Vaqt tugamasdan oling.' : 'Hozir auksion yo‘q. Tez orada boshlanadi.', ap.length ? `<div class="grid">${ap.map(prodCard).join('')}</div>` : '');
-  }
-  h += fxc('coin', "Tanga sovg'a", 'Yig‘gan tangalaringizga sovg‘a oling. Sovg‘a uchun QR kod beriladi.', `<button class="btn" onclick="openShop()">Do‘konni ochish</button>`);
-  if (fx.wheel) { const l = leftTxt('wheel', fx.wheel.cool); h += fxc('star', fx.wheel.title, 'Barabanni aylantiring va tanga, chegirma yoki tekin taom yuting.', `<button class="btn" ${l ? 'disabled' : ''} onclick="openWheel()">${l ? 'Keyingisi: ' + l : 'Aylantirish'}</button>`); }
-  if (false) h += fxc('gift', fx.box.title, `Ichidan tekin mahsulot chiqadi. Narxi: ${fx.box.cost} tanga.`, `<button class="btn" onclick="ask('${fx.box.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('box'))">Ochish · ${fx.box.cost} tanga</button>`);
-  if (false) h += fxc('gift', fx.chest.title, `Katta sovrinlar: tanga, chegirma va tekin taomlar. Narxi: ${fx.chest.cost} tanga.`, `<button class="btn" onclick="ask('${fx.chest.cost} tanga sarflanadi. Ochasizmi?',()=>fxOpen('chest'))">Ochish · ${fx.chest.cost} tanga</button>`);
-  if (fx.mdisc) { const l = leftTxt('mdisc', fx.mdisc.cool); h += fxc('flame', fx.mdisc.title, `Tasodifiy chegirma: ${fx.mdisc.min}% dan ${fx.mdisc.max}% gacha!`, `<button class="btn" ${l ? 'disabled' : ''} onclick="fxOpen('mdisc')">${l ? 'Keyingisi: ' + l : 'Chegirmani ochish'}</button>`); }
-  const sets = S.menu.products.filter(p => p.set);
-  if (sets.length) h += fxc('users', 'Setlar', 'Birga olsangiz arzonroq: dostlar va oila uchun.', `<div class="grid">${sets.map(prodCard).join('')}</div>`);
-  if (fx.builder) h += fxc('chef', fx.builder.title, `O‘zingiz hohlagan ${esc(fx.builder.base).toLowerCase()}ni yig‘ing. Narxi ${money(fx.builder.basePrice)} dan.`, `<button class="btn" onclick="openBuilder()">Yig‘ish</button>`);
-  if (fx.collector) { const cs = fx.collector.cards, own = me.cards || []; h += fxc('star', fx.collector.title, `Har buyurtmada bitta kartochka. Hammasini yig‘sangiz: ${esc(fx.collector.reward)}.`, `<div class="cds">${cs.map(c => `<span class="${own.includes(c) ? 'on' : ''}">${esc(c)}</span>`).join('')}</div>`); }
-  if (fx.loyal) { const n = me.loyal || 0, need = fx.loyal.need; h += fxc('receipt', 'Doimiy mijoz sovg‘asi', `${need} ta buyurtmadan keyin ${esc(fx.loyal.name)} tekin!`, `<div class="prog"><i style="width:${Math.min(100, n / need * 100)}%"></i></div><small>${n} / ${need} buyurtma</small>`); }
-  if (fx.cashback) h += fxc('coin', 'Keshbek', `Har xariddan ${fx.cashback.pct}% tangada qaytadi. Mahsulotlar tagida +tanga ko‘rinadi. Tangani buyurtmada chegirma sifatida ishlating.`);
-  if (fx.welcome) h += fxc('gift', 'Yangi mijozga sovg‘a', `Birinchi kirishda ${fx.welcome.coins} tanga beriladi.`);
-  h += r.length ? `<h3>Chegirmali mahsulotlar</h3><div class="grid" style="grid-template-columns:1fr">${r.map(x => `<div class="hs" style="display:block">${promoCard(x).replace('min-width:250px', '')}</div>`).join('')}</div>` : '';
-  if (!r.length && !Object.keys(fx).filter(k => k !== 'coin').length) h += '<div class="empty">Hozircha aksiya yo\'q. Tez orada yangilari qo\'shiladi</div>';
+  let n = 0;
+  if (fx.wheel) { n++; const l = leftTxt('wheel', fx.wheel.cool); h += fxc('star', fx.wheel.title, 'Barabanni aylantiring va tanga, chegirma yoki tekin taom yuting.', `<button class="btn" ${l ? 'disabled' : ''} onclick="openWheel()">${l ? 'Keyingisi: ' + l : 'Aylantirish'}</button>`); }
+  if (fx.collector) { n++; const cs = fx.collector.cards, own = me.cards || []; h += fxc('star', fx.collector.title, `Har buyurtmada bitta kartochka. Hammasini yig‘sangiz: ${esc(fx.collector.reward)}.`, `<div class="cds">${cs.map(c => `<span class="${own.includes(c) ? 'on' : ''}">${esc(c)}</span>`).join('')}</div>`); }
+  if (fx.loyal) { n++; const k = me.loyal || 0, need = fx.loyal.need; h += fxc('receipt', 'Doimiy mijoz sovg‘asi', `${need} ta buyurtmadan keyin ${esc(fx.loyal.name)} tekin!`, `<div class="prog"><i style="width:${Math.min(100, k / need * 100)}%"></i></div><small>${k} / ${need} buyurtma</small>`); }
+  if (fx.welcome) { n++; h += fxc('gift', 'Yangi mijozga sovg‘a', `Birinchi kirishda ${fx.welcome.coins} tanga beriladi.`); }
+  if (r.length) { n++; h += `<h3>Chegirmali mahsulotlar</h3><div class="grid" style="grid-template-columns:1fr">${r.map(x => `<div class="hs" style="display:block">${promoCard(x).replace('min-width:250px', '')}</div>`).join('')}</div>`; }
+  if (!n) h += '<div class="empty">Hozircha aksiya yo\'q. Tez orada yangilari qo\'shiladi</div>';
   main(h);
 }
 function openWheel() {
@@ -870,7 +880,7 @@ function renderCo() {
   if (!it.length) { closeSheet(); return; }
   const m = S.menu.me || {}, c = coCalc(); P.cp = (P.cp || []).filter(id => (m.coupons || []).some(x => x.id === id));
   const cps = m.coupons || [];
-  $('#co').innerHTML = it.map(x => `<div class="coi"><div style="flex:1">${esc(x.p.name)}<br><small style="color:var(--mut)">${money(x.p.final)}</small></div><div class="qty"><button onclick="addCart('${x.p.id}',-1)">−</button><span>${x.q}</span><button onclick="addCart('${x.p.id}',1)">+</button></div></div>`).join('') +
+  $('#co').innerHTML = it.map(x => `<div class="coi"><div style="flex:1">${esc(x.p.name)}<br><small style="color:var(--mut)">${money(unitP(x.p))}</small></div><div class="qty"><button onclick="addCart('${x.p.id}',-1)">−</button><span>${x.q}</span><button onclick="addCart('${x.p.id}',1)">+</button></div></div>`).join('') +
     (cps.length || m.coins ? `<div class="cpn"><b>Kupon va tangalar</b><div class="cpb">${cps.map(k => `<button class="cp ${(P.cp || []).includes(k.id) ? 'on' : ''}" onclick="togCp('${k.id}')">${esc(k.label)}</button>`).join('')}${m.coins ? `<button class="cp ${P.coins ? 'on' : ''}" onclick="P.coins=!P.coins;renderCo()">${m.coins} tanga ishlatish</button>` : ''}</div></div>` : '') +
     `${boxInfo(c.sub)}<div class="line"><span>Taomlar</span><span>${money(c.sub)}</span></div>${c.disc ? `<div class="line"><span>Kupon chegirmasi</span><span>−${money(c.disc)}</span></div>` : ''}${c.cu ? `<div class="line"><span>Tanga (${c.cu} ta)</span><span>−${money(c.cv)}</span></div>` : ''}<div class="line"><span>Yetkazib berish</span><span>${money(c.fee)}</span></div><div class="line t"><span>Jami</span><span>${money(Math.max(0, c.sub - c.disc - c.cv) + c.fee)}</span></div>`;
   const b = $('#confirm'); if (b) b.disabled = P.lat == null;
@@ -933,7 +943,7 @@ async function placeOrder() {
   try {
     const o = await api('/orders', 'POST', { items: cartItems().map(x => x.p.custom ? { id: x.p.id, qty: x.q, opts: S.custom[x.p.id].opts } : { id: x.p.id, qty: x.q }), coupons: P.cp, useCoins: P.coins, lat: P.lat, lng: P.lng, address: $('#addr').value, phone, note: $('#note').value, phone2: ($('#phone2') || {}).value || '' });
     S.cart = {}; S.custom = {}; saveCart(); loadMenu().catch(() => {});
-    closeSheet(); toast('Buyurtma qabul qilindi'); S.tab = 'orders'; shell(); go(); openTrack(o.id);
+    closeSheet(); toast('Buyurtma qabul qilindi'); S.tab = 'profile'; shell(); go(); openTrack(o.id);
   } catch (e) { toast(e.message); b.disabled = false; }
 }
 
@@ -1063,7 +1073,7 @@ function ensureGeo(on, ids) {
 async function cNew(silent) {
   loading(silent);
   try {
-    const l = await api('/courier/orders?type=new');
+    const l = await api('/courier/orders?type=new'); if (S.tab !== 'new') return;
     main(`<div id="zb">${zoneBanner()}</div>` + cafeBtn() + `<h2>Yangi buyurtmalar</h2>` + (l.length ? l.map(o => orderCard(o, `<div class="om">${ic('pin', 13)} ${esc(o.address)}</div>`)).join('') : '<div class="empty">Hozircha yangi buyurtma yo\'q<br>Yangisi kelsa, botdan xabar olasiz.</div>'));
     if (!silent) checkZone();
   } catch (e) { toast(e.message); }
@@ -1071,7 +1081,7 @@ async function cNew(silent) {
 async function cMine(silent) {
   loading(silent);
   try {
-    const l = await api('/courier/orders?type=mine'); ensureGeo(l.length > 0, l.map(o => o.id));
+    const l = await api('/courier/orders?type=mine'); if (S.tab !== 'mine') return; ensureGeo(l.length > 0, l.map(o => o.id));
     main(`<div id="zb">${zoneBanner()}</div>` + cafeBtn() + `<h2>Faol buyurtmalarim</h2>` + (l.length ? l.map(o => orderCard(o, `<div class="om">${ic('pin', 13)} ${esc(o.address)}</div>`)).join('') : '<div class="empty">Faol buyurtma yo\'q.<br>«Yangi» bo\'limidan buyurtma qabul qiling.</div>'));
     if (!silent) checkZone();
   } catch (e) { toast(e.message); }
@@ -1079,7 +1089,7 @@ async function cMine(silent) {
 async function cHist(silent) {
   loading(silent);
   try {
-    const l = await api('/courier/orders?type=hist');
+    const l = await api('/courier/orders?type=hist'); if (S.tab !== 'hist') return;
     main(`<h2>Mening tarixim</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(l.reduce((s, o) => s + o.delivery, 0)).replace(" so'm", '')}</b><span>Yetkazish haqi</span></div><div class="stat"><b>${money(l.reduce((s, o) => s + o.total, 0)).replace(" so'm", '')}</b><span>Jami summa</span></div></div>` + (l.length ? l.map(o => orderCard(o)).join('') : '<div class="empty">Hali yetkazilgan buyurtma yo\'q</div>'));
   } catch (e) { toast(e.message); }
 }
@@ -1090,6 +1100,7 @@ async function aNew(silent) {
   loading(silent);
   try {
     const l = (await api('/admin/orders')).filter(o => ['new', 'accepted'].includes(o.status));
+    if (S.tab !== 'anew') return;
     const w = o => o.status === 'new' && !o.handedAt;
     l.sort((a, b) => (w(b) - w(a)) || b.id - a.id);
     main(`<h2>Yangi buyurtmalar</h2><div class="stats"><div class="stat"><b>${l.filter(w).length}</b><span>Topshirish kerak</span></div><div class="stat"><b>${l.filter(o => o.status === 'new' && o.handedAt).length}</b><span>Kuryer kutilmoqda</span></div><div class="stat"><b>${l.filter(o => o.status === 'accepted').length}</b><span>Yo'lda</span></div></div>` +
@@ -1099,13 +1110,14 @@ async function aNew(silent) {
 async function aHist(silent) {
   loading(silent);
   try {
-    const l = (await api('/admin/orders')).filter(o => ['delivered', 'cancelled'].includes(o.status)); const dn = l.filter(o => o.status === 'delivered');
+    const l = (await api('/admin/orders')).filter(o => ['delivered', 'cancelled'].includes(o.status)); if (S.tab !== 'ahist') return; const dn = l.filter(o => o.status === 'delivered');
     main(`<h2>Buyurtmalar tarixi</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Jami</span></div><div class="stat"><b>${dn.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(dn.reduce((a, o) => a + o.total, 0)).replace(" so'm", '')}</b><span>Daromad</span></div></div>` +
       (l.length ? l.map(admCard).join('') : '<div class="empty">Tarix hali bo\'sh</div>'));
   } catch (e) { toast(e.message); }
 }
 async function aProd() {
   await loadMenu();
+  if (S.tab !== 'aprod') return;
   const l = S.menu.products.filter(p => !p.set);
   main(`<h2>Mahsulotlar</h2><button class="btn" style="margin:0 0 10px" onclick="prodForm()">${ic('plus', 18)} Mahsulot qo'shish</button>` +
     (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;flex:none">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 24)}</div><div style="min-width:0"><b>${esc(p.name)} <span class="pid">ID ${p.id}</span></b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">${ic('edit', 15)}</button><button class="sm red" onclick="delProd(${p.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
@@ -1145,9 +1157,11 @@ async function clearProdImage(id) { ask("Mahsulot rasmi butunlay o'chirilsinmi?"
 let AFX = null;
 async function aPromo() {
   await loadMenu();
+  if (S.tab !== 'apromo') return;
   try {
-    const l = await api('/admin/promos'); AFX = await api('/admin/fx');
-    main(`<h2>Maxsus aksiyalar</h2>` + Object.keys(AFX.schema).map((k, i) => `<div class="fxl" onclick="fxForm('${k}')"><div><b>${i + 1}. ${esc(AFX.schema[k].t)}</b><small class="${AFX.vals[k].on ? 'on' : ''}">${AFX.vals[k].on ? 'Faol' : 'O\'chiq'}</small></div>${ic('chev', 18)}</div>`).join('') +
+    const l = await api('/admin/promos'); AFX = await api('/admin/fx'); G = await api('/admin/gift');
+    if (S.tab !== 'apromo') return;
+    main(`<h2>Maxsus aksiyalar</h2><button class="btn" style="margin:0 0 10px" onclick="openScan()">${ic('scan', 18)} Sovrin kodini skanerlash</button>` + Object.keys(AFX.schema).map((k, i) => `<div class="fxl" onclick="fxForm('${k}')"><div><b>${i + 1}. ${esc(AFX.schema[k].t)}</b><small class="${AFX.vals[k].on ? 'on' : ''}">${AFX.vals[k].on ? 'Faol' : 'O\'chiq'}</small></div>${ic('chev', 18)}</div>`).join('') +
       `<h2 style="margin-top:18px">Mahsulot aksiyalari</h2><button class="btn" style="margin:0 0 10px" onclick="promoForm()">${ic('plus', 18)} Aksiya qo'shish</button>` +
       (l.length ? l.map(r => `<div class="ur"><div><b>${esc(r.title)}</b><small>${esc(r.productName)} · -${r.percent}% · ${r.active ? 'Faol' : 'O\'chiq'}</small></div><div style="flex:none"><button class="sm" onclick="togPromo(${r.id})">${r.active ? 'O\'chirish' : 'Yoqish'}</button><button class="sm red" onclick="delPromo(${r.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Aksiya yo\'q. Biror taomga chegirma bering — u menyu boshida chiqadi.</div>'));
   } catch (e) { toast(e.message); }
@@ -1164,15 +1178,16 @@ function fxInput(key, kind, label, v, opts) {
 }
 function fxForm(k) {
   const s = AFX.schema[k], v = AFX.vals[k];
-  const au = k === 'auction' ? (() => { const run = v.startedAt && Date.now() < v.startedAt + v.mins * 60000; return `<div class="row"><button class="btn" style="margin-top:0" onclick="fxAu('start')">${run ? 'Qayta boshlash' : 'Auksionni boshlash'}</button>${run ? `<button class="btn red" style="margin-top:0" onclick="fxAu('stop')">To'xtatish</button>` : ''}</div><div class="hint">${run ? 'Auksion hozir ketyapti.' : 'Avval sozlamani saqlang, keyin boshlang.'}</div>` })() : '';
-  sheet(`<h2>${esc(s.t)}</h2><label class="sw"><input type="checkbox" id="fx_on" ${v.on ? 'checked' : ''}> Yoqilgan</label>${s.f.map(([key, kind, label, , opts]) => fxInput(key, kind, label, v[key], opts)).join('')}<button class="btn" onclick="saveFx('${k}')">Saqlash</button>${au}`);
+  const au = k === 'auction' ? (() => { const run = v.startedAt && Date.now() < v.startedAt + v.mins * 60000; return `<div class="row"><button class="btn" style="margin-top:0" onclick="fxAu('start')">${run ? 'Qayta boshlash' : 'Teskari narxni boshlash'}</button>${run ? `<button class="btn red" style="margin-top:0" onclick="fxAu('stop')">To'xtatish</button>` : ''}</div><div class="hint">${run ? 'Teskari narx hozir ketyapti.' : 'Avval sozlamani saqlang, keyin boshlang.'}</div>` })() : '';
+  const pr = s.gift ? `<h3 style="margin-top:4px">Sovrinlar</h3>${(G.prizes || []).filter(p => p.kind === s.gift).map(p => `<div class="ur"><div><b>${esc(p.name)}</b><small>${esc(PT[p.type] || p.type)}${p.productId ? ' · ' + esc((S.menu.products.find(x => x.id === p.productId) || {}).name || 'ID ' + p.productId) : ''}${p.value ? ' · ' + p.value : ''} · ${p.hours || 0} soat${s.gift === 'shop' ? ' · ' + p.cost + ' tanga' : ' · ehtimol ' + (p.weight || 1)}</small></div><button class="sm red" onclick="delPrize('${p.id}','${k}')">${ic('trash', 15)}</button></div>`).join('') || '<div class="hint">Hali sovrin yo‘q</div>'}<button class="btn2" style="margin-top:0" onclick="prizeForm('${s.gift}','${k}')">${ic('plus', 18)} Sovrin qo'shish</button><div class="hint" style="margin-top:8px">Sovrin qo‘shgandan so‘ng pastdagi sozlamalarni saqlang.</div>` : '';
+  sheet(`<h2>${esc(s.t)}</h2>${pr}<label class="sw"><input type="checkbox" id="fx_on" ${v.on ? 'checked' : ''}> Yoqilgan</label>${s.f.map(([key, kind, label, , opts]) => fxInput(key, kind, label, v[key], opts)).join('')}<button class="btn" onclick="saveFx('${k}')">Saqlash</button>${au}`);
 }
 async function saveFx(k) {
   const b = { on: $('#fx_on').checked };
   AFX.schema[k].f.forEach(([key, kind]) => { b[key] = kind === 'prods' ? [...document.querySelectorAll('.fxp_' + key + ':checked')].map(e => e.value) : $('#fx_' + key).value; });
   try { await api('/admin/fx/' + k, 'PUT', b); closeSheet(); toast('Saqlandi'); aPromo(); } catch (e) { toast(e.message); }
 }
-async function fxAu(a) { try { await api('/admin/fx/auction/' + a, 'POST'); closeSheet(); toast(a === 'start' ? 'Auksion boshlandi' : 'To\'xtatildi'); aPromo(); } catch (e) { toast(e.message); } }
+async function fxAu(a) { try { await api('/admin/fx/auction/' + a, 'POST'); closeSheet(); toast(a === 'start' ? 'Teskari narx boshlandi' : 'To\'xtatildi'); aPromo(); } catch (e) { toast(e.message); } }
 function promoForm() {
   sheet(`<h2>Yangi aksiya</h2><label>Mahsulot</label><select id="rp">${S.menu.products.filter(p => !p.set).map(p => `<option value="${p.id}">${esc(p.name)} (${money(p.price)})</option>`).join('')}</select>
   <label>Aksiya nomi</label><input id="rt" placeholder="Masalan: Kun taomi">
@@ -1187,7 +1202,7 @@ function delPromo(id) { ask("Aksiya o'chirilsinmi?", async () => { try { await a
 
 async function aUsers() {
   try {
-    const l = await api('/admin/users');
+    const l = await api('/admin/users'); if (S.tab !== 'ausers') return;
     const row = u => `<div class="ur"><div><b>${esc(u.name)}</b><small>ID: ${u.id}${u.username ? ' · @' + esc(u.username) : ''}</small></div>${u.fixed ? '<span class="pill">Asosiy admin</span>' : `<select onchange="setRole(${u.id},this.value)"><option value="customer" ${u.role === 'customer' ? 'selected' : ''}>Mijoz</option><option value="courier" ${u.role === 'courier' ? 'selected' : ''}>Kuryer</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option></select>`}</div>`;
     const staff = l.filter(u => u.role !== 'customer'), cust = l.filter(u => u.role === 'customer');
     main(`<h2>Xodim qo'shish</h2><input id="uid" type="number" inputmode="numeric" placeholder="Telegram ID raqami"><select id="urole"><option value="courier">Kuryer</option><option value="admin">Admin</option></select><button class="btn" style="margin-top:0" onclick="addUser()">Unvon berish</button>
@@ -1218,6 +1233,7 @@ function aSet() {
   loadMaps().then(() => {
     const el = $('#map'); if (!el) return;
     defineMask();
+    if (S.tab !== 'aset') return;
     SM.map = newMap(el, c, 14);
     SM.mask = new L.ZoneMask(SM.zones).addTo(SM.map);
     SM.zg = L.layerGroup().addTo(SM.map);
@@ -1268,18 +1284,20 @@ const prizeHtml = p => `<div class="qrb"><b>${esc(p.name)}</b><div class="qr" da
 const fillQr = () => document.querySelectorAll('[data-qr]').forEach(e => { if (!e.firstChild) drawQr(e, e.dataset.qr); });
 function prizeQr(code, name) { sheet(`<h2>Sovrin kodingiz</h2>${prizeHtml({ code, name })}<button class="btn" onclick="closeSheet()">Yopish</button>`); fillQr(); }
 
-async function profile() {
-  loading();
-  const me = S.me, mm = S.menu.me || {};
+async function profile(silent) {
+  loading(silent);
+  const me = S.me;
   try {
-    const [pz, os] = await Promise.all([api('/me/prizes').catch(() => []), api('/orders/mine').catch(() => [])]);
+    const [pz, os] = await Promise.all([api('/me/prizes').catch(() => []), api('/orders/mine').catch(() => []), loadMenu().catch(() => {})]);
+    if (S.tab !== 'profile') return;
+    const mm = S.menu.me || {};
     const act = pz.filter(p => !p.used && (!p.exp || p.exp > Date.now() + S.skew));
     main(`<h2>Profil</h2><div class="wallet"><div>${ic('user', 30)}<div><b>${esc(me.name)}</b><small>${esc(me.phone || 'Raqam ulanmagan')}</small></div></div><div class="wsm">${mm.coins || 0} tanga</div></div>
     ${me.phone ? '' : `<button class="btn" style="margin:0 0 8px" onclick="linkPhone()">${ic('phone', 18)} Telegramdan raqamni ulash</button>`}
     <label>Qo‘shimcha bog‘lanish raqami (ixtiyoriy)</label><div class="row"><input id="p2b" type="tel" placeholder="+998 ..." value="${esc(me.phone2 || '')}"><button class="sm fire" style="margin:0 0 8px;height:46px" onclick="saveP2b()">Saqlash</button></div>
     ${(mm.gifts || []).map(g => `<div class="giftb">${ic('gift', 16)} Keyingi buyurtmangizga: ${esc(g)}</div>`).join('')}
     <h3>Sovrinlarim (${act.length})</h3>${act.map(prizeHtml).join('') || '<div class="empty" style="padding:14px">Hozircha sovrin yo‘q</div>'}
-    <h3>Buyurtmalarim</h3>${os.length ? os.map(o => orderCard(o)).join('') : '<div class="empty" style="padding:14px">Buyurtma yo‘q</div>'}`);
+    <h3>Buyurtmalarim (${os.length})</h3>${os.length ? os.map(o => orderCard(o)).join('') : '<div class="empty" style="padding:14px">Hali buyurtma bermagansiz.<br>Menyudan tanlang va birinchi buyurtmangizni bering</div>'}`);
     fillQr();
   } catch (e) { toast(e.message); }
 }
@@ -1302,40 +1320,35 @@ async function sendSupport() {
 async function openShop() {
   try {
     const l = await api('/shop'), c = S.menu.me.coins || 0;
-    sheet(`<h2>Tanga sovg'a</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${c} tanga</b><small>Hisobingizda</small></div></div></div>` + (l.map(i => `<div class="fxl" style="cursor:default"><div><b>${esc(i.name)}</b><small>${i.cost} tanga</small></div><button class="sm fire" style="margin:0" ${c < i.cost ? 'disabled' : ''} onclick="buyShop('${i.id}')">Olish</button></div>`).join('') || '<div class="empty">Hozircha sovg‘a yo‘q</div>'));
+    sheet(`<h2>Tangangizni almashtiring</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${c} tanga</b><small>Hisobingizda</small></div></div></div>` + (l.map(i => `<div class="fxl" style="cursor:default"><div><b>${esc(i.name)}</b><small>${i.cost} tanga</small></div><button class="sm fire" style="margin:0" ${c < i.cost ? 'disabled' : ''} onclick="buyShop('${i.id}')">Olish</button></div>`).join('') || '<div class="empty">Hozircha sovg‘a yo‘q</div>'));
   } catch (e) { toast(e.message); }
 }
 function buyShop(id) { ask('Tangalaringiz yechiladi. Davom etamizmi?', async () => { try { const r = await api('/shop/' + id + '/buy', 'POST'); S.menu.me = r.me || S.menu.me; closeSheet(); prizeQr(r.code, r.text || 'Sovg‘a'); } catch (e) { toast(e.message); } }); }
 function askPhoneOnce() { if (S.me.phone || !tg || !tg.requestContact || sessionStorage.getItem('pa')) return; sessionStorage.setItem('pa', 1); sheet(`<div class="fxres">${ic('phone', 56)}<h2>Raqamingizni ulang</h2><p>Buyurtma va sovrinlar uchun Telegram raqamingiz kerak.</p><button class="btn" onclick="closeSheet();linkPhone()">Ruxsat berish</button></div>`); }
 
 /* ---- ADMIN: sovg'a sozlamalari + skaner ---- */
-let G = null;
-async function agift() {
-  loading();
-  try {
-    G = await api('/admin/gift'); const c = G.cfg || {}, K = { wheel: 'Omad barabani', box: 'Sirli quti', shop: "Tanga sovg'a" };
-    main(`<h2>Sovg'a tizimi</h2><button class="btn" style="margin:0 0 10px" onclick="openScan()">${ic('scan', 18)} Skanerlash / kod kiritish</button>
-    <h3>Umumiy sozlamalar</h3>
-    <label>1 tanga = necha so'm</label><input id="g_cs" type="number" value="${esc(c.coinSom || 20)}">
-    <label>Sirli quti: buyurtma chegarasi (so'm). Shundan ortiq buyurtmada quti ochiladi</label><input id="g_bm" type="number" value="${esc(c.boxMin || 0)}">
-    <label>Sirli quti sovrini amal qilish muddati (soat)</label><input id="g_bh" type="number" value="${esc(c.boxHours || 72)}">
-    <button class="btn" style="margin-top:0" onclick="saveGift()">Saqlash</button>
-    ${Object.keys(K).map(k => `<h3>${K[k]} sovrinlari</h3>${G.prizes.filter(p => p.kind === k).map(p => `<div class="ur"><div><b>${esc(p.name)}</b><small>${esc(p.type)}${p.productId ? ' · mahsulot ID ' + p.productId : ''}${p.value ? ' · ' + p.value : ''} · ${p.hours || 0} soat${k === 'shop' ? ' · ' + p.cost + ' tanga' : ' · ehtimol ' + (p.weight || 1)}</small></div><button class="sm red" onclick="delPrize('${p.id}')">${ic('trash', 15)}</button></div>`).join('') || '<div class="hint">Hali yo‘q</div>'}<button class="btn2" style="margin-top:0" onclick="prizeForm('${k}')">${ic('plus', 18)} Qo'shish</button>`).join('')}`);
-  } catch (e) { toast(e.message); }
-}
-async function saveGift() { try { await api('/admin/gift', 'PUT', { coinSom: $('#g_cs').value, boxMin: $('#g_bm').value, boxHours: $('#g_bh').value }); toast('Saqlandi'); } catch (e) { toast(e.message); } }
-function prizeForm(k) {
+let G = null, PFK = null;
+const PT = { item: 'Tekin narsa (QR)', discount: 'Chegirma', free: 'Tekin mahsulot', coin: 'Tanga' };
+async function reopenFx(k) { try { G = await api('/admin/gift'); fxForm(k); } catch (e) { toast(e.message); } }
+function prizeForm(k, fk) {
+  PFK = fk || null;
+  const ps = S.menu.products.filter(p => !p.set);
   sheet(`<h2>Yangi sovrin</h2><label>Sovrin nomi (mijozga ko'rinadi)</label><input id="pz_n" placeholder="Masalan: Choy yoki Lavashga -20%">
   <label>Turi</label><select id="pz_t" onchange="document.getElementById('pz_v').placeholder=this.value==='discount'?'Chegirma %':this.value==='coin'?'Tanga soni':'Kerak emas'"><option value="item">Tekin narsa (kafeda olinadi, QR kod)</option><option value="discount">Mahsulotga chegirma % (buyurtmada)</option><option value="free">Tekin mahsulot (buyurtmaga qo'shiladi)</option><option value="coin">Tanga</option></select>
-  <input id="pz_v" type="number" placeholder="Kerak emas"><label>Mahsulot ID (chegirma / tekin mahsulot uchun)</label><input id="pz_p" type="number" placeholder="Masalan: 3" oninput="document.getElementById('pz_pn').textContent=((S.menu.products.find(x=>x.id==this.value)||{}).name)||''"><div class="hint" id="pz_pn"></div>
+  <input id="pz_v" type="number" placeholder="Kerak emas"><label>Mahsulot (chegirma / tekin mahsulot uchun)</label><select id="pz_p"><option value="0">— tanlang —</option>${ps.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
   <label>Amal qilish muddati (soat)</label><input id="pz_h" type="number" value="72">
   ${k === 'shop' ? '<label>Narxi (tanga)</label><input id="pz_c" type="number">' : '<label>Tushish ehtimoli (1, 2, 3…)</label><input id="pz_w" type="number" value="1">'}
   <button class="btn" onclick="savePrize('${k}')">Saqlash</button>`);
 }
 async function savePrize(k) {
-  try { await api('/admin/prizes', 'POST', { kind: k, name: $('#pz_n').value, type: $('#pz_t').value, value: $('#pz_v').value, productId: $('#pz_p').value, hours: $('#pz_h').value, weight: $('#pz_w') ? $('#pz_w').value : 1, cost: $('#pz_c') ? $('#pz_c').value : 0 }); closeSheet(); toast('Qo‘shildi'); agift(); } catch (e) { toast(e.message); }
+  try {
+    await api('/admin/prizes', 'POST', { kind: k, name: $('#pz_n').value, type: $('#pz_t').value, value: $('#pz_v').value, productId: $('#pz_p').value, hours: $('#pz_h').value, weight: $('#pz_w') ? $('#pz_w').value : 1, cost: $('#pz_c') ? $('#pz_c').value : 0 });
+    toast('Qo‘shildi');
+    if (PFK) await reopenFx(PFK); else closeSheet();
+  } catch (e) { toast(e.message); }
 }
-function delPrize(id) { ask("O'chirilsinmi?", async () => { try { await api('/admin/prizes/' + id, 'DELETE'); agift(); } catch (e) { toast(e.message); } }); }
+function delPrize(id, k) { ask("Sovrin o'chirilsinmi?", async () => { try { await api('/admin/prizes/' + id, 'DELETE'); await reopenFx(k); } catch (e) { toast(e.message); } }); }
+
 function openScan() {
   sheet(`<h2>Sovrinni tekshirish</h2>${tg && tg.showScanQrPopup ? `<button class="btn" style="margin-top:0" onclick="camScan()">${ic('scan', 18)} Kamera bilan skanerlash</button>` : ''}<label>Yoki 5 xonali kod</label><input id="sc" inputmode="numeric" maxlength="5" placeholder="12345"><button class="btn" onclick="checkCode($('#sc').value)">Tekshirish</button><div id="scr"></div>`);
 }
