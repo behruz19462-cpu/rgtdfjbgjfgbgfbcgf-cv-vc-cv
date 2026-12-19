@@ -315,6 +315,24 @@ nav button.on:after{background:linear-gradient(90deg,#c9a24a,#e3c36f)}
 <div id="sheet"></div>
 <div id="toast"></div>
 <script>
+/* ===== Render (API) manzili va qurilma keshi ===== */
+// Netlify'da joylashganda API Render'da turadi. SHU YERGA o'z Render manzilingizni yozing:
+const API = location.hostname.endsWith('.onrender.com') ? '' : 'https://RENDER-NOMI.onrender.com';
+const IMG = u => (typeof u === 'string' && u.startsWith('/uploads/')) ? API + u : u;
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+// Service worker: sahifa, rasmlar va kutubxonalarni telefonda saqlaydi
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+// Menyudagi barcha rasmlarni oldindan telefonga yuklab qo'yadi (yangi mahsulot rasmi ham)
+function precacheImages(urls) {
+  urls = [...new Set((urls || []).filter(Boolean).map(IMG))];
+  if (!urls.length) return;
+  setTimeout(() => {
+    const c = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (c) c.postMessage({ type: 'precache', urls });
+    else urls.forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; });
+  }, 400);
+}
 const BRAND = 'Şehir Cafe';
 const fixCfg = c => { if (c) c.name = BRAND; return c; };
 setTimeout(() => { const sp = document.getElementById('splash'); sp.classList.add('hide'); setTimeout(() => sp.remove(), 600); }, 2200);
@@ -376,7 +394,7 @@ const catIc = (c, s = 40) => { c = (c || '').toLowerCase(); return ic(c.includes
 async function api(p, m = 'GET', b) {
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 18000);
   try {
-    const r = await fetch('/api' + p, { method: m, cache: 'no-store', signal: controller.signal,
+    const r = await fetch(API + '/api' + p, { method: m, cache: 'no-store', signal: controller.signal,
       headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' },
       body: b !== undefined ? JSON.stringify(b) : undefined });
     const j = await r.json().catch(() => ({}));
@@ -403,16 +421,42 @@ const stKey = o => o.status === 'cancelled' || o.status === 'delivered' ? o.stat
 const pill = o => { const k = stKey(o); return `<span class="pill ${k}">${ST[k]}</span>`; };
 
 async function boot() {
+  if (API.includes('RENDER-NOMI')) { $('#app').innerHTML = '<div class="err">index.html boshidagi API qatoriga Render manzilini yozing</div>'; return; }
+  // 1) Avval telefondagi keshdan darhol ko'rsatamiz (internet kutmaydi)
+  const uid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
+  const c = lsGet('sc_boot_v1');
+  let painted = false;
+  if (c && c.me && c.cfg && c.menu && c.menu.products && (!uid || c.me.id === uid)) {
+    S.me = c.me; S.cfg = fixCfg(c.cfg); S.menu = c.menu; S.skew = 0; S.mode = c.me.role;
+    setMode(S.mode); painted = true;
+  }
+  // 2) Keyin serverdan yangilaymiz
   let d = null;
-  try { d = await api('/me'); S.me = d.user; S.cfg = fixCfg(d.cfg); S.mode = d.user.role; }
-  catch (e) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
-  await loadMenu();
-  setMode(S.mode);
+  try { d = await api('/me'); }
+  catch (e) {
+    if (!painted) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
+    toast('Internet sekin yoki yo‘q. Saqlangan ma’lumot ko‘rsatilmoqda'); setInterval(poll, 20000); return;
+  }
+  const roleChanged = painted && S.me.role !== d.user.role;
+  S.me = d.user; S.cfg = fixCfg(d.cfg);
+  if (!painted || roleChanged || !modesFor().includes(S.mode)) S.mode = d.user.role;
+  try { await loadMenu(); }
+  catch (e) { if (!painted) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; } }
+  if (!painted || roleChanged) setMode(S.mode); else { shell(); go(true); }
   if (d && d.welcome) setTimeout(() => toast(`Xush kelibsiz! Sizga ${d.welcome} tanga sovg'a qilindi`), 2600);
-  setInterval(poll, 15000);
+  setInterval(poll, 20000);
   if (S.me.role === 'customer') setTimeout(askPhoneOnce, 2800);
 }
-async function loadMenu() { S.menu = await api('/menu'); S.skew = (S.menu.now || Date.now()) - Date.now(); }
+async function loadMenu() {
+  S.menu = await api('/menu'); S.skew = (S.menu.now || Date.now()) - Date.now();
+  if (S.me) lsSet('sc_boot_v1', { me: S.me, cfg: S.cfg, menu: S.menu, t: Date.now() });
+  precacheImages([...(S.menu.products || []).map(p => p.image), ...(S.menu.promos || []).map(r => r.product && r.product.image)]);
+}
+// Ilovaga qaytganda menyu yangilanadi (yangi mahsulot va rasmlar avtomatik keshlanadi)
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && S.me && S.mode === 'customer' && S.tab === 'home' && !$('#sheet').classList.contains('open'))
+    loadMenu().then(() => { if (S.tab === 'home') renderList(); }).catch(() => {});
+});
 function modesFor() { return S.me.role === 'admin' ? ['admin', 'courier', 'customer'] : S.me.role === 'courier' ? ['courier', 'customer'] : ['customer']; }
 function setMode(m) { S.mode = m; S.tab = TABS[m][0][0]; shell(); go(); if (m !== 'courier') ensureGeo(false); else api('/courier/orders?type=mine').then(l => ensureGeo(l.length > 0, l.map(o => o.id))).catch(() => {}); }
 function setTab(t) { S.tab = t; shell(); go(); }
@@ -481,7 +525,7 @@ function renderRec() {
   const l = recList(RECP), got = l.some(p => S.cart[p.id]);
   $('#rec').onclick = e => { if (e.target.id === 'rec') closeRec(); };
   $('#rec').innerHTML = `<div class="recb"><div class="rech"><div><h3>Birga olasizmi?</h3><small>${esc(RECP.name)} bilan ko'pincha shularni ham olishadi</small></div><button class="x" onclick="closeRec()">${ic('x', 18)}</button></div>
-  <div class="recl">${l.map(p => `<div class="reci"><div class="ri">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 26)}</div><div class="rn"><b>${esc(p.name)}</b><span>${money(p.final)}</span></div>${qtyCtl(p.id)}</div>`).join('')}</div>
+  <div class="recl">${l.map(p => `<div class="reci"><div class="ri">${p.image ? `<img src="${esc(IMG(p.image))}">` : catIc(p.category, 26)}</div><div class="rn"><b>${esc(p.name)}</b><span>${money(p.final)}</span></div>${qtyCtl(p.id)}</div>`).join('')}</div>
   <div class="recf"><button class="btn ${got ? '' : 'no'}" onclick="closeRec()">${got ? 'Tayyor, davom etish' : 'Kerak emas'}</button></div></div>`;
 }
 function cartBar() {
@@ -492,7 +536,7 @@ function cartBar() {
 }
 const qtyCtl = id => { const q = S.cart[id] || 0; return q ? `<div class="qty"><button onclick="addCart(${id},-1)">−</button><span>${q}</span><button onclick="addCart(${id},1)">+</button></div>` : `<button class="add" onclick="addCart(${id},1)">${ic('plus', 20)}</button>`; };
 function prodCard(p) {
-  return `<div class="card"><div class="img">${p.image ? `<img src="${esc(p.image)}" loading="lazy">` : catIc(p.category, 44)}${p.discount ? `<b class="badge">-${p.discount}%</b>` : ''}${p.au ? `<b class="aut">${ic('timer', 12)} <span data-at="${p.id}">${mmss(p.au.e - Date.now() - S.skew)}</span></b>` : ''}</div>
+  return `<div class="card"><div class="img">${p.image ? `<img src="${esc(IMG(p.image))}" loading="lazy">` : catIc(p.category, 44)}${p.discount ? `<b class="badge">-${p.discount}%</b>` : ''}${p.au ? `<b class="aut">${ic('timer', 12)} <span data-at="${p.id}">${mmss(p.au.e - Date.now() - S.skew)}</span></b>` : ''}</div>
   <div class="nm">${esc(p.name)} <span class="pid">#${p.id}</span></div>${p.gift ? `<div class="giftb" style="margin:0 0 4px;padding:4px 8px">Sizga: ${esc(p.gift)}</div>` : ''}<div class="ds">${esc(p.description || '')}</div>
   <div class="pr"><div>${p.discount ? `<s>${money(p.price)}</s>` : ''}<strong ${p.au ? `data-ap="${p.id}"` : ''}>${money(p.final)}</strong>${coinTag(p)}</div>${qtyCtl(p.id)}</div></div>`;
 }
@@ -519,7 +563,7 @@ setInterval(() => {
 }, 1000);
 function promoCard(r) {
   const p = r.product;
-  return `<div class="pc"><div class="pi">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 38)}</div><div><div class="pt">${ic('flame', 14)} -${r.percent}% · ${esc(r.title)}</div><div class="pn">${esc(p.name)}</div><div class="pp"><s>${money(p.price)}</s><b>${money(p.final)}</b></div><button class="pa" onclick="addCart(${p.id},1)">Savatga ${S.cart[p.id] ? '(' + S.cart[p.id] + ')' : '+'}</button></div></div>`;
+  return `<div class="pc"><div class="pi">${p.image ? `<img src="${esc(IMG(p.image))}">` : catIc(p.category, 38)}</div><div><div class="pt">${ic('flame', 14)} -${r.percent}% · ${esc(r.title)}</div><div class="pn">${esc(p.name)}</div><div class="pp"><s>${money(p.price)}</s><b>${money(p.final)}</b></div><button class="pa" onclick="addCart(${p.id},1)">Savatga ${S.cart[p.id] ? '(' + S.cart[p.id] + ')' : '+'}</button></div></div>`;
 }
 function home() {
   main(`<div class="search"><input id="q" placeholder="Taom yoki ichimlik qidiring" value="${esc(S.q)}" oninput="S.q=this.value;renderList()"></div><div id="austrip"></div><div id="topfx"></div><div id="promostrip"></div><div class="chips" id="chips"></div><div id="list" class="grid"></div>`);
@@ -608,7 +652,7 @@ async function orders(silent) {
     main(`<h2>Buyurtmalarim</h2>` + (l.length ? l.map(o => orderCard(o)).join('') : '<div class="empty">Hali buyurtma bermagansiz.<br>Menyudan tanlang va birinchi buyurtmangizni bering</div>'));
   } catch (e) { toast(e.message); }
 }
-function printReceipt(text) { window.open('/print-receipt?text=' + encodeURIComponent(text || ''), '_blank'); }
+function printReceipt(text) { window.open(API + '/print-receipt?text=' + encodeURIComponent(text || ''), '_blank'); }
 function receiptPanel(o, canPrint = false) {
   if (!o.receiptText) return '';
   return `<details onclick="event.stopPropagation()" style="margin-top:10px;text-align:left">
@@ -954,7 +998,7 @@ async function openTrack(id) {
   sheet(`<h2>Buyurtma #${o.id}</h2><div id="map" class="map"></div><div id="trk"></div>`);
   T = { id, o, skew: o.now - Date.now() };
   renderTrk();
-  S.trk = setInterval(refreshTrk, 4000);
+  S.trk = setInterval(refreshTrk, 8000);
   loadMaps().then(trackMap).catch(() => { const m = $('#map'); if (m) m.innerHTML = '<div class="nomap">Xarita yuklanmadi</div>'; });
 }
 function trackMap() {
@@ -1120,13 +1164,13 @@ async function aProd() {
   if (S.tab !== 'aprod') return;
   const l = S.menu.products.filter(p => !p.set);
   main(`<h2>Mahsulotlar</h2><button class="btn" style="margin:0 0 10px" onclick="prodForm()">${ic('plus', 18)} Mahsulot qo'shish</button>` +
-    (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;flex:none">${p.image ? `<img src="${esc(p.image)}">` : catIc(p.category, 24)}</div><div style="min-width:0"><b>${esc(p.name)} <span class="pid">ID ${p.id}</span></b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">${ic('edit', 15)}</button><button class="sm red" onclick="delProd(${p.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
+    (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;flex:none">${p.image ? `<img src="${esc(IMG(p.image))}">` : catIc(p.category, 24)}</div><div style="min-width:0"><b>${esc(p.name)} <span class="pid">ID ${p.id}</span></b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">${ic('edit', 15)}</button><button class="sm red" onclick="delProd(${p.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
 }
 function prodForm(id) {
   const p = id ? S.menu.products.find(x => x.id === id) : { name: '', category: '', price: '', discount: 0, description: '', image: '' };
   const cats = [...new Set(['Salqin ichimlik', 'Issiq ichimlik', 'Fastfood', 'Yengil taom', 'Shirinlik', 'Salat', 'Milliy taom', ...S.menu.products.map(x => x.category)])];
   sheet(`<h2>${id ? 'Tahrirlash' : 'Yangi mahsulot'}</h2>
-  <img id="pv" class="prev" src="${esc(p.image)}" style="${p.image ? '' : 'display:none'}">
+  <img id="pv" class="prev" src="${esc(IMG(p.image))}" style="${p.image ? '' : 'display:none'}">
   <label>Rasm</label><input type="file" id="pf" accept="image/*" onchange="upImg(this)">
   <input id="pim" type="hidden" value="${esc(p.image)}">
   ${id && p.image ? `<button class="sm red" type="button" onclick="clearProdImage(${id})">${ic('trash', 15)} Rasmni o'chirish</button>` : ''}
@@ -1143,7 +1187,7 @@ function upImg(inp) {
   fr.onload = () => { img.onload = async () => {
     const k = Math.min(1, 700 / Math.max(img.width, img.height)), c = document.createElement('canvas');
     c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    try { toast('Rasm yuklanmoqda…'); const r = await api('/admin/upload', 'POST', { data: c.toDataURL('image/jpeg', .82) }); $('#pim').value = r.url; const pv = $('#pv'); pv.src = r.url; pv.style.display = 'block'; toast('Rasm yuklandi'); } catch (e) { toast(e.message); }
+    try { toast('Rasm yuklanmoqda…'); const r = await api('/admin/upload', 'POST', { data: c.toDataURL('image/jpeg', .82) }); $('#pim').value = r.url; const pv = $('#pv'); pv.src = IMG(r.url); pv.style.display = 'block'; toast('Rasm yuklandi'); } catch (e) { toast(e.message); }
   }; img.src = fr.result; };
   fr.readAsDataURL(f);
 }
