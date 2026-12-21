@@ -1,1412 +1,349 @@
-<!doctype html>
-<html lang="uz">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Şehir Cafe</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Indecwo Hop</title>
 <style>
-:root{--f:#c9a24a;--fd:#8a6a1c;--o:#0b6b55;--fl:#e6f2ed;--grad:linear-gradient(135deg,#0b6b55 0%,#00483a 100%);--k:#00352b;--k2:#0a4a3d;--bg:#f6f5ee;--mut:#66705f;--ln:#e4e7df;--r:14px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--k);overscroll-behavior:none}
-.ic{flex:none;vertical-align:middle}
-#app{display:flex;flex-direction:column;height:100dvh}
-header{background:var(--k);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--f)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
-.logo .lg{width:34px;height:34px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff}
-.logo small{display:block;font-weight:500;font-size:11px;color:#a8a8a8}
-select.mode{background:var(--grad);color:#fff;border:0;border-radius:20px;padding:7px 12px;font-weight:700;font-size:13px;width:auto;margin:0}
-main{flex:1;overflow-y:auto;padding:12px 12px 90px;-webkit-overflow-scrolling:touch}
-nav{display:flex;background:#fff;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;border:0;background:none;padding:8px 2px 7px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600}
-nav button span{display:flex}
-nav button.on{color:var(--f)}
-nav button.on:after{content:"";width:18px;height:3px;border-radius:3px;background:var(--grad);margin-top:1px}
-#cartbar{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5}
-.cartbtn{width:100%;border:0;background:var(--k);color:#fff;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;box-shadow:0 8px 24px #0005;border-left:6px solid var(--f);gap:8px}
-.cartbtn b{color:var(--o)}.cartbtn span{display:flex;align-items:center;gap:6px}
-h2{margin:6px 0 10px;font-size:20px}h3{margin:16px 0 8px;font-size:15px}
-.sec{font-weight:800;font-size:16px;margin:12px 2px 8px;display:flex;align-items:center;gap:6px;color:var(--f)}
-input,select,textarea{width:100%;border:1.5px solid #dcdcdc;background:#fff;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:8px;outline:none;font-family:inherit;color:var(--k)}
-input:focus,select:focus,textarea:focus{border-color:var(--f)}
-.hs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.hs::-webkit-scrollbar{display:none}
-.pc{min-width:250px;background:linear-gradient(135deg,#00352b 0%,#00483a 100%);color:#fff;border-radius:var(--r);padding:12px;display:flex;gap:10px;border:1px solid #2a2a2a;border-left:4px solid var(--f)}
-.pc .pi{width:76px;height:76px;border-radius:12px;background:#ffffff14;display:flex;align-items:center;justify-content:center;color:#ffffff88;overflow:hidden;flex:none}
-.pc .pi img{width:100%;height:100%;object-fit:cover}
-.pc .pt{font-size:12px;color:var(--o);font-weight:700;display:flex;align-items:center;gap:4px}
-.pc .pn{font-weight:800;font-size:15px;margin:2px 0}
-.pc .pp{font-size:13px}.pc s{opacity:.55;margin-right:4px}
-.pc .pa{margin-top:6px;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
-.chip{flex:none;border:1.5px solid #d6d6d6;background:#fff;border-radius:20px;padding:7px 14px;font-weight:600;font-size:13px;color:var(--k)}
-.chip.on{background:var(--k);border-color:var(--k);color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#fff;border-radius:var(--r);padding:8px;display:flex;flex-direction:column;box-shadow:0 2px 10px #0000000d;border:1px solid var(--ln)}
-.img{height:104px;border-radius:10px;background:#efefef;color:#b3b3b3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.img img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:6px;left:6px;background:var(--grad);color:#fff;border-radius:8px;padding:2px 7px;font-size:12px}
-.nm{font-weight:700;font-size:14px;margin:7px 2px 0}
-.ds{font-size:11.5px;color:var(--mut);margin:2px 2px 6px;min-height:28px;line-height:1.25}
-.pr{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:4px}
-.pr s{display:block;font-size:11px;color:var(--mut)}.pr strong{font-size:13.5px}
-.add{width:34px;height:34px;border-radius:10px;border:0;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
-.qty{display:flex;align-items:center;gap:2px;background:#f0f0f0;border-radius:10px;flex:none}
-.qty button{width:30px;height:32px;border:0;background:none;font-size:20px;color:var(--f);font-weight:700}
-.qty span{min-width:18px;text-align:center;font-weight:700;font-size:14px}
-.oc{background:#fff;border-radius:var(--r);padding:12px;margin-bottom:10px;border:1px solid var(--ln);border-left:5px solid var(--f)}
-.oc.cancelled{border-left-color:#c8c8c8;opacity:.8}.oc.new{border-left-color:var(--k)}.oc.delivered{border-left-color:var(--k)}.oc.prep,.oc.sent{border-left-color:var(--o)}
-.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.ol{font-size:13.5px;margin:4px 0}.om{font-size:12px;color:var(--mut);margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.om a{color:var(--fd);font-weight:700}
-.ot{font-weight:800;margin-top:6px}
-.pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:12px;background:#eee;color:#444}
-.pill.new{background:var(--k);color:var(--o)}.pill.sent{background:#fff0e0;color:#b45309}.pill.prep{background:#fff0e0;color:#b45309}.pill.way{background:var(--grad);color:#fff}.pill.delivered{background:var(--k);color:#fff}.pill.cancelled{background:#eee;color:#777}
-.stl{display:flex;align-items:center;gap:8px;margin:8px 0 4px;padding:9px 11px;border-radius:10px;font-weight:700;font-size:13.5px;background:#f4f4f4;color:var(--k)}
-.stl.prep{background:#fff0e0;color:#b45309}.stl.way{background:var(--grad);color:#fff}.stl.delivered{background:var(--k);color:#fff}.stl.cancelled{color:#777}
-.cbox{margin:6px 0 2px;background:var(--k);color:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid var(--f)}
-.cb1{display:flex;align-items:center;gap:10px}.cb1 small{display:block;color:#a8a8a8;font-size:11px}.cb1 b{font-size:14px}
-.phs{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.phs .cph{color:var(--o);font-weight:800;font-size:14px;text-decoration:underline}
-.callbtn{display:none;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:var(--grad);color:#fff!important;text-decoration:none;font-weight:800;border-radius:10px;padding:12px}
-.cbox.open .callbtn{display:flex}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--k);color:#fff;border-radius:12px;padding:10px;text-align:center;border-bottom:3px solid var(--f)}
-.stat b{display:block;font-size:17px;color:var(--o)}.stat span{font-size:11px;opacity:.85}
-.btn{width:100%;border:0;background:var(--grad);color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:14px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn:disabled{background:#cfcfcf}
-.btn.red{background:var(--k)}.btn.dark{background:var(--k)}
-.btn2{width:100%;border:1.5px solid var(--k);background:#fff;color:var(--k);font-weight:700;font-size:14px;border-radius:12px;padding:11px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
-.sm{border:0;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12.5px;background:#eee;color:var(--k);margin-right:6px;display:inline-flex;align-items:center;gap:5px}
-.sm.red{background:#f6ecd0;color:var(--fd)}.sm.fire{background:var(--grad);color:#fff;margin:8px 0 0}
-.row{display:flex;gap:8px}
-#sheet{position:fixed;inset:0;background:var(--bg);z-index:30;display:none}
-#sheet.open{display:block}
-.sh{height:100%;display:flex;flex-direction:column;background:var(--bg)}
-.shh{background:var(--k);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:3px solid var(--f)}
-.x{border:0;background:#ffffff22;color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
-.shb{flex:1;overflow-y:auto;padding:12px 12px 40px}
-.map{height:300px;border-radius:var(--r);overflow:hidden;background:#e9e9e9;margin-bottom:8px;border:2px solid var(--k)}
-.nomap{padding:40px 16px;text-align:center;color:var(--mut);font-weight:600}
-.hint{font-size:12.5px;color:var(--mut);margin:2px 2px 8px}
-.stb{background:var(--k);color:#fff;border-radius:var(--r);padding:13px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;border-left:6px solid var(--f);font-weight:700;font-size:15px}
-.stb svg{color:var(--o)}
-.outb{display:flex;gap:10px;align-items:center;background:#fbf3df;color:var(--fd);border:1.5px solid var(--f);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
-.outb small{display:block;color:var(--mut);font-size:12px}
-.line{display:flex;justify-content:space-between;font-size:14px;margin:5px 2px}
-.line.t{font-weight:800;font-size:16px;border-top:1.5px dashed #c8c8c8;padding-top:8px;margin-top:8px}
-.coi{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:14px;gap:8px;border:1px solid var(--ln)}
-.empty{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
-.err{padding:60px 20px;text-align:center;font-weight:700}
-#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--k);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:99;display:none;max-width:90%;text-align:center;border:1.5px solid var(--f)}
-.about{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--ln)}
-.about .top{background:var(--k);color:#fff;padding:26px 16px;text-align:center;font-size:22px;font-weight:800;border-bottom:4px solid var(--f)}
-.about .top small{display:block;color:var(--o);font-weight:500;font-size:13px;margin-top:4px}
-.about .bd{padding:14px}.about p{margin:0 0 10px;line-height:1.5}
-.info{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eee;font-size:14px}.info svg{color:var(--f)}
-.ur{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;border:1px solid var(--ln)}
-.ur small{color:var(--mut);display:block}.ur select{width:auto;margin:0;padding:6px 8px;font-size:13px}
-.prev{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px}
-.osm-gray{filter:grayscale(.8) contrast(.95) brightness(1.04)}
-.leaflet-control-layers{border-radius:10px!important;border:2px solid #00352b!important}
-.leaflet-container{font-family:inherit}
-.zlabel{background:#00352b;color:#e3c36f;border:0;font-weight:700;font-size:11px;box-shadow:none;padding:2px 7px}
-.zlabel:before{display:none}
-.zdot{width:18px;height:18px;border-radius:50%;background:#c9a24a;border:3px solid #fff;box-shadow:0 0 0 2px #00352b}
-label{font-size:12.5px;color:var(--mut);font-weight:600;margin:0 2px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f0c29;--card:#1b1740;--card2:#252058;--acc:#7c5cff;--acc2:#22d3ee;--txt:#f3f2ff;--mut:#9a97c4;--red:#ff4d6d}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:radial-gradient(circle at 20% 0,#2a1f6b 0,var(--bg) 45%)}
+#app{height:100%;display:flex;flex-direction:column}
+header{padding:14px 16px 6px}
+.brand{font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+main{flex:1;overflow-y:auto;padding:8px 14px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(20,16,55,.96);backdrop-filter:blur(10px);border-top:1px solid #ffffff14;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}
+nav button.on{color:var(--acc2)}
+.center{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+.logo{font-size:60px}
+.loader{width:34px;height:34px;border:4px solid #ffffff22;border-top-color:var(--acc2);border-radius:50%;animation:sp 1s linear infinite;margin:30px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+input,textarea,select{width:100%;background:var(--card);border:1px solid #ffffff1a;color:var(--txt);border-radius:12px;padding:12px;font-size:15px;outline:none;margin-bottom:10px;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin:2px 0 4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{flex:none;background:var(--card);color:var(--mut);border:0;border-radius:20px;padding:8px 14px;font-size:13px}
+.chip.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{background:var(--card);border-radius:16px;overflow:hidden;cursor:pointer;position:relative;border:1px solid #ffffff10}
+.gcard:active{transform:scale(.97)}
+.gimg{aspect-ratio:1/1;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:44px}
+.gimg img{width:100%;height:100%;object-fit:cover}
+.ginfo{padding:9px 10px}
+.gtitle{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gmeta{font-size:11px;color:var(--mut);margin-top:3px;display:flex;justify-content:space-between}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.btn{width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--acc),var(--acc2));margin-top:4px}
+.btn.sec{background:var(--card2)}
+.btn.sm{width:auto;padding:7px 12px;font-size:12px;margin:0}
+.btn.red{background:var(--red)}
+.btn:disabled{opacity:.5}
+.box{background:var(--card);border-radius:16px;padding:14px;margin-bottom:14px;border:1px solid #ffffff10}
+.box h3{font-size:15px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff0d}
+.row:last-child{border:0}
+.row .grow{flex:1;min-width:0;font-size:14px}
+.row small{display:block;color:var(--mut);font-size:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--acc2)}
+.stat small{color:var(--mut);font-size:11px}
+.langs{display:flex;gap:8px}
+.langs button{flex:1}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:28px;margin:6px auto 8px}
+.badge{font-size:10px;background:var(--acc);border-radius:8px;padding:2px 6px;margin-left:4px}
+#player{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column}
+#player.hidden{display:none}
+.pbar{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:#14103a}
+.pbar .t{flex:1;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar button{background:var(--card2);border:0;color:#fff;border-radius:10px;padding:8px 11px;font-size:14px}
+#player iframe{flex:1;width:100%;border:0;background:#fff}
+.game-loading{padding:24px;text-align:center;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#000c;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
 
-/* ===== Yangilangan dizayn ===== */
-:root{--sh1:0 1px 2px #00352b08,0 4px 14px #00352b0d;--sh2:0 10px 30px #00352b1f;--r:18px;--bg:#f6f5ee;--ln:#e4e7df;--mut:#66705f}
-body{-webkit-font-smoothing:antialiased;letter-spacing:.005em}
-header{background:linear-gradient(135deg,#00352b 0%,#00483a 100%);border-bottom:0;box-shadow:0 6px 24px #0000002e;position:relative;z-index:6}
-header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--f),#e3c36f 55%,var(--o))}
-.logo .lg{width:38px;height:38px;border-radius:12px;box-shadow:0 4px 14px #0b6b5566}
-.logo{font-size:17px;letter-spacing:-.01em}
-select.mode{background:#ffffff1a;border:1px solid #ffffff2e;backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px}
-select.mode option{color:#00352b}
-main{padding:14px 14px 100px;scroll-behavior:smooth}
-nav{background:#ffffffeb;backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--ln);box-shadow:0 -6px 24px #00352b0a}
-nav button{transition:color .2s,transform .15s;padding:9px 2px 8px}
-nav button:active{transform:scale(.92)}
-nav button.on{color:var(--o)}
-nav button.on:after{width:22px;height:3px;margin-top:1px}
-nav button.on span{transform:translateY(-1px)}
-h2{font-size:22px;letter-spacing:-.02em;margin:8px 2px 12px}
-.sec{color:var(--k);font-size:17px;letter-spacing:-.01em}
-.sec svg{color:var(--f)}
-input,select,textarea{border:1.5px solid var(--ln);border-radius:14px;padding:13px 15px;background:#fff;transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--o);box-shadow:0 0 0 4px #0b6b551f}
-/* promo */
-.pc{border-radius:20px;border:0;border-left:0;background:linear-gradient(135deg,#00352b 0%,#00483a 100%);box-shadow:var(--sh2);position:relative;overflow:hidden}
-.pc:before{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#0b6b5555,transparent 70%)}
-.pc .pi{border-radius:16px;width:80px;height:80px}
-.pc .pt{color:#e3c36f}
-.pc .pa{border-radius:999px;padding:7px 16px;box-shadow:0 4px 12px #0b6b5555}
-/* chips */
-.chips{padding:12px 0 10px}
-.chip{border:0;background:#fff;box-shadow:var(--sh1);border-radius:999px;padding:8px 16px;transition:all .2s}
-.chip.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px #0b6b554d}
-/* mahsulot kartalari */
-.grid{gap:12px}
-.card{border:0;border-radius:var(--r);padding:8px;box-shadow:var(--sh1);transition:transform .18s,box-shadow .18s}
-.card:active{transform:scale(.985)}
-.img{height:112px;border-radius:14px;background:linear-gradient(135deg,#eef0ea,#e3e8e1)}
-.badge{background:linear-gradient(135deg,#c9a24a,#e3c36f);border-radius:999px;padding:3px 9px;font-weight:800;box-shadow:0 4px 10px #c9a24a55}
-.nm{font-size:14.5px;letter-spacing:-.01em}
-.pr strong{font-size:14.5px;color:var(--k)}
-.add{width:36px;height:36px;border-radius:12px;box-shadow:0 6px 14px #0b6b5555;transition:transform .15s}
-.add:active{transform:scale(.88)}
-.qty{background:var(--fl);border-radius:12px}
-.qty button{color:var(--o)}
-/* savat tugmasi */
-.cartbtn{border-radius:20px;border-left:0;background:linear-gradient(135deg,#00352b,#00483a);box-shadow:var(--sh2);padding:14px 18px}
-.cartbtn b{color:#e3c36f}
-/* buyurtma kartalari */
-.oc{border:0;border-left:5px solid var(--f);border-radius:var(--r);padding:14px;box-shadow:var(--sh1);transition:transform .15s}
-.oc:active{transform:scale(.99)}
-.oc.new{border-left-color:var(--o)}.oc.delivered{border-left-color:#1fa971}.oc.prep,.oc.sent{border-left-color:#f59e0b}
-.pill{padding:4px 11px;border-radius:999px;font-size:11.5px;letter-spacing:.01em}
-.pill.new{background:var(--fl);color:var(--o)}
-.pill.delivered{background:#e3f7ee;color:#118a5a}
-.pill.sent,.pill.prep{background:#fff3dc;color:#b45309}
-.stl{border-radius:14px;padding:11px 13px}
-.stl.delivered{background:#e3f7ee;color:#118a5a}
-.stb{background:linear-gradient(135deg,#00352b,#00483a);border-left:0;border-radius:var(--r);box-shadow:var(--sh1)}
-.stb svg{color:#e3c36f}
-.cbox{background:linear-gradient(135deg,#00352b,#00483a);border-left:0;border-radius:16px;padding:12px 14px;box-shadow:var(--sh1)}
-.phs .cph{color:#e3c36f}
-.callbtn{border-radius:12px;box-shadow:0 6px 16px #0b6b554d}
-/* statistika */
-.stats{gap:10px}
-.stat{background:#fff;color:var(--k);border:0;border-bottom:0;border-radius:var(--r);padding:12px 8px;box-shadow:var(--sh1);position:relative;overflow:hidden}
-.stat:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
-.stat b{color:var(--o);font-size:19px}
-.stat span{color:var(--mut);opacity:1;font-weight:600}
-/* tugmalar */
-.btn{border-radius:14px;padding:15px;box-shadow:0 8px 20px #0b6b5544;transition:transform .15s,box-shadow .15s;letter-spacing:.01em}
-.btn:active{transform:scale(.975);box-shadow:0 3px 10px #0b6b5544}
-.btn:disabled{box-shadow:none}
-.btn.red,.btn.dark{background:linear-gradient(135deg,#00352b,#00483a);box-shadow:0 8px 20px #00352b40}
-.btn2{border:1.5px solid var(--ln);background:#fff;border-radius:14px;box-shadow:var(--sh1);transition:transform .15s}
-.btn2:active{transform:scale(.975)}
-.sm{border-radius:10px;padding:8px 13px;transition:transform .15s}
-.sm:active{transform:scale(.94)}
-.sm.fire{box-shadow:0 5px 12px #0b6b5544}
-/* sheet va xarita */
-.shh{background:linear-gradient(135deg,#00352b,#00483a);border-bottom:0;box-shadow:0 6px 20px #00000030}
-.x{background:#ffffff26;transition:background .2s}
-.map{border:0;border-radius:20px;box-shadow:var(--sh2)}
-.outb{background:#fbf3df;border:1.5px solid #e8d28f;border-radius:16px}
-.line.t{border-top:1.5px dashed #d5d9cc}
-.coi,.ur{border:0;border-radius:14px;box-shadow:var(--sh1)}
-.about{border:0;border-radius:20px;box-shadow:var(--sh2)}
-.about .top{background:linear-gradient(135deg,#00352b,#00483a);border-bottom:0}
-.about .top small{color:#e3c36f}
-.info svg{color:var(--o)}
-.empty{color:var(--mut);padding:48px 16px;line-height:1.6}
-#toast{top:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:#00352bee;backdrop-filter:blur(10px);border:0;border-radius:14px;padding:12px 20px;box-shadow:var(--sh2);font-weight:600;animation:tin .25s ease}
-@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-.card,.oc,.stat,.pc{animation:fin .35s ease both}
-@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ===== Şehir Cafe: yashil · oltin · oq ===== */
-header:after{background:linear-gradient(90deg,#c9a24a,#f0d98a 50%,#c9a24a)}
-.hr{display:flex;align-items:center;gap:10px}
-.hlogo{width:44px;height:44px;border-radius:13px;object-fit:cover;border:2px solid #c9a24a;box-shadow:0 4px 14px #00000040;flex:none}
-.logo .bn{font-size:19px;font-weight:800;letter-spacing:.01em;color:#fff}
-.logo small{color:#e3c36f}
-nav button.on{color:#00483a}
-nav button.on:after{background:linear-gradient(90deg,#c9a24a,#e3c36f)}
-.badge{background:linear-gradient(135deg,#c9a24a,#e3c36f);color:#00352b}
-.pc .pa,.add,.btn,.sm.fire,.chip.on{color:#fff}
-.cartbtn{border:1px solid #c9a24a55}
-.btn{box-shadow:0 8px 20px #00483a44}
-.add{box-shadow:0 6px 14px #00483a55}
-.stat b,.info svg{color:#00483a}
-.pill.new{background:#e6f2ed;color:#00483a}
-.sm.red{color:#8a6a1c}
-.map{border:2px solid #c9a24a55}
-/* ochilish ekrani */
-#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 38%,#00604d 0%,#00483a 55%,#00352b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,visibility .5s}
-#splash.hide{opacity:0;visibility:hidden}
-#splash img{width:min(52vw,230px);height:min(52vw,230px);border-radius:32px;border:3px solid #c9a24a;box-shadow:0 0 0 8px #c9a24a22,0 20px 60px #00000066;animation:spin .9s cubic-bezier(.2,.9,.3,1.2) both}
-#splash h1{margin:0;color:#e3c36f;font-size:28px;letter-spacing:.06em;font-weight:800;animation:fin .8s .3s ease both}
-#splash .bar{width:120px;height:3px;border-radius:3px;background:#ffffff26;overflow:hidden}
-#splash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24a,#f0d98a);animation:load 2s .1s ease forwards}
-@keyframes spin{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
-@keyframes load{to{width:100%}}
-/* tavsiya oynasi */
-#rec{position:fixed;inset:0;z-index:60;background:#00201a99;backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center}
-#rec.open{display:flex}
-.recb{width:100%;max-width:520px;max-height:82dvh;background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 40px #00000040;animation:up .3s ease both;border-top:4px solid #c9a24a}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.rech{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 6px}
-.rech h3{margin:0;font-size:18px;color:#00352b}
-.rech small{display:block;color:var(--mut);margin-top:3px;font-size:12.5px}
-.rech .x{background:#00483a14;color:#00352b;flex:none}
-.recl{overflow-y:auto;padding:8px 14px;display:flex;flex-direction:column;gap:8px}
-.reci{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 10px}
-.reci .ri{width:54px;height:54px;border-radius:12px;background:#e6f2ed;color:#00483a;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
-.reci .ri img{width:100%;height:100%;object-fit:cover}
-.reci .rn{flex:1;min-width:0}.reci .rn b{display:block;font-size:14px}.reci .rn span{font-size:13px;color:#8a6a1c;font-weight:700}
-.recf{padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
-.recf .btn{margin:0}.recf .btn.no{background:#fff;color:#00352b;border:1.5px solid var(--ln);box-shadow:none}
-
-/* ===== Maxsus aksiyalar ===== */
-.wallet{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#00352b,#00483a);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;border:1px solid #c9a24a66;box-shadow:var(--sh2)}
-.wallet>div:first-child{display:flex;align-items:center;gap:10px}.wallet svg{color:#e3c36f}.wallet b{font-size:19px;display:block}.wallet small{color:#e3c36f;font-size:12px}
-.wsm{background:#c9a24a;color:#00352b;font-weight:800;border-radius:999px;padding:6px 12px;font-size:12.5px}
-.fxc{display:flex;gap:12px;background:#fff;border-radius:18px;padding:12px;margin-bottom:10px;box-shadow:var(--sh1);border-left:5px solid #c9a24a}
-.fxc .fi{width:46px;height:46px;border-radius:14px;background:#e6f2ed;color:#00483a;display:flex;align-items:center;justify-content:center;flex:none}
-.fxc .fb{flex:1;min-width:0}.fxc b{font-size:15px}.fxc p{margin:3px 0 8px;font-size:12.5px;color:var(--mut);line-height:1.35}
-.fxc .btn{margin:0;padding:10px;font-size:14px}.fxc .grid{margin-top:8px}
-.prog{height:9px;border-radius:9px;background:#e6f2ed;overflow:hidden;margin:4px 0 2px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#e3c36f)}
-.cds{display:flex;flex-wrap:wrap;gap:6px}.cds span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#eef0ea;color:#8b9488}.cds span.on{background:#00483a;color:#e3c36f}
-.coin{display:block;font-size:11.5px;font-weight:800;color:#8a6a1c;margin-top:1px}
-.aut{position:absolute;bottom:6px;left:6px;background:#00352bdd;color:#e3c36f;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
-.wh{position:relative;width:min(78vw,300px);height:min(78vw,300px);margin:10px auto 16px}
-.whl{width:100%;height:100%;border-radius:50%;border:6px solid #c9a24a;box-shadow:0 10px 30px #0004;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
-.wp{position:absolute;left:50%;top:-12px;margin-left:-12px;width:0;height:0;border:12px solid transparent;border-top:22px solid #00352b;z-index:2}
-.fxres{text-align:center;padding:30px 10px}.fxres svg{color:#c9a24a}.fxres p{font-size:16px;font-weight:700;margin:8px 0 18px}
-.cpn{margin:6px 0}.cpn b{font-size:13px}.cpb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.cp{border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#00352b}.cp.on{background:#00483a;color:#e3c36f;border-color:#00483a}
-.pk,.sw{display:flex;align-items:center;font-size:14px;margin:4px 2px;color:var(--k);font-weight:500}.pk input,.sw input{width:auto;margin:0 8px 0 0}
-.pkl{max-height:170px;overflow:auto;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:6px 8px;margin-bottom:8px}
-.fxl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:12px;margin-bottom:6px;box-shadow:var(--sh1);cursor:pointer}.fxl small{display:block;color:var(--mut)}.fxl .on{color:#118a5a;font-weight:700}
-.chips.wr{flex-wrap:wrap;overflow:visible}
-
-/* ===== RGB baraban, profil, sovrinlar ===== */
-@keyframes rgbspin{to{transform:rotate(360deg)}}
-@keyframes rgbhue{to{filter:hue-rotate(360deg)}}
-@keyframes blink{50%{opacity:.25}}
-.wh{width:min(80vw,310px);height:min(80vw,310px);margin:18px auto 22px;padding:0}
-.wh .rgb{position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);animation:rgbspin 3s linear infinite;filter:blur(1px);box-shadow:0 0 28px #f0f8,0 0 50px #0ff6}
-.wh .rim{position:absolute;inset:-6px;border-radius:50%;background:#00201a;box-shadow:inset 0 0 0 3px #c9a24a}
-.wh .bulbs{position:absolute;inset:-11px;border-radius:50%;animation:rgbhue 4s linear infinite}
-.wh .bulbs i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #ff0;animation:blink 1s infinite}
-.whl{position:relative;border:0!important;box-shadow:inset 0 0 22px #0008,0 6px 18px #0006!important}
-.whl b{position:absolute;left:50%;top:50%;width:50%;height:0;transform-origin:0 0;font-size:11.5px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}
-.whl b span{position:absolute;right:14px;top:-7px;max-width:42%;overflow:hidden;text-overflow:ellipsis;text-align:right;display:block}
-.whc{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(#f0d98a,#c9a24a);border:4px solid #00352b;z-index:2;display:flex;align-items:center;justify-content:center;color:#00352b;box-shadow:0 0 18px #0008}
-.wp{top:-26px;border-top-color:#ff2d6f;filter:drop-shadow(0 0 6px #ff2d6f);z-index:4}
-.opb{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1f;color:#e3c36f;display:flex;align-items:center;justify-content:center;margin-right:10px;flex:none}
-.qrb{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:var(--sh1);margin-bottom:10px;border-left:5px solid #c9a24a}
-.qrb .qr{display:flex;justify-content:center;margin:8px 0}
-.code5{font-size:30px;font-weight:800;letter-spacing:.3em;color:#00352b}
-.pid{font-size:10.5px;color:var(--mut);font-weight:700}
-.boxb{background:linear-gradient(135deg,#00352b,#00483a);color:#fff;border-radius:16px;padding:12px;margin:8px 0;border:1px solid #c9a24a66}
-.boxb .prog{background:#ffffff26}
-.giftb{background:#fbf3df;border:1.5px solid #e8d28f;border-radius:14px;padding:9px 12px;margin:6px 0;font-size:13px;color:#8a6a1c;font-weight:700}
-/* ===== Teskari narx (AKSIYA) ===== */
-.rvb{position:relative;border:2px solid #c9a24a;border-radius:22px;padding:24px 10px 10px;margin:16px 0 12px;background:linear-gradient(160deg,#fffaf0,#f6ecd0);box-shadow:0 10px 30px #c9a24a33}
-.rvt{position:absolute;top:-13px;left:16px;background:linear-gradient(135deg,#c9a24a,#e3c36f);color:#00352b;font-weight:800;font-size:12px;letter-spacing:.1em;padding:5px 13px;border-radius:999px;display:flex;align-items:center;gap:5px;box-shadow:0 4px 12px #c9a24a66}
-.rvh{display:flex;align-items:center;gap:10px;padding:0 4px 10px;color:#8a6a1c}
-.rvh b{display:block;font-size:18px;color:#00352b;letter-spacing:-.01em}
-.rvh small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
-.rvb .grid{gap:10px}
-.rvb .card{border:1.5px solid #e8d28f}
 </style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-<div id="splash"><img id="splimg" alt=""><h1>ŞEHIR CAFE</h1><div class="bar"><i></i></div></div>
-<script>const LOGO='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAEsASwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5hooorqPzkKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAClwPWkOB1IH1rX0fwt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';document.getElementById("splimg").src=LOGO;</script>
-<div id="rec"></div>
-<div id="app"><div class="empty">Yuklanmoqda…</div></div>
-<div id="sheet"></div>
+<div id="app"><div class="center"><div class="loader"></div></div></div>
+<div id="player" class="hidden"></div>
 <div id="toast"></div>
+<script>window.APP_CONFIG={API_URL:"https://YOUR-BACKEND.onrender.com"};
+window.I18N = {
+en: {
+ games:'Games',favorites:'Favorites',profile:'Profile',admin:'Admin',search:'Search games...',all:'All',
+ noGames:'No games yet',noFav:'No favorites yet. Tap ❤️ in a game.',plays:'plays',language:'Language',
+ action:'Action',puzzle:'Puzzle',arcade:'Arcade',race:'Racing',strategy:'Strategy',other:'Other',
+ uploadGame:'Upload game',editGame:'Edit game',gameName:'Game name',description:'Description',category:'Category',
+ htmlFile:'Game file (.html)',imageFile:'Cover image',save:'Save',cancel:'Cancel',saved:'Saved ✅',deleted:'Deleted',
+ confirmDel:'Delete this game?',manageGames:'Manage games',admins:'Admins',addAdmin:'Add admin',tgId:'Telegram ID',
+ add:'Add',remove:'Remove',owner:'Owner',stats:'Statistics',users:'Users',active24:'Active 24h',gamesCount:'Games',
+ totalPlays:'Total plays',broadcast:'Broadcast message',bcText:'Message to all users',send:'Send',bcStarted:'Sending to',
+ reload:'Reload',keepFile:'Leave files empty to keep current',youAre:'Your Telegram ID',openTg:'Please open this app from Telegram'
+},
+uz: {
+ games:"O'yinlar",favorites:'Sevimli',profile:'Profil',admin:'Admin',search:"O'yin qidirish...",all:'Hammasi',
+ noGames:"Hozircha o'yin yo'q",noFav:"Sevimli o'yin yo'q. O'yin ichida ❤️ bosing.",plays:"marta o'ynalgan",language:'Til',
+ action:'Jangari',puzzle:'Boshqotirma',arcade:'Arkada',race:'Poyga',strategy:'Strategiya',other:'Boshqa',
+ uploadGame:"O'yin yuklash",editGame:"O'yinni tahrirlash",gameName:"O'yin nomi",description:'Tavsif',category:'Kategoriya',
+ htmlFile:"O'yin fayli (.html)",imageFile:'Rasm (muqova)',save:'Saqlash',cancel:'Bekor qilish',saved:'Saqlandi ✅',deleted:"O'chirildi",
+ confirmDel:"Bu o'yin o'chirilsinmi?",manageGames:"O'yinlarni boshqarish",admins:'Adminlar',addAdmin:"Admin qo'shish",tgId:'Telegram ID',
+ add:"Qo'shish",remove:"O'chirish",owner:'Asosiy',stats:'Statistika',users:'Foydalanuvchilar',active24:'24 soatda faol',gamesCount:"O'yinlar",
+ totalPlays:"Jami o'ynalgan",broadcast:'Xabar yuborish',bcText:'Hammaga xabar matni',send:'Yuborish',bcStarted:'Yuborilmoqda:',
+ reload:'Qayta yuklash',keepFile:"Hozirgisini saqlash uchun fayllarni bo'sh qoldiring",youAre:'Sizning Telegram ID',openTg:"Iltimos, Telegram orqali oching"
+},
+ru: {
+ games:'Игры',favorites:'Избранное',profile:'Профиль',admin:'Админ',search:'Поиск игр...',all:'Все',
+ noGames:'Игр пока нет',noFav:'Нет избранного. Нажмите ❤️ в игре.',plays:'игр',language:'Язык',
+ action:'Экшен',puzzle:'Головоломка',arcade:'Аркада',race:'Гонки',strategy:'Стратегия',other:'Другое',
+ uploadGame:'Загрузить игру',editGame:'Редактировать игру',gameName:'Название игры',description:'Описание',category:'Категория',
+ htmlFile:'Файл игры (.html)',imageFile:'Обложка',save:'Сохранить',cancel:'Отмена',saved:'Сохранено ✅',deleted:'Удалено',
+ confirmDel:'Удалить эту игру?',manageGames:'Управление играми',admins:'Админы',addAdmin:'Добавить админа',tgId:'Telegram ID',
+ add:'Добавить',remove:'Удалить',owner:'Владелец',stats:'Статистика',users:'Пользователи',active24:'Активны за 24ч',gamesCount:'Игры',
+ totalPlays:'Всего запусков',broadcast:'Рассылка',bcText:'Текст для всех пользователей',send:'Отправить',bcStarted:'Отправка:',
+ reload:'Перезагрузить',keepFile:'Оставьте файлы пустыми, чтобы сохранить текущие',youAre:'Ваш Telegram ID',openTg:'Откройте приложение через Telegram'
+}};
+
+</script>
 <script>
-/* ===== Render (API) manzili va qurilma keshi ===== */
-// Netlify'da joylashganda API Render'da turadi. SHU YERGA o'z Render manzilingizni yozing:
-const API = location.hostname.endsWith('.onrender.com') ? '' : 'https://rgtdfjbgjfgbgfbcgf-cv-vc-cv.onrender.com';
-const IMG = u => (typeof u === 'string' && u.startsWith('/uploads/')) ? API + u : u;
-const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-// Service worker: sahifa, rasmlar va kutubxonalarni telefonda saqlaydi
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-// Menyudagi barcha rasmlarni oldindan telefonga yuklab qo'yadi (yangi mahsulot rasmi ham)
-function precacheImages(urls) {
-  urls = [...new Set((urls || []).filter(Boolean).map(IMG))];
-  if (!urls.length) return;
-  setTimeout(() => {
-    const c = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (c) c.postMessage({ type: 'precache', urls });
-    else urls.forEach(u => { const i = new Image(); i.decoding = 'async'; i.src = u; });
-  }, 400);
-}
-const BRAND = 'Şehir Cafe';
-const fixCfg = c => { if (c) c.name = BRAND; return c; };
-setTimeout(() => { const sp = document.getElementById('splash'); sp.classList.add('hide'); setTimeout(() => sp.remove(), 600); }, 2200);
 const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#00352b'); tg.setBackgroundColor('#f6f5ee'); } catch (e) {} }
+const API = window.APP_CONFIG.API_URL.replace(/\/$/, '');
+const CATS = ['action', 'puzzle', 'arcade', 'race', 'strategy', 'other'];
+const S = { me: null, games: [], view: 'home', q: '', cat: 'all', lang: 'en', playing: null, editing: null };
 const $ = s => document.querySelector(s);
+const t = k => (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const money = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + " so'm";
-const p2 = n => String(n).padStart(2, '0');
-const fd = t => { const d = new Date(t); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
-const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 3000); };
-const ask = (m, cb) => { if (tg && tg.showConfirm) tg.showConfirm(m, ok => ok && cb()); else if (confirm(m)) cb(); };
 
-/* ---------------- IKONALAR (SVG) ---------------- */
-const I = (() => {
-  const p = d => `<path d="${d}"/>`, c = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
-  return {
-    menu: p('M3 2v7a2 2 0 002 2h2a2 2 0 002-2V2M7 2v20M21 15V2a5 5 0 00-5 5v6a2 2 0 002 2h3zm0 0v7'),
-    receipt: p('M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1zM8 8h8M8 12h8M8 16h5'),
-    info: c(12, 12, 10) + p('M12 16v-4M12 8h.01'),
-    flame: p('M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 002.5 2.5z'),
-    inbox: p('M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z'),
-    bike: c(5.5, 17.5, 3.5) + c(18.5, 17.5, 3.5) + p('M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2'),
-    chart: p('M18 20V10M12 20V4M6 20v-6'),
-    users: p('M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75') + c(9, 7, 4),
-    sliders: p('M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'),
-    phone: p('M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z'),
-    pin: p('M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z') + c(12, 10, 3),
-    clock: c(12, 12, 10) + p('M12 6v6l4 2'),
-    cart: c(9, 21, 1) + c(20, 21, 1) + p('M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6'),
-    check: p('M20 6L9 17l-5-5'),
-    x: p('M18 6L6 18M6 6l12 12'),
-    plus: p('M12 5v14M5 12h14'),
-    trash: p('M3 6h18M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2'),
-    edit: p('M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z'),
-    nav: p('M3 11l19-9-9 19-2-8-8-2z'),
-    printer: p('M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z'),
-    chef: p('M6 13.87A4 4 0 017.41 6a5.11 5.11 0 011.05-1.54 5 5 0 017.08 0A5.11 5.11 0 0116.59 6 4 4 0 0118 13.87V21H6zM6 17h12'),
-    box: p('M16.5 9.4l-9-5.19M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12'),
-    cup: p('M17 8h1a4 4 0 010 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4zM6 2v3M10 2v3M14 2v3'),
-    warn: p('M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01'),
-    burger: p('M3 11h18M5 11a7 7 0 0114 0M4 15h16M5 19h14a1 1 0 001-1v-1H4v1a1 1 0 001 1z'),
-    glass: p('M5 3h14l-2 18H7zM6 9h12'),
-    leaf: p('M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6'),
-    cake: p('M20 21v-8a2 2 0 00-2-2H6a2 2 0 00-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01'),
-    chev: p('M9 18l6-6-6-6')
-  };
-})();
-I.coin = '<circle cx="12" cy="12" r="10"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>';
-I.gift = '<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>';
-I.star = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>';
-I.timer = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>';
-I.user='<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>';
-I.chat='<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>';
-I.scan='<path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>';
-const ic = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n] || ''}</svg>`;
-const catIc = (c, s = 40) => { c = (c || '').toLowerCase(); return ic(c.includes('salqin') ? 'glass' : c.includes('issiq') ? 'cup' : c.includes('fast') ? 'burger' : c.includes('yengil') || c.includes('salat') ? 'leaf' : c.includes('shirin') ? 'cake' : 'menu', s); };
+// Persistent per-user cache: game catalogue in localStorage and playable HTML in IndexedDB.
+let CACHE_USER = 'guest';
+const catalogKey = () => `indecwo:catalog:${CACHE_USER}`;
+const historyKey = () => `indecwo:history:${CACHE_USER}`;
+function readCatalog() { try { const x=JSON.parse(localStorage.getItem(catalogKey())||'null'); return x && Array.isArray(x.games) ? x : null; } catch { return null; } }
+function writeCatalog(games) { try { localStorage.setItem(catalogKey(), JSON.stringify({at:Date.now(),games})); } catch {} }
+function rememberPlayed(id) { try { const a=JSON.parse(localStorage.getItem(historyKey())||'[]').filter(x=>x.id!==id); a.unshift({id,at:Date.now()}); localStorage.setItem(historyKey(),JSON.stringify(a.slice(0,100))); } catch {} }
+function openGameDB() { return new Promise((resolve,reject)=>{ if(!('indexedDB' in window)) return resolve(null); const r=indexedDB.open('indecwo-game-cache',1); r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('html'))r.result.createObjectStore('html');}; r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error); }); }
+async function cachedHtml(id) { try { const db=await openGameDB(); if(!db)return null; return await new Promise(resolve=>{const r=db.transaction('html').objectStore('html').get(id);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null);});}catch{return null;} }
+async function storeHtml(id,version,html) { try {const db=await openGameDB();if(!db)return;await new Promise(resolve=>{const tx=db.transaction('html','readwrite');tx.objectStore('html').put({version,html,at:Date.now()},id);tx.oncomplete=resolve;tx.onerror=resolve;});}catch{} }
 
-async function api(p, m = 'GET', b) {
-  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 18000);
-  try {
-    const r = await fetch(API + '/api' + p, { method: m, cache: 'no-store', signal: controller.signal,
-      headers: { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' },
-      body: b !== undefined ? JSON.stringify(b) : undefined });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { if (j.code === 'phone2' && S.me) { S.me.phone2 = ''; setTimeout(phone2Form, 0); } const er = new Error(j.error || 'Xatolik'); er.code = j.code; throw er; }
-    return j;
-  } catch (e) { if (e.name === 'AbortError') throw new Error('Server javobi kechikyapti. Internetni tekshirib qayta urinib ko‘ring.'); throw e; }
-  finally { clearTimeout(timer); }
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, { ...opts, headers: { 'x-init-data': (tg && tg.initData) || '', ...(opts.headers || {}) } });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'HTTP ' + r.status);
+  return d;
 }
-
-const S = { me: null, cfg: {}, menu: { products: [], promos: [] }, cart: JSON.parse(localStorage.getItem('cart') || '{}'), custom: JSON.parse(localStorage.getItem('custom') || '{}'), skew: 0, mode: 'customer', tab: 'home', q: '', cat: 'Barchasi', out: false, callOpen: null };
-const TABS = {
-  customer: [['home', 'menu', 'Asosiy'], ['about', 'info', 'Biz haqimizda'], ['promos', 'flame', 'Aksiyalar'], ['profile', 'user', 'Profil']],
-  courier: [['new', 'inbox', 'Yangi'], ['mine', 'bike', 'Faol'], ['hist', 'chart', 'Tarix']],
-  admin: [['anew', 'inbox', 'Yangi'], ['ahist', 'chart', 'Tarix'], ['aprod', 'menu', 'Menyu'], ['apromo', 'flame', 'Aksiya'], ['ausers', 'users', 'Xodim'], ['aset', 'sliders', 'Kafe']]
-};
-const VIEWS = { home, about, promos, profile, new: cNew, mine: cMine, hist: cHist, anew: aNew, ahist: aHist, aprod: aProd, apromo: aPromo, ausers: aUsers, aset: aSet };
-const MODE_NAMES = { admin: 'Admin', courier: 'Kuryer', customer: 'Mijoz' };
-
-/* ---- buyurtma holatlari ---- */
-const ST = { new: 'Yangi', sent: 'Kuryer kutilmoqda', prep: 'Tayyorlanmoqda', way: 'Yetkazilmoqda', delivered: 'Yetkazildi', cancelled: 'Bekor qilindi' };
-const MSG = { prep: 'Buyurtmangiz tayyorlanmoqda', way: 'Buyurtmangiz yetkazilmoqda', delivered: 'Buyurtmangiz yetkazildi', cancelled: 'Buyurtma bekor qilingan' };
-const STI = { new: 'inbox', sent: 'clock', prep: 'chef', way: 'bike', delivered: 'check', cancelled: 'x' };
-const stKey = o => o.status === 'cancelled' || o.status === 'delivered' ? o.status : o.status === 'accepted' ? 'way' : S.mode === 'customer' ? 'prep' : (S.mode === 'admin' && o.handedAt ? 'sent' : 'new');
-const pill = o => { const k = stKey(o); return `<span class="pill ${k}">${ST[k]}</span>`; };
+function toast(m) {
+  const el = $('#toast'); el.textContent = m; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600);
+}
 
 async function boot() {
-  if (API.includes('RENDER-NOMI')) { $('#app').innerHTML = '<div class="err">index.html boshidagi API qatoriga Render manzilini yozing</div>'; return; }
-  // 1) Avval telefondagi keshdan darhol ko'rsatamiz (internet kutmaydi)
-  const uid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
-  const c = lsGet('sc_boot_v1');
-  let painted = false;
-  if (c && c.me && c.cfg && c.menu && c.menu.products && (!uid || c.me.id === uid)) {
-    S.me = c.me; S.cfg = fixCfg(c.cfg); S.menu = c.menu; S.skew = 0; S.mode = c.me.role;
-    setMode(S.mode); painted = true;
+  if (!tg || !tg.initData) {
+    $('#app').innerHTML = `<div class="center"><div class="logo">🎮</div><h2>Indecwo Hop</h2><p>${t('openTg')}</p></div>`;
+    return;
   }
-  // 2) Keyin serverdan yangilaymiz
-  let d = null;
-  try { d = await api('/me'); }
-  catch (e) {
-    if (!painted) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
-    toast('Internet sekin yoki yo‘q. Saqlangan ma’lumot ko‘rsatilmoqda'); setInterval(poll, 20000); return;
+  tg.ready(); tg.expand();
+  try { tg.setHeaderColor('#0f0c29'); tg.setBackgroundColor('#0f0c29'); } catch (e) {}
+  try {
+    const hintedId = tg.initDataUnsafe?.user?.id;
+    if (hintedId) CACHE_USER = String(hintedId);
+    try { S.me = await api('/api/me'); localStorage.setItem(`indecwo:me:${CACHE_USER}`, JSON.stringify(S.me)); }
+    catch (networkError) { const savedMe = localStorage.getItem(`indecwo:me:${CACHE_USER}`); if (!savedMe) throw networkError; S.me = JSON.parse(savedMe); }
+    CACHE_USER = String(S.me.user.tid);
+    S.lang = S.me.user.lang;
+    await loadGames();
+    render();
+    tg.BackButton.onClick(closeGame);
+  } catch (e) {
+    $('#app').innerHTML = `<div class="center"><div class="logo">⚠️</div><p>${esc(e.message)}</p></div>`;
   }
-  const roleChanged = painted && S.me.role !== d.user.role;
-  S.me = d.user; S.cfg = fixCfg(d.cfg);
-  if (!painted || roleChanged || !modesFor().includes(S.mode)) S.mode = d.user.role;
-  try { await loadMenu(); }
-  catch (e) { if (!painted) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; } }
-  if (!painted || roleChanged) setMode(S.mode); else { shell(); go(true); }
-  if (d && d.welcome) setTimeout(() => toast(`Xush kelibsiz! Sizga ${d.welcome} tanga sovg'a qilindi`), 2600);
-  setInterval(poll, 20000);
-  if (S.me.role === 'customer') setTimeout(askPhoneOnce, 2800);
 }
-async function loadMenu() {
-  S.menu = await api('/menu'); S.skew = (S.menu.now || Date.now()) - Date.now();
-  if (S.me) lsSet('sc_boot_v1', { me: S.me, cfg: S.cfg, menu: S.menu, t: Date.now() });
-  precacheImages([...(S.menu.products || []).map(p => p.image), ...(S.menu.promos || []).map(r => r.product && r.product.image)]);
+async function loadGames() {
+  const cached=readCatalog();
+  if(cached){S.games=cached.games;if($('#grid'))$('#grid').innerHTML=gridHTML();}
+  try { const fresh=(await api('/api/games')).games;S.games=fresh;writeCatalog(fresh);if($('#grid'))$('#grid').innerHTML=gridHTML(); }
+  catch(e){if(!cached)throw e;console.warn('Using cached game list',e.message);}
 }
-// Ilovaga qaytganda menyu yangilanadi (yangi mahsulot va rasmlar avtomatik keshlanadi)
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && S.me && S.mode === 'customer' && S.tab === 'home' && !$('#sheet').classList.contains('open'))
-    loadMenu().then(() => { if (S.tab === 'home') renderList(); }).catch(() => {});
+
+function render() {
+  const nav = [['home', '🏠', 'games'], ['fav', '❤️', 'favorites'], ['profile', '👤', 'profile']];
+  if (S.me.isAdmin) nav.push(['admin', '🛠', 'admin']);
+  $('#app').innerHTML = `<header><div class="brand">🎮 Indecwo Hop</div></header><main id="main"></main>
+  <nav>${nav.map(([v, i, k]) => `<button data-a="nav" data-v="${v}" class="${S.view === v ? 'on' : ''}"><span>${i}</span>${t(k)}</button>`).join('')}</nav>`;
+  renderMain();
+}
+function renderMain() {
+  const m = $('#main');
+  if (S.view === 'home' || S.view === 'fav') {
+    m.innerHTML = (S.view === 'home' ? `<input id="q" placeholder="${t('search')}" value="${esc(S.q)}">
+      <div class="chips">${['all', ...CATS].map(c => `<button class="chip ${S.cat === c ? 'on' : ''}" data-a="cat" data-v="${c}">${t(c)}</button>`).join('')}</div>` : '')
+      + `<div class="grid" id="grid">${gridHTML()}</div>`;
+  } else if (S.view === 'profile') m.innerHTML = profileHTML();
+  else if (S.view === 'admin') renderAdmin();
+}
+function gridHTML() {
+  let l = S.games;
+  if (S.view === 'fav') l = l.filter(g => g.liked);
+  else {
+    if (S.cat !== 'all') l = l.filter(g => g.category === S.cat);
+    if (S.q) l = l.filter(g => g.title.toLowerCase().includes(S.q.toLowerCase()));
+  }
+  if (!l.length) return `<div class="empty">${S.view === 'fav' ? t('noFav') : t('noGames')}</div>`;
+  return l.map(g => `<div class="gcard" data-a="open" data-id="${g._id}">
+    <div class="gimg">${g.hasImage ? `<img loading="lazy" src="${API}/api/games/${g._id}/image?v=${g.v}">` : '🎮'}</div>
+    <div class="ginfo"><div class="gtitle">${esc(g.title)}</div>
+    <div class="gmeta"><span>▶ ${g.plays}</span><span>${g.liked ? '❤️' : '🤍'} ${g.likes}</span></div></div></div>`).join('');
+}
+function profileHTML() {
+  const u = S.me.user;
+  return `<div class="box" style="text-align:center"><div class="avatar">${esc((u.name || '?')[0])}</div>
+    <h3>${esc(u.name)}${S.me.isAdmin ? '<span class="badge">ADMIN</span>' : ''}</h3>
+    <small style="color:var(--mut)">${u.username ? '@' + esc(u.username) + ' · ' : ''}${t('youAre')}: ${u.tid}</small></div>
+    <div class="box"><h3>🌐 ${t('language')}</h3><div class="langs">
+    ${[['uz', "🇺🇿 O'zbek"], ['en', '🇬🇧 English'], ['ru', '🇷🇺 Русский']].map(([c, n]) => `<button class="btn sm ${S.lang === c ? '' : 'sec'}" data-a="lang" data-v="${c}">${n}</button>`).join('')}
+    </div></div>`;
+}
+
+async function renderAdmin() {
+  const m = $('#main'); m.innerHTML = '<div class="loader"></div>';
+  const [ad, st] = await Promise.all([api('/api/admin/admins'), api('/api/admin/stats')]);
+  const g = S.editing ? S.games.find(x => x._id === S.editing) : null;
+  m.innerHTML = `
+  <div class="box"><h3>📊 ${t('stats')}</h3><div class="stats">
+    <div class="stat"><b>${st.users}</b><small>${t('users')}</small></div>
+    <div class="stat"><b>${st.active24h}</b><small>${t('active24')}</small></div>
+    <div class="stat"><b>${st.games}</b><small>${t('gamesCount')}</small></div>
+    <div class="stat"><b>${st.plays}</b><small>${t('totalPlays')}</small></div></div></div>
+
+  <form class="box" id="gameForm"><h3>${g ? '✏️ ' + t('editGame') : '➕ ' + t('uploadGame')}</h3>
+    <input name="title" placeholder="${t('gameName')}" required maxlength="80" value="${g ? esc(g.title) : ''}">
+    <textarea name="description" placeholder="${t('description')}" maxlength="500">${g ? esc(g.description) : ''}</textarea>
+    <select name="category">${CATS.map(c => `<option value="${c}" ${g && g.category === c ? 'selected' : ''}>${t(c)}</option>`).join('')}</select>
+    <label>${t('htmlFile')}</label><input type="file" name="html" accept=".html,.htm,text/html" ${g ? '' : 'required'}>
+    <label>${t('imageFile')}</label><input type="file" name="image" accept="image/*">
+    ${g ? `<small style="color:var(--mut)">${t('keepFile')}</small>` : ''}
+    <button class="btn" type="submit">${t('save')}</button>
+    ${g ? `<button class="btn sec" type="button" data-a="canceledit" style="margin-top:8px">${t('cancel')}</button>` : ''}
+  </form>
+
+  <div class="box"><h3>🎮 ${t('manageGames')}</h3>
+    ${S.games.map(x => `<div class="row"><div class="grow">${esc(x.title)}<small>${t(x.category)} · ▶ ${x.plays}</small></div>
+      <button class="btn sm sec" data-a="edit" data-id="${x._id}">✏️</button>
+      <button class="btn sm red" data-a="del" data-id="${x._id}">🗑</button></div>`).join('') || `<div class="empty">${t('noGames')}</div>`}
+  </div>
+
+  <div class="box"><h3>👑 ${t('admins')}</h3>
+    ${ad.admins.map(a => `<div class="row"><div class="grow">${esc(a.name || a.tid)}${a.super ? `<span class="badge">${t('owner')}</span>` : ''}
+      <small>${a.username ? '@' + esc(a.username) + ' · ' : ''}${a.tid}</small></div>
+      ${S.me.isSuper && !a.super ? `<button class="btn sm red" data-a="rmadmin" data-id="${a.tid}">✖</button>` : ''}</div>`).join('')}
+    <form id="adminForm" style="margin-top:10px"><label>${t('addAdmin')}</label>
+      <input name="tid" inputmode="numeric" pattern="[0-9]+" placeholder="${t('tgId')}" required>
+      <button class="btn" type="submit">${t('add')}</button></form>
+  </div>
+
+  <form class="box" id="bcForm"><h3>📣 ${t('broadcast')}</h3>
+    <textarea name="text" placeholder="${t('bcText')}" required maxlength="3500"></textarea>
+    <button class="btn" type="submit">${t('send')}</button></form>`;
+}
+
+/* ---------- Player ---------- */
+async function openGame(id) {
+  const g = S.games.find(x => x._id === id); if (!g) return;
+  S.playing = g;
+  const p = $('#player');
+  p.innerHTML = `<div class="pbar"><button data-a="close">←</button><div class="t">${esc(g.title)}</div>
+    <button data-a="like" data-id="${g._id}" id="likeBtn">${g.liked ? '❤️' : '🤍'}</button>
+    <button data-a="reload">🔄</button><button data-a="fs">⛶</button></div>
+    <div class="game-loading">${t('games')}…</div><iframe style="display:none" allow="fullscreen; autoplay; gyroscope; accelerometer; clipboard-write"
+      sandbox="allow-scripts allow-pointer-lock allow-forms allow-popups allow-modals"></iframe>`;
+  p.classList.remove('hidden'); if(tg)tg.BackButton.show(); rememberPlayed(id);
+  const frame=p.querySelector('iframe'); let saved=null;
+  try {
+    saved=await cachedHtml(id);
+    if(saved && saved.version===String(g.v)){frame.srcdoc=saved.html;frame.style.display='block';p.querySelector('.game-loading')?.remove();}
+    const response=await fetch(`${API}/api/games/${id}/play?v=${encodeURIComponent(g.v)}`,{headers:{'x-init-data':(tg&&tg.initData)||''}});
+    if(!response.ok)throw new Error('Game load failed');
+    const source=await response.text();await storeHtml(id,String(g.v),source);
+    if(!saved || saved.version!==String(g.v))frame.srcdoc=source;
+    frame.style.display='block';p.querySelector('.game-loading')?.remove();
+  } catch(err) { if(!saved)p.querySelector('.game-loading').textContent='Internet bilan ulanishda xatolik. Qayta urinib ko‘ring.'; }
+  api(`/api/games/${id}/count`,{method:'POST'}).then(()=>{g.plays++;writeCatalog(S.games);}).catch(()=>{});
+}
+function closeGame() {
+  $('#player').classList.add('hidden'); $('#player').innerHTML = '';
+  S.playing = null; if (tg) tg.BackButton.hide();
+  if (S.view === 'home' || S.view === 'fav') { const gr = $('#grid'); if (gr) gr.innerHTML = gridHTML(); }
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id, v = el.dataset.v;
+  try {
+    if (a === 'nav') { S.view = v; S.editing = null; if (v === 'home' || v === 'fav') await loadGames().catch(() => {}); render(); }
+    else if (a === 'cat') { S.cat = v; renderMain(); }
+    else if (a === 'open') openGame(id);
+    else if (a === 'close') closeGame();
+    else if (a === 'reload') { const id=S.playing?._id; if(id){const f=$('#player iframe');if(f)f.srcdoc='';openGame(id);} }
+    else if (a === 'fs') {
+      const f = $('#player iframe');
+      const fn = f.requestFullscreen || f.webkitRequestFullscreen;
+      if (fn) fn.call(f).catch(() => {});
+      if (tg && tg.requestFullscreen) try { tg.requestFullscreen(); } catch (x) {}
+    }
+    else if (a === 'like') {
+      const r = await api(`/api/games/${id}/like`, { method: 'POST' });
+      const g = S.games.find(x => x._id === id); g.liked = r.liked; g.likes = r.likes;
+      el.textContent = r.liked ? '❤️' : '🤍';
+    }
+    else if (a === 'lang') {
+      await api('/api/me/lang', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: v }) });
+      S.lang = v; S.me.user.lang = v; render();
+    }
+    else if (a === 'edit') { S.editing = id; renderAdmin(); window.scrollTo(0, 0); $('#main').scrollTop = 0; }
+    else if (a === 'canceledit') { S.editing = null; renderAdmin(); }
+    else if (a === 'del') {
+      if (!confirm(t('confirmDel'))) return;
+      await api('/api/admin/games/' + id, { method: 'DELETE' });
+      await loadGames(); toast(t('deleted')); renderAdmin();
+    }
+    else if (a === 'rmadmin') { await api('/api/admin/admins/' + id, { method: 'DELETE' }); renderAdmin(); }
+  } catch (err) { toast(err.message); }
 });
-function modesFor() { return S.me.role === 'admin' ? ['admin', 'courier', 'customer'] : S.me.role === 'courier' ? ['courier', 'customer'] : ['customer']; }
-function setMode(m) { S.mode = m; S.tab = TABS[m][0][0]; shell(); go(); if (m !== 'courier') ensureGeo(false); else api('/courier/orders?type=mine').then(l => ensureGeo(l.length > 0, l.map(o => o.id))).catch(() => {}); }
-function setTab(t) { S.tab = t; shell(); go(); }
-function shell() {
-  const modes = modesFor();
-  $('#app').innerHTML = `<header><div class="logo">${S.mode === 'customer' ? `<button class="opb" onclick="openSupport()">${ic('chat', 20)}</button>` : ''}<div><span class="bn">${esc(BRAND)}</span><small>${esc(S.me.name)}</small></div></div>
-  <div class="hr">${modes.length > 1 ? `<select class="mode" onchange="setMode(this.value)">${modes.map(m => `<option value="${m}" ${m === S.mode ? 'selected' : ''}>${MODE_NAMES[m]}</option>`).join('')}</select>` : ''}<img class="hlogo" src="${LOGO}" alt="Şehir Cafe"></div></header>
-  <main id="main"></main><div id="cartbar"></div>
-  <nav>${TABS[S.mode].map(([k, i, n]) => `<button class="${k === S.tab ? 'on' : ''}" onclick="setTab('${k}')"><span>${ic(i, 22)}</span>${n}</button>`).join('')}</nav>`;
-}
-function go(silent) {
-  if (S.mode === 'courier' && S.me.role === 'courier' && !S.me.phone2) { phone2Form(); cartBar(); return; }
-  (VIEWS[S.tab])(silent); cartBar();
-}
-function phone2Form() {
-  main(`<h2>Qo'shimcha raqam</h2><div class="stb">${ic('phone', 24)}<span>Telegram raqamingiz: ${esc(S.me.phone || '')}</span></div>
-  <div class="hint">Kuryer sifatida ishlash uchun qo'shimcha telefon raqam kiritish majburiy. Buyurtmani olganingizdan keyin mijozga ikkala raqam ko'rinadi.</div>
-  <input id="p2" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" value="+998">
-  <button class="btn" onclick="savePhone2()">Saqlash</button>`);
-}
-async function savePhone2() {
-  const d = ($('#p2').value || '').replace(/\D/g, '');
-  const p = d.length === 9 ? '+998' + d : d.length === 12 && d.startsWith('998') ? '+' + d : '';
-  if (!p) return toast("Raqam noto'g'ri. Format: +998901234567");
-  try { const r = await api('/me/phone2', 'POST', { phone2: p }); S.me.phone2 = r.phone2; toast('Saqlandi'); go(); } catch (e) { toast(e.message); }
-}
-let pollBusy = false;
-async function poll() {
-  if (pollBusy || !$('#main') || $('#sheet').classList.contains('open') || document.visibilityState === 'hidden') return;
-  if (!['profile','new','mine','anew'].includes(S.tab)) return;
-  const ae = document.activeElement; if (ae && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName)) return;
-  pollBusy = true;
-  try { await Promise.resolve(go(true)); } finally { pollBusy = false; }
-}
-const main = h => { const m = $('#main'); if (m) m.innerHTML = h; };
-const loading = silent => { if (!silent) main('<div class="empty">Yuklanmoqda…</div>'); };
 
-/* ---------------- MIJOZ ---------------- */
-const cartItems = () => Object.entries(S.cart).map(([id, q]) => ({ p: /^c/.test(id) ? (S.custom[id] ? { id, name: S.custom[id].name, final: S.custom[id].final, category: 'Konstruktor', custom: true } : null) : S.menu.products.find(x => x.id == id), q })).filter(x => x.p && x.q > 0);
-const saveCart = () => { localStorage.setItem('cart', JSON.stringify(S.cart)); localStorage.setItem('custom', JSON.stringify(S.custom)); };
-const unitP = p => p.sf != null ? Math.min(p.final, p.sf) : p.final;
-const cartSub = () => cartItems().reduce((s, x) => s + unitP(x.p) * x.q, 0);
-function addCart(id, d) {
-  const was = S.cart[id] || 0;
-  const q = Math.max(0, Math.min(50, (S.cart[id] || 0) + d));
-  if (q) S.cart[id] = q; else delete S.cart[id];
-  saveCart();
-  cartBar();
-  if (S.tab === 'home') renderList(); else if (S.tab === 'promos') promos();
-  if ($('#co')) renderCo();
-  if ($('#rec').classList.contains('open')) renderRec();
-  else if (d > 0 && !was && S.mode === 'customer') { const bp = S.menu.products.find(x => x.id == id); if (bp && BURGER.test(bp.name + ' ' + bp.category)) showRec(bp); }
-}
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; $('#grid').innerHTML = gridHTML(); }
+});
 
-/* ---- Burger bilan birga tavsiya ---- */
-const BURGER = /burger|бургер/i;
-const PAIRS = [/fri|kartoshka|картош/i, /kola|cola|pepsi|fanta|sprite|ichimlik|napitok|limonad|sok\b|choy|mors|dena|kokteyl|shake|suv/i, /sous|sauce|ketchup|mayonez|nugget|naget|salat|snek|gazak|piyoz|onion/i];
-let RECP = null;
-function recList(bp) {
-  return S.menu.products.map(p => { const t = p.name + ' ' + p.category; if (p.id == bp.id || BURGER.test(t) || /issiq|shirin/i.test(p.category || '')) return null; const i = PAIRS.findIndex(r => r.test(t)); return i < 0 ? null : [i, p]; })
-    .filter(Boolean).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
-}
-function showRec(bp) { RECP = bp; if (!recList(bp).length) return; renderRec(); $('#rec').classList.add('open'); }
-function closeRec() { $('#rec').classList.remove('open'); $('#rec').innerHTML = ''; RECP = null; }
-function renderRec() {
-  const l = recList(RECP), got = l.some(p => S.cart[p.id]);
-  $('#rec').onclick = e => { if (e.target.id === 'rec') closeRec(); };
-  $('#rec').innerHTML = `<div class="recb"><div class="rech"><div><h3>Birga olasizmi?</h3><small>${esc(RECP.name)} bilan ko'pincha shularni ham olishadi</small></div><button class="x" onclick="closeRec()">${ic('x', 18)}</button></div>
-  <div class="recl">${l.map(p => `<div class="reci"><div class="ri">${p.image ? `<img src="${esc(IMG(p.image))}">` : catIc(p.category, 26)}</div><div class="rn"><b>${esc(p.name)}</b><span>${money(p.final)}</span></div>${qtyCtl(p.id)}</div>`).join('')}</div>
-  <div class="recf"><button class="btn ${got ? '' : 'no'}" onclick="closeRec()">${got ? 'Tayyor, davom etish' : 'Kerak emas'}</button></div></div>`;
-}
-function cartBar() {
-  const el = $('#cartbar'); if (!el) return;
-  const it = cartItems();
-  el.innerHTML = S.mode === 'customer' && it.length && !$('#sheet').classList.contains('open')
-    ? `<button class="cartbtn" onclick="openCheckout()"><span>${ic('cart', 18)} ${it.reduce((s, x) => s + x.q, 0)} ta</span><b>${money(cartSub())}</b><span>Buyurtma berish ${ic('chev', 16)}</span></button>` : '';
-}
-const qtyCtl = id => { const q = S.cart[id] || 0; return q ? `<div class="qty"><button onclick="addCart(${id},-1)">−</button><span>${q}</span><button onclick="addCart(${id},1)">+</button></div>` : `<button class="add" onclick="addCart(${id},1)">${ic('plus', 20)}</button>`; };
-function prodCard(p) {
-  return `<div class="card"><div class="img">${p.image ? `<img src="${esc(IMG(p.image))}" loading="lazy">` : catIc(p.category, 44)}${p.discount ? `<b class="badge">-${p.discount}%</b>` : ''}${p.au ? `<b class="aut">${ic('timer', 12)} <span data-at="${p.id}">${mmss(p.au.e - Date.now() - S.skew)}</span></b>` : ''}</div>
-  <div class="nm">${esc(p.name)} <span class="pid">#${p.id}</span></div>${p.gift ? `<div class="giftb" style="margin:0 0 4px;padding:4px 8px">Sizga: ${esc(p.gift)}</div>` : ''}<div class="ds">${esc(p.description || '')}</div>
-  <div class="pr"><div>${p.discount ? `<s>${money(p.price)}</s>` : ''}<strong ${p.au ? `data-ap="${p.id}"` : ''}>${money(p.final)}</strong>${coinTag(p)}</div>${qtyCtl(p.id)}</div></div>`;
-}
-const coinOf = p => { const c = (S.menu.fx || {}).coin; if (!c) return 0; const pc = p.cashback > 0 ? p.cashback : c.pct; return pc > 0 ? Math.round(p.final * pc / 100 / c.cv) : 0; };
-const coinTag = p => { const n = coinOf(p); return n ? `<span class="coin" data-ac="${p.id}">+${n} tanga</span>` : ''; };
-const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return p2(Math.floor(t / 60)) + ':' + p2(t % 60); };
-function auNow(p) {
-  const a = p.au; if (!a) return null; const n = Date.now() + S.skew; if (n >= a.e) return null;
-  return { d: a.f + (a.t - a.f) * (n - a.s) / (a.e - a.s), left: a.e - n };
-}
-let auBusy = false;
-setInterval(() => {
-  if (!S.menu || !S.menu.products) return;
-  let ended = false, any = false;
-  S.menu.products.forEach(p => {
-    if (!p.au) return; const r = auNow(p); if (!r) { ended = true; return; }
-    any = true; p.discount = Math.round(r.d); p.final = Math.round(p.price * (1 - r.d / 100) / 100) * 100;
-    document.querySelectorAll(`[data-ap="${p.id}"]`).forEach(e => e.textContent = money(p.final));
-    document.querySelectorAll(`[data-ac="${p.id}"]`).forEach(e => e.textContent = '+' + coinOf(p) + ' tanga');
-    document.querySelectorAll(`[data-at="${p.id}"]`).forEach(e => e.textContent = mmss(r.left));
-  });
-  if (any && S.menu.products.some(p => p.au && S.cart[p.id])) { cartBar(); if ($('#co')) renderCo(); }
-  if (ended && !auBusy) { auBusy = true; loadMenu().then(() => { go(true); }).catch(() => {}).finally(() => { auBusy = false; }); }
-}, 1000);
-function promoCard(r) {
-  const p = r.product;
-  return `<div class="pc"><div class="pi">${p.image ? `<img src="${esc(IMG(p.image))}">` : catIc(p.category, 38)}</div><div><div class="pt">${ic('flame', 14)} -${r.percent}% · ${esc(r.title)}</div><div class="pn">${esc(p.name)}</div><div class="pp"><s>${money(p.price)}</s><b>${money(p.final)}</b></div><button class="pa" onclick="addCart(${p.id},1)">Savatga ${S.cart[p.id] ? '(' + S.cart[p.id] + ')' : '+'}</button></div></div>`;
-}
-function home() {
-  main(`<div class="search"><input id="q" placeholder="Taom yoki ichimlik qidiring" value="${esc(S.q)}" oninput="S.q=this.value;renderList()"></div><div id="austrip"></div><div id="topfx"></div><div id="promostrip"></div><div class="chips" id="chips"></div><div id="list" class="grid"></div>`);
-  renderList();
-}
-function renderList() {
-  if (!$('#list')) return;
-  const q = S.q.trim().toLowerCase(), fxs = S.menu.fx || {}, mc = (S.menu.me || {}).coins || 0;
-  const base = S.menu.products.filter(p => !p.set);
-  const cats = ['Barchasi', ...new Set(base.map(p => p.category))];
-  if (!cats.includes(S.cat)) S.cat = 'Barchasi';
-  const aup = base.filter(p => p.au), auT = (fxs.auction && fxs.auction.title) || 'Teskari narx';
-  $('#austrip').innerHTML = !q && aup.length ? `<div class="rvb"><span class="rvt">${ic('flame', 13)} AKSIYA</span><div class="rvh">${ic('timer', 26)}<div><b>${esc(auT)}</b><small>Narx har soniyada tushyapti. Vaqt tugamasdan oling!</small></div></div><div class="grid">${aup.map(prodCard).join('')}</div></div>` : '';
-  let t = '';
-  if (!q) {
-    if (fxs.builder) t += fxc('chef', fxs.builder.title, `O‘zingiz hohlagan ${esc(fxs.builder.base).toLowerCase()}ni yig‘ing. Narxi ${money(fxs.builder.basePrice)} dan.`, `<button class="btn" onclick="openBuilder()">Yig‘ish</button>`);
-    const sets = S.menu.products.filter(p => p.set);
-    if (sets.length) t += `<div class="sec">${ic('users', 18)} Yangi setlar</div><div class="hint">Birga olsangiz arzonroq: dostlar va oila uchun.</div><div class="grid" style="margin-bottom:10px">${sets.map(prodCard).join('')}</div>`;
-    if (fxs.shop) t += fxc('coin', fxs.shop.title || 'Tangangizni almashtiring', `Hisobingizda: <b>${mc} tanga</b>. Tangalaringizni sovg‘aga almashtiring. Sovg‘a uchun QR kod beriladi.`, `<button class="btn" onclick="openShop()">Almashtirish</button>`);
-  }
-  $('#topfx').innerHTML = t;
-  $('#promostrip').innerHTML = !q && S.menu.promos.length ? `<div class="sec">${ic('flame', 18)} Aksiyalar</div><div class="hs">${S.menu.promos.map(promoCard).join('')}</div>` : '';
-  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === S.cat ? 'on' : ''}" onclick="S.cat=this.textContent;renderList()">${esc(c)}</button>`).join('');
-  const src = q ? S.menu.products : base;
-  const ps = src.filter(p => (S.cat === 'Barchasi' || p.category === S.cat) && (!q || (p.name + ' ' + p.category + ' ' + (p.description || '')).toLowerCase().includes(q)));
-  $('#list').innerHTML = ps.length ? ps.map(prodCard).join('') : '<div class="empty" style="grid-column:1/3">Hech narsa topilmadi</div>';
-}
-function promos() {
-  promosView();
-  loadMenu().then(() => { if (S.tab === 'promos' && !$('#sheet').classList.contains('open')) promosView(); }).catch(() => {});
-}
-const fxc = (icn, title, text, extra = '') => `<div class="fxc"><div class="fi">${ic(icn, 26)}</div><div class="fb"><b>${esc(title)}</b><p>${text}</p>${extra}</div></div>`;
-const leftTxt = (k, h) => { const l = ((S.menu.me.cd || {})[k] || 0) + h * 3600000 - (Date.now() + S.skew); if (l <= 0) return ''; const m = Math.ceil(l / 60000); return `${Math.floor(m / 60)} soat ${m % 60} daq.`; };
-function promosView() {
-  const fx = S.menu.fx || {}, me = S.menu.me || { coins: 0, coupons: [], cards: [] }, coin = fx.coin || { cv: 20 }, r = S.menu.promos;
-  let h = `<h2>Aksiyalar</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${me.coins || 0} tanga</b><small>≈ ${money((me.coins || 0) * coin.cv)} chegirma</small></div></div><div class="wsm">${(me.coupons || []).length} ta kupon</div></div>`;
-  if ((me.coupons || []).length) h += `<div class="cpb" style="margin-bottom:10px">${me.coupons.map(c => `<span class="pill new">${esc(c.label)}</span>`).join('')}</div>`;
-  let n = 0;
-  if (fx.wheel) { n++; const l = leftTxt('wheel', fx.wheel.cool); h += fxc('star', fx.wheel.title, 'Barabanni aylantiring va tanga, chegirma yoki tekin taom yuting.', `<button class="btn" ${l ? 'disabled' : ''} onclick="openWheel()">${l ? 'Keyingisi: ' + l : 'Aylantirish'}</button>`); }
-  if (fx.collector) { n++; const cs = fx.collector.cards, own = me.cards || []; h += fxc('star', fx.collector.title, `Har buyurtmada bitta kartochka. Hammasini yig‘sangiz: ${esc(fx.collector.reward)}.`, `<div class="cds">${cs.map(c => `<span class="${own.includes(c) ? 'on' : ''}">${esc(c)}</span>`).join('')}</div>`); }
-  if (fx.loyal) { n++; const k = me.loyal || 0, need = fx.loyal.need; h += fxc('receipt', 'Doimiy mijoz sovg‘asi', `${need} ta buyurtmadan keyin ${esc(fx.loyal.name)} tekin!`, `<div class="prog"><i style="width:${Math.min(100, k / need * 100)}%"></i></div><small>${k} / ${need} buyurtma</small>`); }
-  if (fx.welcome) { n++; h += fxc('gift', 'Yangi mijozga sovg‘a', `Birinchi kirishda ${fx.welcome.coins} tanga beriladi.`); }
-  if (r.length) { n++; h += `<h3>Chegirmali mahsulotlar</h3><div class="grid" style="grid-template-columns:1fr">${r.map(x => `<div class="hs" style="display:block">${promoCard(x).replace('min-width:250px', '')}</div>`).join('')}</div>`; }
-  if (!n) h += '<div class="empty">Hozircha aksiya yo\'q. Tez orada yangilari qo\'shiladi</div>';
-  main(h);
-}
-function openWheel() {
-  const w = S.menu.fx.wheel, n = w.prizes.length, seg = 360 / n, cols = ['#00483a', '#c9a24a', '#0b6b55', '#8a6a1c'];
-  const grad = 'conic-gradient(' + w.prizes.map((_, i) => `${cols[i % 4]} ${i * seg}deg ${(i + 1) * seg}deg`).join(',') + ')';
-  const lab = w.prizes.map((p, i) => `<b style="transform:rotate(${(i + .5) * seg - 90}deg)"><span>${esc(p)}</span></b>`).join('');
-  const bulbs = Array.from({ length: 24 }, (_, i) => `<i style="transform:rotate(${i * 15}deg) translateY(-${'${R}'}px);animation-delay:${(i % 6) * .15}s"></i>`).join('');
-  sheet(`<h2 style="text-align:center">${esc(w.title)}</h2><div class="wh"><div class="rgb"></div><div class="rim"></div><div class="bulbs">${bulbs.replace(/\$\{R\}/g, 160)}</div><i class="wp"></i><div class="whc">${ic('star', 24)}</div><div id="whl" class="whl" style="background:${grad}">${lab}</div></div>
-  <div class="hint" id="whr" style="text-align:center">Aylantiring va sovrin yuting!</div><button id="spb" class="btn" onclick="spin()">Aylantirish</button>`);
-}
-async function spin() {
-  const b = $('#spb'); b.disabled = true;
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('button[type=submit]');
+  btn.disabled = true;
   try {
-    const r = await api('/fx/wheel', 'POST'), w = S.menu.fx.wheel, seg = 360 / w.prizes.length;
-    $('#whl').style.transform = `rotate(${360 * 6 - (r.idx + .5) * seg}deg)`;
-    S.menu.me = r.me;
-    setTimeout(() => { $('#whr').innerHTML = `<b style="font-size:16px;color:#00352b">${esc(r.text)}</b>`; b.textContent = 'Yopish'; b.disabled = false; b.onclick = closeSheet; if (r.code) prizeQr(r.code, r.text); }, 4400);
-  } catch (e) { toast(e.message); b.disabled = false; }
-}
-async function fxOpen(kind) {
-  try { const r = await api('/fx/' + kind, 'POST'); S.menu.me = r.me; sheet(`<div class="fxres">${ic('gift', 56)}<h2>Tabriklaymiz!</h2><p>${esc(r.text)}</p><button class="btn" onclick="closeSheet()">Zo'r!</button></div>`); }
-  catch (e) { toast(e.message); }
-}
-let B = {};
-const bPrice = () => { const b = S.menu.fx.builder; return b.basePrice + b.groups.reduce((t, g, gi) => t + (B.sel[gi] != null ? g.opts[B.sel[gi]].p : 0), 0); };
-function openBuilder() { B = { sel: {} }; const b = S.menu.fx.builder; sheet(`<h2>${esc(b.title)}</h2><div class="hint">Har guruhdan bittasini tanlang (tanlamasangiz o‘tkazib yuboriladi).</div><div id="bd"></div><button class="btn" onclick="addBuilt()">Savatga qo‘shish</button>`); renderB(); }
-function renderB() {
-  const b = S.menu.fx.builder;
-  $('#bd').innerHTML = b.groups.map((g, gi) => `<h3>${esc(g.g)}</h3><div class="chips wr">${g.opts.map((o, oi) => `<button class="chip ${B.sel[gi] === oi ? 'on' : ''}" onclick="B.sel[${gi}]=B.sel[${gi}]===${oi}?undefined:${oi};renderB()">${esc(o.n)}${o.p ? ' +' + money(o.p) : ''}</button>`).join('')}</div>`).join('') + `<div class="line t"><span>${esc(b.base)}</span><span>${money(bPrice())}</span></div>`;
-}
-function addBuilt() {
-  const b = S.menu.fx.builder, opts = [], names = [];
-  b.groups.forEach((g, gi) => { if (B.sel[gi] != null) { opts.push(g.g + '|' + g.opts[B.sel[gi]].n); names.push(g.opts[B.sel[gi]].n); } });
-  const k = 'c' + Date.now();
-  S.custom[k] = { name: `${b.base}: ${names.join(', ') || 'oddiy'}`, final: bPrice(), opts }; S.cart[k] = 1; saveCart();
-  closeSheet(); toast('Savatga qo‘shildi');
-}
-async function orders(silent) {
-  loading(silent);
-  try {
-    const l = await api('/orders/mine');
-    main(`<h2>Buyurtmalarim</h2>` + (l.length ? l.map(o => orderCard(o)).join('') : '<div class="empty">Hali buyurtma bermagansiz.<br>Menyudan tanlang va birinchi buyurtmangizni bering</div>'));
-  } catch (e) { toast(e.message); }
-}
-function printReceipt(text) { window.open(API + '/print-receipt?text=' + encodeURIComponent(text || ''), '_blank'); }
-function receiptPanel(o, canPrint = false) {
-  if (!o.receiptText) return '';
-  return `<details onclick="event.stopPropagation()" style="margin-top:10px;text-align:left">
-    <summary style="cursor:pointer;font-weight:700;color:var(--k)">Chekni ko'rish — #${o.id}</summary>
-    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f7f3;color:#222;padding:10px;border-radius:8px;font:12px/1.45 monospace;margin:8px 0">${esc(o.receiptText)}</pre>
-    ${canPrint ? `<button class="btn2" onclick="event.stopPropagation();printReceipt(this.dataset.receipt)" data-receipt="${esc(o.receiptText)}">${ic('printer', 18)} Chekni chiqarish</button>` : ''}
-  </details>`;
-}
-/* Kuryer: telefon raqami; bosilganda "Qo'ng'iroq qilish" tugmasi chiqadi */
-function courierBox(o) {
-  if (S.mode !== 'customer' || o.status !== 'accepted' || !o.courierPhone) return '';
-  const ph = [o.courierPhone, o.courierPhone2].filter(Boolean);
-  return `<div class="cbox ${S.callOpen === o.id ? 'open' : ''}" onclick="event.stopPropagation();toggleCall(${o.id},this)">
-    <div class="cb1">${ic('bike', 22)}<div><small>Kuryer</small><b>${esc(o.courierName || 'Kuryer')}</b></div></div>
-    <div class="phs">${ph.map(p => `<span class="cph">${esc(p)}</span>`).join('')}</div>
-    ${ph.map(p => `<a class="callbtn" href="tel:${esc(p)}" onclick="event.stopPropagation()">${ic('phone', 18)} Qo'ng'iroq qilish: ${esc(p)}</a>`).join('')}</div>`;
-}
-function toggleCall(id, el) { S.callOpen = S.callOpen === id ? null : id; el.classList.toggle('open', S.callOpen === id); }
-function orderCard(o, extra = '') {
-  const k = stKey(o);
-  const handBtn = S.mode === 'admin' && o.status === 'new' && !o.handedAt ? `<button class="sm fire" onclick="event.stopPropagation();handoff(${o.id})">${ic('box', 15)} Kuryerga topshirish</button>` : '';
-  return `<div class="oc ${k}" onclick="openTrack(${o.id})"><div class="oh"><b>#${o.id}</b>${pill(o)}</div>${extra}
-  ${S.mode === 'customer' ? `<div class="stl ${k}">${ic(STI[k], 18)}<span>${MSG[k]}</span></div>` : ''}${courierBox(o)}
-  <div class="ol">${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join(', ')}</div>
-  <div class="om">${ic('clock', 13)} Berilgan: ${fd(o.createdAt)}</div>
-  ${o.deliveredAt ? `<div class="om">${ic('check', 13)} Yetkazilgan: ${fd(o.deliveredAt)}</div>` : ''}
-  ${o.cancelledAt ? `<div class="om">${ic('x', 13)} Bekor qilingan: ${fd(o.cancelledAt)}</div>` : ''}
-  <div class="ot">${money(o.total)}</div>${handBtn}${receiptPanel(o, S.mode === 'admin')}</div>`;
-}
-function about() {
-  const c = S.cfg;
-  main(`<div class="about"><div class="top">${esc(c.name)}<small>Mazali taomlar · Tez yetkazish</small></div><div class="bd">
-  <p>${esc(c.about)}</p><div id="amap" class="map" style="height:200px"></div>
-  ${c.address ? `<div class="info">${ic('pin')}<div>${esc(c.address)}</div></div>` : ''}
-  <div class="info">${ic('clock')}<div>Ish vaqti: ${esc(c.hours)}</div></div>
-  ${c.phone ? `<div class="info">${ic('phone')}<a href="tel:${esc(c.phone)}" style="color:var(--fd);font-weight:700">${esc(c.phone)}</a></div>` : ''}
-  <div class="info">${ic('bike')}<div>Yetkazib berish: ${money(c.deliveryFee)}</div></div>
-  <button class="btn2" onclick="navTo(${c.lat},${c.lng})">${ic('nav', 18)} Yo'nalish olish</button></div></div>`);
-  loadMaps().then(() => { const el = $('#amap'); if (!el) return; const m = newMap(el, c, 16); limitToZones(m); L.marker([c.lat, c.lng], { icon: cafeIcon() }).addTo(m); }).catch(() => { const el = $('#amap'); if (el) el.innerHTML = '<div class="nomap">Xarita yuklanmadi</div>'; });
-}
-async function navTo(lat, lng, p = 'y') {
-  if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lng))) return toast('Manzil koordinatasi topilmadi');
-  try {
-    const origin = await askLocation(true, 7000);
-    openRouteUrl(origin.lat, origin.lng, lat, lng, p);
-  } catch (e) { chooseNavOrigin(lat, lng, p); }
-}
-function openRouteUrl(olat, olng, lat, lng, p) {
-  const u = p === 'g'
-    ? `https://www.google.com/maps/dir/?api=1&origin=${olat},${olng}&destination=${lat},${lng}&travelmode=driving`
-    : `https://yandex.com/maps/?rtext=${olat},${olng}~${lat},${lng}&rtt=auto`;
-  try { if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank', 'noopener'); } catch(e) { window.location.href=u; }
-}
-function chooseNavOrigin(destLat, destLng, provider = 'y') {
-  const center = cafeLL();
-  sheet(`<h2>Qayerdasiz?</h2><div class="hint">GPS aniqlanmadi. Xaritaning ustiga bosib hozirgi joylashuvingizni belgilang.</div>
-    <div id="routeMap" class="map" style="height:360px"></div>
-    <div id="routeHint" class="hint">Xaritada boshlanish nuqtasini tanlang.</div>
-    <button id="routeGo" class="btn" disabled onclick="finishManualRoute(${destLat},${destLng},'${provider}')">Navigatsiyani boshlash</button>`);
-  loadMaps().then(() => {
-    const el = $('#routeMap'); if (!el) return;
-    const m = newMap(el, center, 14);
-    L.marker([destLat,destLng],{icon:pinIcon()}).addTo(m).bindTooltip('Manzil');
-    let marker = null, chosen = null;
-    m.on('click', e => {
-      chosen = {lat:e.latlng.lat,lng:e.latlng.lng};
-      if (!marker) marker = L.marker(e.latlng,{icon:carIcon()}).addTo(m); else marker.setLatLng(e.latlng);
-      window.__manualRouteOrigin = chosen;
-      $('#routeGo').disabled = false;
-      $('#routeHint').textContent = 'Boshlanish nuqtasi belgilandi.';
-    });
-  }).catch(() => { const el=$('#routeMap'); if(el) el.innerHTML='<div class="nomap">Xarita yuklanmadi. GPS ruxsatini yoqing.</div>'; });
-}
-function finishManualRoute(lat,lng,p) {
-  const o = window.__manualRouteOrigin;
-  if (!o) return toast('Avval xaritada joylashuvingizni belgilang');
-  openRouteUrl(o.lat,o.lng,lat,lng,p);
-  window.__manualRouteOrigin = null;
-  closeSheet();
-}
-
-/* ---------------- XARITA (OpenStreetMap + Leaflet) ---------------- */
-let mapsP = null;
-function loadMaps() {
-  if (mapsP) return mapsP;
-  mapsP = new Promise((res, rej) => {
-    if (window.L) return res();
-    const css = document.createElement('link'); css.rel = 'stylesheet';
-    css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
-    const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
-    sc.onload = () => res(); sc.onerror = () => { mapsP = null; rej(new Error('load')); };
-    document.head.appendChild(sc);
-  });
-  return mapsP;
-}
-const svgG = (n, t) => `<g transform="${t}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</g>`;
-const carSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#c9a24a" stroke="#fff" stroke-width="3"/>${svgG('bike', 'translate(10 10) scale(1.17)')}</svg>`;
-const cafeSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" viewBox="0 0 44 52"><path d="M22 51C22 51 3 33 3 20a19 19 0 0138 0c0 13-19 31-19 31z" fill="#00352b" stroke="#c9a24a" stroke-width="3"/>${svgG('cup', 'translate(13 11) scale(.75)')}</svg>`;
-const pinSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" viewBox="0 0 44 52"><path d="M22 51C22 51 3 33 3 20a19 19 0 0138 0c0 13-19 31-19 31z" fill="#c9a24a" stroke="#fff" stroke-width="3"/><circle cx="22" cy="20" r="7" fill="#fff"/></svg>`;
-const carIcon = () => L.divIcon({ className: '', html: carSvg, iconSize: [46, 46], iconAnchor: [23, 23] });
-const cafeIcon = () => L.divIcon({ className: '', html: cafeSvg, iconSize: [40, 48], iconAnchor: [20, 48] });
-const pinIcon = () => L.divIcon({ className: '', html: pinSvg, iconSize: [40, 48], iconAnchor: [20, 48] });
-const cafeLL = () => ({ lat: S.cfg.lat, lng: S.cfg.lng });
-function newMap(el, c, z = 14) {
-  const m = L.map(el, { zoomControl: true, attributionControl: true, zoomAnimation: false }).setView([c.lat, c.lng], z);
-  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'osm-gray', attribution: '© OpenStreetMap' }).addTo(m);
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' });
-  L.control.layers({ 'Xarita': osm, "Sun'iy yo'ldosh": sat }, null, { position: 'topright', collapsed: true }).addTo(m);
-  m.attributionControl.setPrefix(false);
-  setTimeout(() => m.invalidateSize({ pan:false }), 350);
-  return m;
-}
-/* ---- Yetkazib berish hududlari ---- */
-const zonesOf = () => S.cfg.zones || [];
-const rad = x => x * Math.PI / 180;
-function dist(a, b) {
-  const R = 6371000, dl = rad(b[0] - a[0]), dn = rad(b[1] - a[1]);
-  const h = Math.sin(dl / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dn / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-const inZone = (lat, lng) => !zonesOf().length || zonesOf().some(z => dist([lat, lng], [z.lat, z.lng]) <= z.r);
-const zoneNames = () => zonesOf().map(z => z.name).join(' va ');
-function defineMask() {
-  if (L.ZoneMask) return;
-  L.ZoneMask = L.Layer.extend({
-    initialize(zs) { this.zs = zs; },
-    onAdd(m) {
-      this._m = m; this._c = L.DomUtil.create('canvas'); this._c.style.pointerEvents = 'none';
-      m.getPane('overlayPane').appendChild(this._c);
-      m.on('move zoom resize', this._r, this); this._r();
-    },
-    onRemove(m) { this._c.remove(); m.off('move zoom resize', this._r, this); },
-    _r() {
-      const m = this._m; if (!m) return;
-      const sz = m.getSize(), c = this._c; c.width = sz.x; c.height = sz.y;
-      L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0, 0]));
-      const x = c.getContext('2d');
-      x.fillStyle = 'rgba(13,13,13,.6)'; x.fillRect(0, 0, sz.x, sz.y);
-      x.globalCompositeOperation = 'destination-out';
-      this.zs.forEach(z => {
-        const p = m.latLngToContainerPoint([z.lat, z.lng]);
-        const e = m.latLngToContainerPoint([z.lat, z.lng + z.r / (111320 * Math.cos(z.lat * Math.PI / 180))]);
-        x.beginPath(); x.arc(p.x, p.y, Math.max(1, Math.abs(e.x - p.x)), 0, 7); x.fill();
-      });
+    if (f.id === 'gameForm') {
+      const fd = new FormData(f);
+      if (!fd.get('image') || !fd.get('image').size) fd.delete('image');
+      if (S.editing && (!fd.get('html') || !fd.get('html').size)) fd.delete('html');
+      await api(S.editing ? '/api/admin/games/' + S.editing : '/api/admin/games', { method: S.editing ? 'PUT' : 'POST', body: fd });
+      S.editing = null; await loadGames(); toast(t('saved')); renderAdmin();
+    } else if (f.id === 'adminForm') {
+      await api('/api/admin/admins', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tid: f.tid.value }) });
+      toast(t('saved')); renderAdmin();
+    } else if (f.id === 'bcForm') {
+      const r = await api('/api/admin/broadcast', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: f.text.value }) });
+      toast(`${t('bcStarted')} ${r.total}`); f.reset();
     }
-  });
-}
-function limitToZones(m) {
-  const zs = zonesOf(); if (!zs.length) return;
-  defineMask();
-  new L.ZoneMask(zs).addTo(m);
-  const bd = L.latLngBounds([[S.cfg.lat, S.cfg.lng]]);
-  zs.forEach(z => {
-    const dl = z.r / 111320, dn = z.r / (111320 * Math.cos(z.lat * Math.PI / 180));
-    bd.extend([z.lat - dl, z.lng - dn]); bd.extend([z.lat + dl, z.lng + dn]);
-    L.circle([z.lat, z.lng], { radius: z.r, color: '#c9a24a', weight: 2.5, fill: false, interactive: false }).addTo(m)
-      .bindTooltip(z.name, { permanent: true, direction: 'center', className: 'zlabel' });
-  });
-  m.setMaxBounds(bd.pad(0.2)); m.setMinZoom(11);
-}
-
-/* ---- Aniq joylashuv (GPS): Telegram + brauzer, eng aniqini tanlaydi ---- */
-let LMinit = null;
-function askLocation(silent, ms = 12000) {
-  if (silent && geoDenied) return Promise.reject(new Error('GPS ruxsati yo‘q'));
-  const LM = tg && tg.LocationManager;
-  const viaLM = () => new Promise((res, rej) => {
-    if (!LM || typeof LM.init !== 'function') return rej(new Error('Telegram GPS mavjud emas'));
-    let settled = false;
-    const timer = setTimeout(() => { if (!settled) { settled = true; rej(new Error('GPS javobi kelmadi')); } }, ms);
-    try { (LMinit || (LMinit = new Promise(r => LM.init(r)))).then(() => {
-      if (settled) return;
-      if (!LM.isLocationAvailable) { settled = true; clearTimeout(timer); return rej(new Error('Telegram joylashuv ruxsati yo‘q')); }
-      LM.getLocation(d => {
-        if (settled) return;
-        settled = true; clearTimeout(timer);
-        d && Number.isFinite(d.latitude) && Number.isFinite(d.longitude)
-          ? res({ lat: d.latitude, lng: d.longitude, acc: d.horizontal_accuracy || null })
-          : rej(new Error('Joylashuv aniqlanmadi'));
-      });
-    }); } catch (e) { settled = true; clearTimeout(timer); rej(e); }
-  });
-  const viaWeb = () => new Promise((res, rej) => {
-    if (!navigator.geolocation) return rej(new Error('Brauzer GPS ni qo‘llamaydi'));
-    navigator.geolocation.getCurrentPosition(
-      p => res({ lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy }),
-      e => rej(new Error(e.code === 1 ? 'Joylashuvga ruxsat berilmadi' : e.code === 2 ? 'Joylashuv aniqlanmadi' : 'GPS javobi kechikdi')),
-      { enableHighAccuracy:true, maximumAge:0, timeout:ms });
-  });
-  return viaLM().catch(() => viaWeb()).then(l => {
-    if (!Number.isFinite(l.lat) || !Number.isFinite(l.lng) || Math.abs(l.lat)>90 || Math.abs(l.lng)>180) throw new Error('GPS koordinatasi noto‘g‘ri');
-    return l;
-  }).catch(e => { if (!silent) { locHelp(); toast(e.message); } throw e; });
-}
-function locHelp() {
-  const LM = tg && tg.LocationManager;
-  const msg = "Joylashuvni aniqlab bo‘lmadi. Telefon GPS ni yoqing va Telegram/brauzerga joylashuv ruxsatini bering. GPS ishlamasa, xaritada joriy joyingizni qo‘lda belgilang.";
-  if (LM && tg.showPopup) {
-    try { tg.showPopup({ title:'Joylashuv aniqlanmadi', message:msg, buttons:[{id:'set',type:'default',text:'Sozlamalarni ochish'},{type:'cancel'}] }, id => { if(id==='set' && LM.openSettings) LM.openSettings(); }); return; } catch(e) {}
-  }
-  toast('Joylashuv aniqlanmadi. GPS ruxsatini yoqing yoki mapdan joylashuvingizni belgilang.');
-}
-
-async function revGeo(lat, lng) {
-  try {
-    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&lat=${lat}&lon=${lng}&accept-language=uz`);
-    const j = await r.json(), a = j.address || {};
-    const parts = [a.road || a.pedestrian || a.footway || a.residential, a.house_number, a.neighbourhood || a.suburb || a.quarter, a.village || a.town || a.city || a.city_district].filter(Boolean);
-    return parts.length ? parts.join(', ') : (j.display_name || null);
-  } catch (e) { return null; }
-}
-function openCafe() {
-  const c = S.cfg;
-  sheet(`<h2>${esc(c.name)}</h2><div id="map" class="map"></div>
-  <div class="about"><div class="bd">
-  <div class="info" style="border:0">${ic('pin')}<div>${esc(c.address || 'Manzil kiritilmagan')}</div></div>
-  <div class="info">${ic('clock')}<div>${esc(c.hours)}</div></div>
-  ${c.phone ? `<div class="info">${ic('phone')}<a href="tel:${esc(c.phone)}" style="color:var(--fd);font-weight:700">${esc(c.phone)}</a></div>` : ''}
-  <button class="btn" onclick="navTo(${c.lat},${c.lng})">${ic('nav', 18)} Yo'nalish olish</button></div></div>`);
-  loadMaps().then(() => { const m = newMap($('#map'), c, 16); limitToZones(m); L.marker([c.lat, c.lng], { icon: cafeIcon() }).addTo(m); })
-    .catch(() => { $('#map').innerHTML = '<div class="nomap">Xarita yuklanmadi</div>'; });
-}
-const cafeBtn = () => `<button class="btn2" style="margin:0 0 10px" onclick="openCafe()">${ic('pin', 18)} Kafe qayerda? Xaritada ko'rish</button>`;
-
-/* ---------------- BUYURTMA BERISH ---------------- */
-let P = {}, PM = {};
-function sheet(html) {
-  $('#sheet').innerHTML = `<div class="sh"><div class="shh"><button class="x" onclick="closeSheet()">${ic('x', 18)}</button></div><div class="shb">${html}</div></div>`;
-  $('#sheet').classList.add('open'); cartBar();
-  if (tg && tg.BackButton) { tg.BackButton.show(); tg.BackButton.offClick(closeSheet); tg.BackButton.onClick(closeSheet); }
-}
-function closeSheet() {
-  clearInterval(S.trk); T = null; PM = {};
-  $('#sheet').classList.remove('open'); $('#sheet').innerHTML = '';
-  if (tg && tg.BackButton) tg.BackButton.hide();
-  cartBar(); go(true);
-}
-function openCheckout() {
-  if (!cartItems().length) return;
-  P = { lat: null, lng: null, cp: [], coins: false };
-  sheet(`<h2>Yetkazib berish manzili</h2><div id="map" class="map"></div>
-  <button class="btn2" style="margin-top:0" onclick="myLoc()">${ic('pin', 18)} Mening joylashuvim</button>
-  <div class="row"><input id="qs" placeholder="Ko'cha yoki joy nomini qidiring"><button class="sm fire" style="margin:0 0 8px;height:46px;flex:none" onclick="searchAddr()">Qidirish</button></div>
-  <div class="hint" id="hint">Xaritadan manzilni belgilang: bosing yoki belgini suring. Aniqroq ko'rish uchun xaritadagi qatlam tugmasidan «Sun'iy yo'ldosh»ni tanlang.</div>
-  <input id="addr" placeholder="Manzil (ko'cha, uy, mo'ljal)">
-  <input id="phone" type="tel" placeholder="Telefon: +998 ..." value="${esc(S.me.phone || localStorage.getItem('phone') || '')}" ${S.me.phone ? 'readonly' : ''}>
-  <input id="phone2" type="tel" placeholder="Qo'shimcha bog'lanish raqami (ixtiyoriy)" value="${esc(S.me.phone2 || '')}">
-  <input id="note" placeholder="Izoh (ixtiyoriy)">
-  <h3>Buyurtmangiz</h3><div id="co"></div>
-  <button id="confirm" class="btn" disabled onclick="placeOrder()">Buyurtmani tasdiqlash</button>`);
-  renderCo();
-  loadMaps().then(initPick).catch(() => { $('#map').innerHTML = '<div class="nomap">Xarita yuklanmadi.<br>«Mening joylashuvim» tugmasi orqali manzilni yuboring.</div>'; });
-}
-function coCalc() {
-  const sub = cartSub(), me = S.menu.me || {}, coin = (S.menu.fx || {}).coin || { cv: 20, maxp: 50 };
-  let disc = 0;
-  (me.coupons || []).forEach(c => { if (c.kind === 'percent' && (P.cp || []).includes(c.id)) disc = Math.round(sub * c.value / 100); });
-  let cu = 0; if (P.coins) cu = Math.max(0, Math.min(me.coins || 0, Math.floor(Math.floor((sub - disc) * coin.maxp / 100) / coin.cv)));
-  return { sub, disc, cu, cv: cu * coin.cv, fee: S.cfg.deliveryFee };
-}
-function togCp(id) {
-  P.cp = P.cp || []; const cs = S.menu.me.coupons, c = cs.find(x => x.id === id);
-  if (P.cp.includes(id)) P.cp = P.cp.filter(x => x !== id);
-  else { if (c.kind === 'percent') P.cp = P.cp.filter(x => (cs.find(y => y.id === x) || {}).kind !== 'percent'); P.cp.push(id); }
-  renderCo();
-}
-function renderCo() {
-  const it = cartItems();
-  if (!it.length) { closeSheet(); return; }
-  const m = S.menu.me || {}, c = coCalc(); P.cp = (P.cp || []).filter(id => (m.coupons || []).some(x => x.id === id));
-  const cps = m.coupons || [];
-  $('#co').innerHTML = it.map(x => `<div class="coi"><div style="flex:1">${esc(x.p.name)}<br><small style="color:var(--mut)">${money(unitP(x.p))}</small></div><div class="qty"><button onclick="addCart('${x.p.id}',-1)">−</button><span>${x.q}</span><button onclick="addCart('${x.p.id}',1)">+</button></div></div>`).join('') +
-    (cps.length || m.coins ? `<div class="cpn"><b>Kupon va tangalar</b><div class="cpb">${cps.map(k => `<button class="cp ${(P.cp || []).includes(k.id) ? 'on' : ''}" onclick="togCp('${k.id}')">${esc(k.label)}</button>`).join('')}${m.coins ? `<button class="cp ${P.coins ? 'on' : ''}" onclick="P.coins=!P.coins;renderCo()">${m.coins} tanga ishlatish</button>` : ''}</div></div>` : '') +
-    `${boxInfo(c.sub)}<div class="line"><span>Taomlar</span><span>${money(c.sub)}</span></div>${c.disc ? `<div class="line"><span>Kupon chegirmasi</span><span>−${money(c.disc)}</span></div>` : ''}${c.cu ? `<div class="line"><span>Tanga (${c.cu} ta)</span><span>−${money(c.cv)}</span></div>` : ''}<div class="line"><span>Yetkazib berish</span><span>${money(c.fee)}</span></div><div class="line t"><span>Jami</span><span>${money(Math.max(0, c.sub - c.disc - c.cv) + c.fee)}</span></div>`;
-  const b = $('#confirm'); if (b) b.disabled = P.lat == null;
-}
-function boxInfo(sub) {
-  const b = (S.menu.fx || {}).box, mn = b && b.min; if (!mn) return '';
-  const ok = sub >= mn;
-  return `<div class="boxb"><b>${ic('gift', 16)} Sirli quti</b><div class="prog"><i style="width:${Math.min(100, sub / mn * 100)}%"></i></div><small>${ok ? 'Quti ochiladi! Sovg‘a keyingi buyurtmangizga qo‘shiladi.' : money(mn - sub) + ' ga ko‘proq buyurtma bering — quti ochiladi'}</small></div>`;
-}
-function initPick() {
-  const A = cafeLL();
-  PM.map = newMap($('#map'), A);
-  limitToZones(PM.map);
-  PM.a = L.marker([A.lat, A.lng], { icon: cafeIcon() }).addTo(PM.map).bindTooltip(S.cfg.name);
-  PM.map.on('click', e => setB(e.latlng.lat, e.latlng.lng));
-}
-function setB(lat, lng) {
-  if (!inZone(lat, lng)) { toast('Bu hududga yetkazib berilmaydi. Faqat: ' + zoneNames()); if (PM.b && P.lat != null) PM.b.setLatLng([P.lat, P.lng]); return; }
-  P.lat = lat; P.lng = lng;
-  const b = $('#confirm'); if (b) b.disabled = false;
-  const h = $('#hint'); if (h) h.textContent = "Manzil belgilandi. Uy raqami va mo'ljalni o'zingiz yozib qo'ying";
-  if (!PM.map) return;
-  if (!PM.b) { PM.b = L.marker([lat, lng], { icon: pinIcon(), draggable: true }).addTo(PM.map); PM.b.on('dragend', () => { const p = PM.b.getLatLng(); setB(p.lat, p.lng); }); }
-  else PM.b.setLatLng([lat, lng]);
-  revGeo(lat, lng).then(a => { const el = $('#addr'); if (el && !el.dataset.manual) el.value = a || `${lat.toFixed(5)}, ${lng.toFixed(5)}`; });
-}
-async function searchAddr() {
-  const q = ($('#qs').value || '').trim(); if (q.length < 3) return toast('Kamida 3 ta harf yozing');
-  const zs = zonesOf(); let vb = '';
-  if (zs.length) { let a = 90, b = 180, c = -90, d = -180; zs.forEach(z => { const dl = z.r / 111320, dn = z.r / (111320 * Math.cos(rad(z.lat))); a = Math.min(a, z.lat - dl); c = Math.max(c, z.lat + dl); b = Math.min(b, z.lng - dn); d = Math.max(d, z.lng + dn); }); vb = `&viewbox=${b},${c},${d},${a}&bounded=1`; }
-  try {
-    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=uz&limit=8&accept-language=uz&q=${encodeURIComponent(q)}${vb}`);
-    const f = (await r.json()).find(x => inZone(+x.lat, +x.lon));
-    if (!f) return toast("Topilmadi. Xaritadan o'zingiz belgilang");
-    if (PM.map) PM.map.setView([+f.lat, +f.lon], 18);
-    setB(+f.lat, +f.lon);
-  } catch (e) { toast('Qidiruv ishlamadi, xaritadan belgilang'); }
-}
-document.addEventListener('input', e => { if (['addr', 'sa'].includes(e.target.id)) e.target.dataset.manual = '1'; });
-function myLoc() {
-  askLocation().then(l => {
-    if (!inZone(l.lat, l.lng)) {
-      const h = $('#hint'); if (h) h.innerHTML = `<b style="color:var(--fd)">Siz hududdan tashqaridasiz.</b> Yetkazib berish hududlari: ${esc(zoneNames())}. Xaritada shu hudud ichidan manzil belgilang.`;
-      toast('Siz hududdan tashqaridasiz'); return;
-    }
-    if (PM.map) { PM.map.setView([l.lat, l.lng], 18); if (PM.acc) PM.acc.remove(); if (l.acc) PM.acc = L.circle([l.lat, l.lng], { radius: l.acc, color: '#c9a24a', weight: 1, fillOpacity: .08, interactive: false }).addTo(PM.map); }
-    setB(l.lat, l.lng);
-    if (l.acc) toast('Aniqlik: ±' + Math.round(l.acc) + ' m');
-  }).catch(() => {
-    const h = $('#hint');
-    if (h) h.innerHTML = '<b>Joylashuv aniqlanmadi.</b> Iltimos, xaritani bosib yoki belgini surib manzilingizni qo‘lda belgilang.';
-    toast('GPS ishlamadi — mapdan joylashuvingizni belgilang');
-  });
-}
-async function placeOrder() {
-  const b = $('#confirm'); b.disabled = true;
-  const phone = $('#phone').value.trim();
-  if (phone.length < 7) { toast('Telefon raqamini kiriting'); b.disabled = false; return; }
-  localStorage.setItem('phone', phone);
-  try {
-    const o = await api('/orders', 'POST', { items: cartItems().map(x => x.p.custom ? { id: x.p.id, qty: x.q, opts: S.custom[x.p.id].opts } : { id: x.p.id, qty: x.q }), coupons: P.cp, useCoins: P.coins, lat: P.lat, lng: P.lng, address: $('#addr').value, phone, note: $('#note').value, phone2: ($('#phone2') || {}).value || '' });
-    S.cart = {}; S.custom = {}; saveCart(); loadMenu().catch(() => {});
-    closeSheet(); toast('Buyurtma qabul qilindi'); S.tab = 'profile'; shell(); go(); openTrack(o.id);
-  } catch (e) { toast(e.message); b.disabled = false; }
-}
-
-/* ---------------- BUYURTMA TAFSILOTI ---------------- */
-let T = null;
-async function openTrack(id) {
-  let o; try { o = await api('/orders/' + id); } catch (e) { return toast(e.message); }
-  sheet(`<h2>Buyurtma #${o.id}</h2><div id="map" class="map"></div><div id="trk"></div>`);
-  T = { id, o, skew: o.now - Date.now() };
-  renderTrk();
-  S.trk = setInterval(refreshTrk, 8000);
-  loadMaps().then(trackMap).catch(() => { const m = $('#map'); if (m) m.innerHTML = '<div class="nomap">Xarita yuklanmadi</div>'; });
-}
-function trackMap() {
-  if (!T) return;
-  const o = T.o, A = cafeLL(), B = { lat: o.lat, lng: o.lng };
-  T.map = newMap($('#map'), A);
-  limitToZones(T.map);
-  L.marker([A.lat, A.lng], { icon: cafeIcon() }).addTo(T.map).bindTooltip(S.cfg.name);
-  L.marker([B.lat, B.lng], { icon: pinIcon() }).addTo(T.map);
-  T.map.fitBounds(L.latLngBounds([[A.lat, A.lng], [B.lat, B.lng]]), { padding: [40, 40] });
-  updCourier();
-}
-/* Kuryerning haqiqiy GPS joylashuvi (taxminiy emas) */
-function updCourier() {
-  if (!T || !T.map) return;
-  const o = T.o, c = o.courier;
-  const live = o.status === 'accepted' && c && c.loc && Date.now() + T.skew - c.loc.t < 60000;
-  if (live) { const ll = [c.loc.lat, c.loc.lng]; if (!T.car) T.car = L.marker(ll, { icon: carIcon(), zIndexOffset: 900 }).addTo(T.map); else T.car.setLatLng(ll); }
-  else if (T.car) { T.car.remove(); T.car = null; }
-}
-async function refreshTrk() {
-  if (!T) return;
-  try { const o = await api('/orders/' + T.id); const ch = stKey(o) !== stKey(T.o); T.o = o; T.skew = o.now - Date.now(); if (ch) renderTrk(); updCourier(); } catch (e) {}
-}
-function renderTrk() {
-  const o = T.o, r = S.mode, k = stKey(o);
-  let label = MSG[k] || ST[k];
-  if (r !== 'customer') label = { new: r === 'admin' ? 'Yangi buyurtma. Kuryerga topshiring' : 'Yangi buyurtma', sent: 'Kuryerlarga yuborilgan. Qabul qilishini kutilmoqda', way: 'Kuryer qabul qildi. Yetkazilmoqda', delivered: 'Yetkazib berildi', cancelled: 'Bekor qilingan' }[k];
-  let btns = '';
-  if (r === 'customer' && ['new', 'accepted'].includes(o.status)) btns = `<button class="btn red" onclick="cancelOrder(${o.id})">Buyurtmani bekor qilish</button>`;
-  if (r === 'courier') {
-    if (o.status === 'new') btns = `<button class="btn" onclick="acceptOrder(${o.id})">Buyurtmani qabul qilish</button>`;
-    else if (o.status === 'accepted' && o.courierId === S.me.id) btns = `<button class="btn" onclick="deliverOrder(${o.id})">${ic('box', 18)} Yetkazib berdim</button><div class="row"><button class="btn2" onclick="courierNav(${o.lat},${o.lng},'y')">${ic('nav', 18)} Yandex</button><button class="btn2" onclick="courierNav(${o.lat},${o.lng},'g')">${ic('nav', 18)} Google</button></div>`;
-  }
-  if (r === 'admin') {
-    if (o.status === 'new' && !o.handedAt) btns += `<button class="btn" onclick="handoff(${o.id})">${ic('box', 18)} Kuryerga topshirish</button>`;
-    if (o.status === 'new' && o.handedAt) btns += `<div class="hint" style="margin-top:8px">Kuryerlarga yuborilgan. Kuryer qabul qilishini kuting.</div>`;
-    if (['new', 'accepted'].includes(o.status)) btns += `<button class="btn red" onclick="cancelOrder(${o.id})">Buyurtmani bekor qilish</button>`;
-    btns += `<button class="btn2 red" onclick="delOrder(${o.id})">${ic('trash', 18)} Buyurtmani bazadan o'chirish</button>`;
-  }
-  $('#trk').innerHTML = `<div class="stb">${ic(STI[k], 24)}<span>${label}</span></div>${courierBox(o)}
-  <div class="oc ${k}"><div class="oh"><b>Holat</b>${pill(o)}</div>
-  <div class="ol">${o.items.map(i => `${esc(i.name)} ×${i.qty}`).join('<br>')}</div>
-  <div class="om">${ic('pin', 13)} ${esc(o.address || 'Xarita nuqtasi')}</div>
-  ${r !== 'customer' ? `<div class="om">${ic('phone', 13)} ${esc(o.userName)} · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div>` : ''}
-  ${r !== 'customer' && o.courierName ? `<div class="om">${ic('bike', 13)} Kuryer: ${esc(o.courierName)}${[o.courierPhone, o.courierPhone2].filter(Boolean).map(p => ` · <a href="tel:${esc(p)}">${esc(p)}</a>`).join('')}</div>` : ''}
-  ${o.note ? `<div class="om">Izoh: ${esc(o.note)}</div>` : ''}
-  <div class="om">${ic('clock', 13)} Berilgan: ${fd(o.createdAt)}</div>
-  ${o.handedAt && r !== 'customer' ? `<div class="om">${ic('box', 13)} Kuryerlarga yuborilgan: ${fd(o.handedAt)}</div>` : ''}
-  ${o.deliveredAt ? `<div class="om">${ic('check', 13)} Yetkazilgan: ${fd(o.deliveredAt)}</div>` : ''}
-  <div class="line"><span>Taomlar</span><span>${money(o.subtotal)}</span></div><div class="line"><span>Yetkazish</span><span>${money(o.delivery)}</span></div><div class="line t"><span>Jami</span><span>${money(o.total)}</span></div>${receiptPanel(o, r === 'admin')}</div>${btns}`;
-  updCourier();
-}
-function cancelOrder(id) { ask('Buyurtmani bekor qilasizmi?', async () => { try { T.o = await api(`/orders/${id}/cancel`, 'POST'); renderTrk(); toast('Buyurtma bekor qilindi'); } catch (e) { toast(e.message); } }); }
-async function acceptOrder(id) {
-  try { T.o = await api(`/courier/orders/${id}/accept`, 'POST'); T.skew = T.o.now - Date.now(); renderTrk(); ensureGeo(true, [id]); toast('Buyurtma qabul qilindi'); } catch (e) { toast(e.message); }
-}
-async function deliverOrder(id) {
-  ask('Buyurtma yetkazildimi?', async () => { try { T.o = await api(`/courier/orders/${id}/delivered`, 'POST'); renderTrk(); toast('Yetkazildi'); } catch (e) { toast(e.message); } });
-}
-/* Kafe buyurtmani kuryerga topshiradi — mijozda "yetkazilmoqda" va kuryer raqami chiqadi */
-function handoff(id) {
-  ask('Buyurtma kuryerga topshirildimi?', async () => {
-    try { const o = await api(`/admin/orders/${id}/handoff`, 'POST'); if (T && T.id === id) { T.o = o; renderTrk(); } toast('Kuryerga topshirildi'); go(true); }
-    catch (e) { toast(e.message); }
-  });
-}
-function delOrder(id) {
-  ask(`Buyurtma #${id} butunlay o'chirilsinmi?`, async () => {
-    try { await api('/admin/orders/' + id, 'DELETE'); if (T && T.id === id) closeSheet(); toast("Buyurtma o'chirildi"); go(true); }
-    catch (e) { toast(e.message); }
-  });
-}
-
-/* ---------------- KURYER ---------------- */
-let geoT = null;
-const zoneBanner = () => S.out ? `<div class="outb">${ic('warn', 22)}<div><b>Siz hududdan tashqaridasiz</b><small>Yetkazib berish hududlari: ${esc(zoneNames())}</small></div></div>` : '';
-function setOut(v) { S.out = v; const z = $('#zb'); if (z) z.innerHTML = zoneBanner(); }
-const checkZone = () => {
-  if (geoLast && Date.now() - geoLast.t < 30000) { setOut(!inZone(geoLast.lat, geoLast.lng)); return Promise.resolve(geoLast); }
-  if (geoDenied || geoT !== null || geoBusy) return Promise.resolve();
-  return askLocation(true).then(l => { setOut(!inZone(l.lat, l.lng)); return l; }).catch(() => {});
-};
-async function courierNav(lat, lng, p) {
-  try {
-    const l = await askLocation(false, 10000);
-    if (!inZone(l.lat,l.lng)) { setOut(true); toast('Siz yetkazib berish hududidan tashqaridasiz'); }
-    openRouteUrl(l.lat,l.lng,lat,lng,p);
-  } catch(e) { chooseNavOrigin(lat,lng,p); }
-}
-let geoBusy = false, geoDenied = false, geoKey = '', geoFail = 0, geoLast = null;
-/* GPS: ruxsat so'rovi har bir yangi buyurtma uchun FAQAT BIR MARTA chiqadi.
-   Ruxsat berilgach joylashuv jimgina yangilanadi; rad etilsa qayta so'ralmaydi.
-   Buyurtma tugagach holat tozalanadi va keyingi yangi buyurtmada yana so'raladi. */
-function stopGeo() { if (geoT !== null) { clearInterval(geoT); geoT = null; } geoBusy = false; geoFail = 0; }
-function ensureGeo(on, ids) {
-  ids = (ids || []).map(String);
-  if (!on) { stopGeo(); geoDenied = false; geoKey = ''; geoLast = null; return; }
-  if (geoT !== null || geoBusy) return;                         // allaqachon ishlayapti
-  if (geoDenied && ids.every(i => geoKey.split(',').includes(i))) return; // shu buyurtmalar uchun qayta so'ramaymiz
-  geoKey = ids.join(','); geoDenied = false; geoFail = 0;
-  const send = async first => {
-    if (geoBusy) return; geoBusy = true;
-    try {
-      const l = await askLocation(true, first ? 12000 : 5000);
-      geoLast = { ...l, t: Date.now() }; geoFail = 0; setOut(!inZone(l.lat, l.lng));
-      api('/courier/location', 'POST', { lat: l.lat, lng: l.lng }).catch(() => {});
-      if (first && geoT === null) geoT = setInterval(() => send(false), 5000);
-    } catch (e) {
-      if (first) { geoDenied = true; stopGeo(); toast('GPS yoqilmadi. Telefon sozlamalaridan joylashuvga ruxsat bering'); }
-      else if (++geoFail >= 4) { geoDenied = true; stopGeo(); }
-    } finally { geoBusy = false; }
-  };
-  send(true);
-}
-async function cNew(silent) {
-  loading(silent);
-  try {
-    const l = await api('/courier/orders?type=new'); if (S.tab !== 'new') return;
-    main(`<div id="zb">${zoneBanner()}</div>` + cafeBtn() + `<h2>Yangi buyurtmalar</h2>` + (l.length ? l.map(o => orderCard(o, `<div class="om">${ic('pin', 13)} ${esc(o.address)}</div>`)).join('') : '<div class="empty">Hozircha yangi buyurtma yo\'q<br>Yangisi kelsa, botdan xabar olasiz.</div>'));
-    if (!silent) checkZone();
-  } catch (e) { toast(e.message); }
-}
-async function cMine(silent) {
-  loading(silent);
-  try {
-    const l = await api('/courier/orders?type=mine'); if (S.tab !== 'mine') return; ensureGeo(l.length > 0, l.map(o => o.id));
-    main(`<div id="zb">${zoneBanner()}</div>` + cafeBtn() + `<h2>Faol buyurtmalarim</h2>` + (l.length ? l.map(o => orderCard(o, `<div class="om">${ic('pin', 13)} ${esc(o.address)}</div>`)).join('') : '<div class="empty">Faol buyurtma yo\'q.<br>«Yangi» bo\'limidan buyurtma qabul qiling.</div>'));
-    if (!silent) checkZone();
-  } catch (e) { toast(e.message); }
-}
-async function cHist(silent) {
-  loading(silent);
-  try {
-    const l = await api('/courier/orders?type=hist'); if (S.tab !== 'hist') return;
-    main(`<h2>Mening tarixim</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(l.reduce((s, o) => s + o.delivery, 0)).replace(" so'm", '')}</b><span>Yetkazish haqi</span></div><div class="stat"><b>${money(l.reduce((s, o) => s + o.total, 0)).replace(" so'm", '')}</b><span>Jami summa</span></div></div>` + (l.length ? l.map(o => orderCard(o)).join('') : '<div class="empty">Hali yetkazilgan buyurtma yo\'q</div>'));
-  } catch (e) { toast(e.message); }
-}
-
-/* ---------------- ADMIN ---------------- */
-const admCard = o => orderCard(o, `<div class="om">${esc(o.userName)} · ${esc(o.phone)}${o.courierName ? ` · Kuryer: ${esc(o.courierName)}` : ''}</div><button class="sm red" style="margin-top:8px" onclick="event.stopPropagation();delOrder(${o.id})">${ic('trash', 15)} Buyurtmani o'chirish</button>`);
-async function aNew(silent) {
-  loading(silent);
-  try {
-    const l = (await api('/admin/orders')).filter(o => ['new', 'accepted'].includes(o.status));
-    if (S.tab !== 'anew') return;
-    const w = o => o.status === 'new' && !o.handedAt;
-    l.sort((a, b) => (w(b) - w(a)) || b.id - a.id);
-    main(`<h2>Yangi buyurtmalar</h2><div class="stats"><div class="stat"><b>${l.filter(w).length}</b><span>Topshirish kerak</span></div><div class="stat"><b>${l.filter(o => o.status === 'new' && o.handedAt).length}</b><span>Kuryer kutilmoqda</span></div><div class="stat"><b>${l.filter(o => o.status === 'accepted').length}</b><span>Yo'lda</span></div></div>` +
-      (l.length ? l.map(admCard).join('') : '<div class="empty">Hozircha yangi buyurtma yo\'q</div>'));
-  } catch (e) { toast(e.message); }
-}
-async function aHist(silent) {
-  loading(silent);
-  try {
-    const l = (await api('/admin/orders')).filter(o => ['delivered', 'cancelled'].includes(o.status)); if (S.tab !== 'ahist') return; const dn = l.filter(o => o.status === 'delivered');
-    main(`<h2>Buyurtmalar tarixi</h2><div class="stats"><div class="stat"><b>${l.length}</b><span>Jami</span></div><div class="stat"><b>${dn.length}</b><span>Yetkazilgan</span></div><div class="stat"><b>${money(dn.reduce((a, o) => a + o.total, 0)).replace(" so'm", '')}</b><span>Daromad</span></div></div>` +
-      (l.length ? l.map(admCard).join('') : '<div class="empty">Tarix hali bo\'sh</div>'));
-  } catch (e) { toast(e.message); }
-}
-async function aProd() {
-  await loadMenu();
-  if (S.tab !== 'aprod') return;
-  const l = S.menu.products.filter(p => !p.set);
-  main(`<h2>Mahsulotlar</h2><button class="btn" style="margin:0 0 10px" onclick="prodForm()">${ic('plus', 18)} Mahsulot qo'shish</button>` +
-    (l.length ? l.map(p => `<div class="ur"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="img" style="width:50px;height:50px;flex:none">${p.image ? `<img src="${esc(IMG(p.image))}">` : catIc(p.category, 24)}</div><div style="min-width:0"><b>${esc(p.name)} <span class="pid">ID ${p.id}</span></b><small>${esc(p.category)} · ${money(p.price)}${p.discount ? ` · -${p.discount}%` : ''}</small></div></div><div style="flex:none"><button class="sm" onclick="prodForm(${p.id})">${ic('edit', 15)}</button><button class="sm red" onclick="delProd(${p.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Mahsulot yo\'q</div>'));
-}
-function prodForm(id) {
-  const p = id ? S.menu.products.find(x => x.id === id) : { name: '', category: '', price: '', discount: 0, description: '', image: '' };
-  const cats = [...new Set(['Salqin ichimlik', 'Issiq ichimlik', 'Fastfood', 'Yengil taom', 'Shirinlik', 'Salat', 'Milliy taom', ...S.menu.products.map(x => x.category)])];
-  sheet(`<h2>${id ? 'Tahrirlash' : 'Yangi mahsulot'}</h2>
-  <img id="pv" class="prev" src="${esc(IMG(p.image))}" style="${p.image ? '' : 'display:none'}">
-  <label>Rasm</label><input type="file" id="pf" accept="image/*" onchange="upImg(this)">
-  <input id="pim" type="hidden" value="${esc(p.image)}">
-  ${id && p.image ? `<button class="sm red" type="button" onclick="clearProdImage(${id})">${ic('trash', 15)} Rasmni o'chirish</button>` : ''}
-  <label>Nomi</label><input id="pn" value="${esc(p.name)}" placeholder="Masalan: Lavash">
-  <label>Turi (tanlang yoki yangisini yozing)</label><input id="pc" list="cl" value="${esc(p.category)}" placeholder="Salqin ichimlik, Fastfood…"><datalist id="cl">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-  <div class="row"><div style="flex:1"><label>Narxi (so'm)</label><input id="pp" type="number" inputmode="numeric" value="${esc(p.price)}"></div><div style="flex:1"><label>Chegirma %</label><input id="pd" type="number" inputmode="numeric" value="${esc(p.discount || 0)}"></div></div>
-  <label>Keshbek (tanga %)</label><input id="pcb" type="number" inputmode="numeric" value="${esc(p.cashback || 0)}">
-  <label>Tavsif</label><input id="pds" value="${esc(p.description)}" placeholder="Qisqacha tavsif">
-  <button class="btn" onclick="saveProd(${id || 0})">Saqlash</button>`);
-}
-function upImg(inp) {
-  const f = inp.files[0]; if (!f) return;
-  const img = new Image(), fr = new FileReader();
-  fr.onload = () => { img.onload = async () => {
-    const k = Math.min(1, 700 / Math.max(img.width, img.height)), c = document.createElement('canvas');
-    c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    try { toast('Rasm yuklanmoqda…'); const r = await api('/admin/upload', 'POST', { data: c.toDataURL('image/jpeg', .82) }); $('#pim').value = r.url; const pv = $('#pv'); pv.src = IMG(r.url); pv.style.display = 'block'; toast('Rasm yuklandi'); } catch (e) { toast(e.message); }
-  }; img.src = fr.result; };
-  fr.readAsDataURL(f);
-}
-async function saveProd(id) {
-  const b = { name: $('#pn').value, category: $('#pc').value, price: $('#pp').value, discount: $('#pd').value, cashback: $('#pcb').value, description: $('#pds').value, image: $('#pim').value };
-  try { await api(id ? '/admin/products/' + id : '/admin/products', id ? 'PUT' : 'POST', b); await loadMenu(); closeSheet(); toast('Saqlandi'); aProd(); } catch (e) { toast(e.message); }
-}
-function delProd(id) { ask("Mahsulot o'chirilsinmi? Uning rasmi va aksiyasi ham o'chadi.", async () => { try { await api('/admin/products/' + id, 'DELETE'); aProd(); } catch (e) { toast(e.message); } }); }
-async function clearProdImage(id) { ask("Mahsulot rasmi butunlay o'chirilsinmi?", async () => { try { await api('/admin/products/' + id + '/image', 'DELETE'); $('#pim').value = ''; const pv = $('#pv'); if (pv) { pv.src = ''; pv.style.display = 'none'; } toast("Rasm o'chirildi"); aProd(); } catch (e) { toast(e.message); } }); }
-
-let AFX = null;
-async function aPromo() {
-  await loadMenu();
-  if (S.tab !== 'apromo') return;
-  try {
-    const l = await api('/admin/promos'); AFX = await api('/admin/fx'); G = await api('/admin/gift');
-    if (S.tab !== 'apromo') return;
-    main(`<h2>Maxsus aksiyalar</h2><button class="btn" style="margin:0 0 10px" onclick="openScan()">${ic('scan', 18)} Sovrin kodini skanerlash</button>` + Object.keys(AFX.schema).map((k, i) => `<div class="fxl" onclick="fxForm('${k}')"><div><b>${i + 1}. ${esc(AFX.schema[k].t)}</b><small class="${AFX.vals[k].on ? 'on' : ''}">${AFX.vals[k].on ? 'Faol' : 'O\'chiq'}</small></div>${ic('chev', 18)}</div>`).join('') +
-      `<h2 style="margin-top:18px">Mahsulot aksiyalari</h2><button class="btn" style="margin:0 0 10px" onclick="promoForm()">${ic('plus', 18)} Aksiya qo'shish</button>` +
-      (l.length ? l.map(r => `<div class="ur"><div><b>${esc(r.title)}</b><small>${esc(r.productName)} · -${r.percent}% · ${r.active ? 'Faol' : 'O\'chiq'}</small></div><div style="flex:none"><button class="sm" onclick="togPromo(${r.id})">${r.active ? 'O\'chirish' : 'Yoqish'}</button><button class="sm red" onclick="delPromo(${r.id})">${ic('trash', 15)}</button></div></div>`).join('') : '<div class="empty">Aksiya yo\'q. Biror taomga chegirma bering — u menyu boshida chiqadi.</div>'));
-  } catch (e) { toast(e.message); }
-}
-function fxInput(key, kind, label, v, opts) {
-  const id = 'fx_' + key;
-  if (kind === 'num') return `<label>${esc(label)}</label><input id="${id}" type="number" inputmode="decimal" value="${esc(v)}">`;
-  if (kind === 'text') return `<label>${esc(label)}</label><input id="${id}" value="${esc(v)}">`;
-  if (kind === 'area') return `<label>${esc(label)}</label><textarea id="${id}" rows="7">${esc(v)}</textarea>`;
-  if (kind === 'sel') return `<label>${esc(label)}</label><select id="${id}">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
-  const ps = S.menu.products.filter(p => !p.set);
-  if (kind === 'prod') return `<label>${esc(label)}</label><select id="${id}"><option value="0">— tanlang —</option>${ps.map(p => `<option value="${p.id}" ${p.id === v ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>`;
-  return `<label>${esc(label)}</label><div class="pkl">${ps.map(p => `<label class="pk"><input type="checkbox" class="fxp_${key}" value="${p.id}" ${(v || []).includes(p.id) ? 'checked' : ''}>${esc(p.name)}</label>`).join('') || 'Avval mahsulot qo\'shing'}</div>`;
-}
-function fxForm(k) {
-  const s = AFX.schema[k], v = AFX.vals[k];
-  const au = k === 'auction' ? (() => { const run = v.startedAt && Date.now() < v.startedAt + v.mins * 60000; return `<div class="row"><button class="btn" style="margin-top:0" onclick="fxAu('start')">${run ? 'Qayta boshlash' : 'Teskari narxni boshlash'}</button>${run ? `<button class="btn red" style="margin-top:0" onclick="fxAu('stop')">To'xtatish</button>` : ''}</div><div class="hint">${run ? 'Teskari narx hozir ketyapti.' : 'Avval sozlamani saqlang, keyin boshlang.'}</div>` })() : '';
-  const pr = s.gift ? `<h3 style="margin-top:4px">Sovrinlar</h3>${(G.prizes || []).filter(p => p.kind === s.gift).map(p => `<div class="ur"><div><b>${esc(p.name)}</b><small>${esc(PT[p.type] || p.type)}${p.productId ? ' · ' + esc((S.menu.products.find(x => x.id === p.productId) || {}).name || 'ID ' + p.productId) : ''}${p.value ? ' · ' + p.value : ''} · ${p.hours || 0} soat${s.gift === 'shop' ? ' · ' + p.cost + ' tanga' : ' · ehtimol ' + (p.weight || 1)}</small></div><button class="sm red" onclick="delPrize('${p.id}','${k}')">${ic('trash', 15)}</button></div>`).join('') || '<div class="hint">Hali sovrin yo‘q</div>'}<button class="btn2" style="margin-top:0" onclick="prizeForm('${s.gift}','${k}')">${ic('plus', 18)} Sovrin qo'shish</button><div class="hint" style="margin-top:8px">Sovrin qo‘shgandan so‘ng pastdagi sozlamalarni saqlang.</div>` : '';
-  sheet(`<h2>${esc(s.t)}</h2>${pr}<label class="sw"><input type="checkbox" id="fx_on" ${v.on ? 'checked' : ''}> Yoqilgan</label>${s.f.map(([key, kind, label, , opts]) => fxInput(key, kind, label, v[key], opts)).join('')}<button class="btn" onclick="saveFx('${k}')">Saqlash</button>${au}`);
-}
-async function saveFx(k) {
-  const b = { on: $('#fx_on').checked };
-  AFX.schema[k].f.forEach(([key, kind]) => { b[key] = kind === 'prods' ? [...document.querySelectorAll('.fxp_' + key + ':checked')].map(e => e.value) : $('#fx_' + key).value; });
-  try { await api('/admin/fx/' + k, 'PUT', b); closeSheet(); toast('Saqlandi'); aPromo(); } catch (e) { toast(e.message); }
-}
-async function fxAu(a) { try { await api('/admin/fx/auction/' + a, 'POST'); closeSheet(); toast(a === 'start' ? 'Teskari narx boshlandi' : 'To\'xtatildi'); aPromo(); } catch (e) { toast(e.message); } }
-function promoForm() {
-  sheet(`<h2>Yangi aksiya</h2><label>Mahsulot</label><select id="rp">${S.menu.products.filter(p => !p.set).map(p => `<option value="${p.id}">${esc(p.name)} (${money(p.price)})</option>`).join('')}</select>
-  <label>Aksiya nomi</label><input id="rt" placeholder="Masalan: Kun taomi">
-  <label>Chegirma %</label><input id="rc" type="number" inputmode="numeric" placeholder="20">
-  <button class="btn" onclick="savePromo()">Aksiyani yoqish</button>`);
-}
-async function savePromo() {
-  try { await api('/admin/promos', 'POST', { productId: $('#rp').value, title: $('#rt').value, percent: $('#rc').value }); closeSheet(); toast('Aksiya qo\'shildi'); aPromo(); } catch (e) { toast(e.message); }
-}
-async function togPromo(id) { try { await api(`/admin/promos/${id}/toggle`, 'POST'); aPromo(); } catch (e) { toast(e.message); } }
-function delPromo(id) { ask("Aksiya o'chirilsinmi?", async () => { try { await api('/admin/promos/' + id, 'DELETE'); aPromo(); } catch (e) { toast(e.message); } }); }
-
-async function aUsers() {
-  try {
-    const l = await api('/admin/users'); if (S.tab !== 'ausers') return;
-    const row = u => `<div class="ur"><div><b>${esc(u.name)}</b><small>ID: ${u.id}${u.username ? ' · @' + esc(u.username) : ''}</small></div>${u.fixed ? '<span class="pill">Asosiy admin</span>' : `<select onchange="setRole(${u.id},this.value)"><option value="customer" ${u.role === 'customer' ? 'selected' : ''}>Mijoz</option><option value="courier" ${u.role === 'courier' ? 'selected' : ''}>Kuryer</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option></select>`}</div>`;
-    const staff = l.filter(u => u.role !== 'customer'), cust = l.filter(u => u.role === 'customer');
-    main(`<h2>Xodim qo'shish</h2><input id="uid" type="number" inputmode="numeric" placeholder="Telegram ID raqami"><select id="urole"><option value="courier">Kuryer</option><option value="admin">Admin</option></select><button class="btn" style="margin-top:0" onclick="addUser()">Unvon berish</button>
-    <h3>Xodimlar (${staff.length})</h3>${staff.map(row).join('') || '<div class="empty">Yo\'q</div>'}<h3>Mijozlar (${cust.length})</h3>${cust.map(row).join('') || '<div class="empty">Yo\'q</div>'}`);
-  } catch (e) { toast(e.message); }
-}
-async function addUser() { try { await api('/admin/users', 'POST', { id: $('#uid').value, role: $('#urole').value }); toast('Unvon berildi'); aUsers(); } catch (e) { toast(e.message); } }
-async function setRole(id, role) { try { await api('/admin/users', 'POST', { id: String(id), role }); toast('Yangilandi'); aUsers(); } catch (e) { toast(e.message); aUsers(); } }
-
-let SM = {};
-function aSet() {
-  const c = S.cfg; SM = { zones: JSON.parse(JSON.stringify(c.zones || [])) };
-  main(`<h2>Kafe sozlamalari</h2>
-  <div class="hint">${c.locSet ? 'Kafe belgisini suring yoki xaritani bosing. Qizil nuqtalar — yetkazish hududlari markazi (suring).' : 'Kafe joylashuvi hali belgilanmagan! Xaritada kafe turgan joyni bosing.'}</div>
-  <div id="map" class="map" style="height:340px"></div>
-  <button class="btn2" style="margin-top:0" onclick="setMyLoc()">${ic('pin', 18)} Hozirgi joylashuvim — kafe</button>
-  <h3>Yetkazib berish hududlari</h3><div id="zl"></div>
-  <button class="btn2" style="margin-top:0" onclick="zadd()">${ic('plus', 18)} Hudud qo'shish</button>
-  <h3>Ma'lumotlar</h3>
-  <label>Kafe nomi</label><input id="sn" value="${esc(c.name)}">
-  <label>Manzil (xarita bosilganda avtomatik to'ladi)</label><input id="sa" value="${esc(c.address)}">
-  <label>Telefon</label><input id="sp" type="tel" value="${esc(c.phone)}">
-  <label>Ish vaqti</label><input id="sh" value="${esc(c.hours)}">
-  <label>Yetkazib berish narxi (so'm)</label><input id="sf" type="number" inputmode="numeric" value="${esc(c.deliveryFee)}">
-  <label>Biz haqimizda</label><textarea id="sab" rows="3">${esc(c.about)}</textarea>
-  <button class="btn" onclick="saveSet()">Saqlash</button>`);
-  renderZl();
-  loadMaps().then(() => {
-    const el = $('#map'); if (!el) return;
-    defineMask();
-    if (S.tab !== 'aset') return;
-    SM.map = newMap(el, c, 14);
-    SM.mask = new L.ZoneMask(SM.zones).addTo(SM.map);
-    SM.zg = L.layerGroup().addTo(SM.map);
-    SM.mk = L.marker([c.lat, c.lng], { icon: cafeIcon(), draggable: true, zIndexOffset: 1000 }).addTo(SM.map);
-    SM.mk.on('dragend', () => moveCafe(SM.mk.getLatLng()));
-    SM.map.on('click', e => { SM.mk.setLatLng(e.latlng); moveCafe(e.latlng); });
-    drawZones();
-  }).catch(() => { const el = $('#map'); if (el) el.innerHTML = '<div class="nomap">Xarita yuklanmadi</div>'; });
-}
-function drawZones() {
-  if (!SM.map) return;
-  SM.zg.clearLayers(); SM.zc = [];
-  SM.zones.forEach((z, i) => {
-    const ci = L.circle([z.lat, z.lng], { radius: z.r, color: '#c9a24a', weight: 2.5, fill: false, interactive: false }).addTo(SM.zg);
-    SM.zc[i] = ci;
-    const mk = L.marker([z.lat, z.lng], { icon: L.divIcon({ className: '', html: '<div class="zdot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), draggable: true }).addTo(SM.zg);
-    mk.bindTooltip(z.name, { permanent: true, direction: 'top', offset: [0, -8], className: 'zlabel' });
-    mk.on('drag', () => { const p = mk.getLatLng(); z.lat = p.lat; z.lng = p.lng; ci.setLatLng(p); SM.mask._r(); });
-  });
-  SM.mask.zs = SM.zones; SM.mask._r();
-}
-function renderZl() {
-  $('#zl').innerHTML = SM.zones.map((z, i) => `<div class="ur"><div style="flex:1;min-width:0"><input value="${esc(z.name)}" oninput="SM.zones[${i}].name=this.value" placeholder="Hudud nomi" style="margin-bottom:4px"><label>Radius (metr)</label><input type="number" inputmode="numeric" value="${z.r}" oninput="zr(${i},this.value)" style="margin-bottom:0"></div><button class="sm red" onclick="zdel(${i})">${ic('trash', 15)}</button></div>`).join('');
-}
-function zr(i, v) { SM.zones[i].r = Number(v) || 0; if (SM.zc && SM.zc[i] && SM.zones[i].r > 0) SM.zc[i].setRadius(SM.zones[i].r); if (SM.mask) SM.mask._r(); }
-function zadd() { const c = SM.map ? SM.map.getCenter() : cafeLL(); SM.zones.push({ name: 'Yangi hudud', lat: c.lat, lng: c.lng, r: 1000 }); renderZl(); drawZones(); }
-function zdel(i) { if (SM.zones.length <= 1) return toast('Kamida bitta hudud bo\'lishi kerak'); SM.zones.splice(i, 1); renderZl(); drawZones(); }
-function moveCafe(ll) {
-  SM.pos = { lat: ll.lat, lng: ll.lng };
-  revGeo(ll.lat, ll.lng).then(a => { const el = $('#sa'); if (el && a && !el.dataset.manual) el.value = a; });
-}
-function setMyLoc() {
-  askLocation().then(l => { const ll = L.latLng(l.lat, l.lng); if (SM.mk) { SM.mk.setLatLng(ll); SM.map.setView(ll, 17); } moveCafe(ll); toast('Joylashuv olindi. Saqlashni bosing'); }).catch(() => {});
-}
-async function saveSet() {
-  const pos = SM.pos || (SM.mk ? { lat: SM.mk.getLatLng().lat, lng: SM.mk.getLatLng().lng } : cafeLL());
-  try {
-    S.cfg = fixCfg(await api('/admin/settings', 'PUT', { ...pos, zones: SM.zones, name: $('#sn').value, address: $('#sa').value, phone: $('#sp').value, hours: $('#sh').value, deliveryFee: $('#sf').value, about: $('#sab').value }));
-    toast('Kafe sozlamalari saqlandi'); shell(); aSet();
-  } catch (e) { toast(e.message); }
-}
-
-/* ===== YANGI: QR sovrin, profil, tanga do'koni, operator, skaner ===== */
-let qrP = null;
-const loadQr = () => qrP || (qrP = new Promise((res, rej) => { if (window.QRCode) return res(); const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = () => res(); sc.onerror = () => { qrP = null; rej(); }; document.head.appendChild(sc); }));
-const drawQr = (el, code) => loadQr().then(() => { if (el) { el.innerHTML = ''; new QRCode(el, { text: String(code), width: 170, height: 170, colorDark: '#00352b' }); } }).catch(() => { if (el) el.textContent = ''; });
-const prizeHtml = p => `<div class="qrb"><b>${esc(p.name)}</b><div class="qr" data-qr="${esc(p.code)}"></div><div class="code5">${esc(p.code)}</div><div class="hint">Kafeda adminga ko‘rsating${p.exp ? '. Amal qiladi: ' + fd(p.exp) + ' gacha' : ''}</div></div>`;
-const fillQr = () => document.querySelectorAll('[data-qr]').forEach(e => { if (!e.firstChild) drawQr(e, e.dataset.qr); });
-function prizeQr(code, name) { sheet(`<h2>Sovrin kodingiz</h2>${prizeHtml({ code, name })}<button class="btn" onclick="closeSheet()">Yopish</button>`); fillQr(); }
-
-async function profile(silent) {
-  loading(silent);
-  const me = S.me;
-  try {
-    const [pz, os] = await Promise.all([api('/me/prizes').catch(() => []), api('/orders/mine').catch(() => []), loadMenu().catch(() => {})]);
-    if (S.tab !== 'profile') return;
-    const mm = S.menu.me || {};
-    const act = pz.filter(p => !p.used && (!p.exp || p.exp > Date.now() + S.skew));
-    main(`<h2>Profil</h2><div class="wallet"><div>${ic('user', 30)}<div><b>${esc(me.name)}</b><small>${esc(me.phone || 'Raqam ulanmagan')}</small></div></div><div class="wsm">${mm.coins || 0} tanga</div></div>
-    ${me.phone ? '' : `<button class="btn" style="margin:0 0 8px" onclick="linkPhone()">${ic('phone', 18)} Telegramdan raqamni ulash</button>`}
-    <label>Qo‘shimcha bog‘lanish raqami (ixtiyoriy)</label><div class="row"><input id="p2b" type="tel" placeholder="+998 ..." value="${esc(me.phone2 || '')}"><button class="sm fire" style="margin:0 0 8px;height:46px" onclick="saveP2b()">Saqlash</button></div>
-    ${(mm.gifts || []).map(g => `<div class="giftb">${ic('gift', 16)} Keyingi buyurtmangizga: ${esc(g)}</div>`).join('')}
-    <h3>Sovrinlarim (${act.length})</h3>${act.map(prizeHtml).join('') || '<div class="empty" style="padding:14px">Hozircha sovrin yo‘q</div>'}
-    <h3>Buyurtmalarim (${os.length})</h3>${os.length ? os.map(o => orderCard(o)).join('') : '<div class="empty" style="padding:14px">Hali buyurtma bermagansiz.<br>Menyudan tanlang va birinchi buyurtmangizni bering</div>'}`);
-    fillQr();
-  } catch (e) { toast(e.message); }
-}
-function linkPhone() {
-  if (tg && tg.requestContact) tg.requestContact(ok => { if (!ok) return toast('Ruxsat berilmadi'); toast('Raqam olinmoqda…'); setTimeout(async () => { try { const d = await api('/me'); S.me = d.user; toast('Raqam ulandi'); go(); } catch (e) { toast(e.message); } }, 2500); });
-  else toast('Bu funksiya faqat Telegram ichida ishlaydi');
-}
-async function saveP2b() {
-  const d = ($('#p2b').value || '').replace(/\D/g, ''), p = d.length === 9 ? '+998' + d : d.length === 12 && d.startsWith('998') ? '+' + d : '';
-  if (!p) return toast("Raqam noto'g'ri. Format: +998901234567");
-  try { const r = await api('/me/phone2', 'POST', { phone2: p }); S.me.phone2 = r.phone2; toast('Saqlandi'); } catch (e) { toast(e.message); }
-}
-function openSupport() {
-  sheet(`<h2>Qanday yordam bera olamiz?</h2><div class="hint">Xabaringiz to‘g‘ridan-to‘g‘ri operatorga yetkaziladi.</div><textarea id="sup" rows="5" placeholder="Savol yoki muammoingizni yozing"></textarea><button class="btn" onclick="sendSupport()">${ic('chat', 18)} Yuborish</button>`);
-}
-async function sendSupport() {
-  const t = ($('#sup').value || '').trim(); if (t.length < 2) return toast('Xabar yozing');
-  try { await api('/support', 'POST', { text: t }); closeSheet(); toast('Xabar operatorga yuborildi'); } catch (e) { toast(e.message); }
-}
-async function openShop() {
-  try {
-    const l = await api('/shop'), c = S.menu.me.coins || 0;
-    sheet(`<h2>Tangangizni almashtiring</h2><div class="wallet"><div>${ic('coin', 30)}<div><b>${c} tanga</b><small>Hisobingizda</small></div></div></div>` + (l.map(i => `<div class="fxl" style="cursor:default"><div><b>${esc(i.name)}</b><small>${i.cost} tanga</small></div><button class="sm fire" style="margin:0" ${c < i.cost ? 'disabled' : ''} onclick="buyShop('${i.id}')">Olish</button></div>`).join('') || '<div class="empty">Hozircha sovg‘a yo‘q</div>'));
-  } catch (e) { toast(e.message); }
-}
-function buyShop(id) { ask('Tangalaringiz yechiladi. Davom etamizmi?', async () => { try { const r = await api('/shop/' + id + '/buy', 'POST'); S.menu.me = r.me || S.menu.me; closeSheet(); prizeQr(r.code, r.text || 'Sovg‘a'); } catch (e) { toast(e.message); } }); }
-function askPhoneOnce() { if (S.me.phone || !tg || !tg.requestContact || sessionStorage.getItem('pa')) return; sessionStorage.setItem('pa', 1); sheet(`<div class="fxres">${ic('phone', 56)}<h2>Raqamingizni ulang</h2><p>Buyurtma va sovrinlar uchun Telegram raqamingiz kerak.</p><button class="btn" onclick="closeSheet();linkPhone()">Ruxsat berish</button></div>`); }
-
-/* ---- ADMIN: sovg'a sozlamalari + skaner ---- */
-let G = null, PFK = null;
-const PT = { item: 'Tekin narsa (QR)', discount: 'Chegirma', free: 'Tekin mahsulot', coin: 'Tanga' };
-async function reopenFx(k) { try { G = await api('/admin/gift'); fxForm(k); } catch (e) { toast(e.message); } }
-function prizeForm(k, fk) {
-  PFK = fk || null;
-  const ps = S.menu.products.filter(p => !p.set);
-  sheet(`<h2>Yangi sovrin</h2><label>Sovrin nomi (mijozga ko'rinadi)</label><input id="pz_n" placeholder="Masalan: Choy yoki Lavashga -20%">
-  <label>Turi</label><select id="pz_t" onchange="document.getElementById('pz_v').placeholder=this.value==='discount'?'Chegirma %':this.value==='coin'?'Tanga soni':'Kerak emas'"><option value="item">Tekin narsa (kafeda olinadi, QR kod)</option><option value="discount">Mahsulotga chegirma % (buyurtmada)</option><option value="free">Tekin mahsulot (buyurtmaga qo'shiladi)</option><option value="coin">Tanga</option></select>
-  <input id="pz_v" type="number" placeholder="Kerak emas"><label>Mahsulot (chegirma / tekin mahsulot uchun)</label><select id="pz_p"><option value="0">— tanlang —</option>${ps.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
-  <label>Amal qilish muddati (soat)</label><input id="pz_h" type="number" value="72">
-  ${k === 'shop' ? '<label>Narxi (tanga)</label><input id="pz_c" type="number">' : '<label>Tushish ehtimoli (1, 2, 3…)</label><input id="pz_w" type="number" value="1">'}
-  <button class="btn" onclick="savePrize('${k}')">Saqlash</button>`);
-}
-async function savePrize(k) {
-  try {
-    await api('/admin/prizes', 'POST', { kind: k, name: $('#pz_n').value, type: $('#pz_t').value, value: $('#pz_v').value, productId: $('#pz_p').value, hours: $('#pz_h').value, weight: $('#pz_w') ? $('#pz_w').value : 1, cost: $('#pz_c') ? $('#pz_c').value : 0 });
-    toast('Qo‘shildi');
-    if (PFK) await reopenFx(PFK); else closeSheet();
-  } catch (e) { toast(e.message); }
-}
-function delPrize(id, k) { ask("Sovrin o'chirilsinmi?", async () => { try { await api('/admin/prizes/' + id, 'DELETE'); await reopenFx(k); } catch (e) { toast(e.message); } }); }
-
-function openScan() {
-  sheet(`<h2>Sovrinni tekshirish</h2>${tg && tg.showScanQrPopup ? `<button class="btn" style="margin-top:0" onclick="camScan()">${ic('scan', 18)} Kamera bilan skanerlash</button>` : ''}<label>Yoki 5 xonali kod</label><input id="sc" inputmode="numeric" maxlength="5" placeholder="12345"><button class="btn" onclick="checkCode($('#sc').value)">Tekshirish</button><div id="scr"></div>`);
-}
-function camScan() { tg.showScanQrPopup({ text: 'Mijoz QR kodini ko‘rsating' }, t => { tg.closeScanQrPopup(); $('#sc').value = t; checkCode(t); return true; }); }
-async function checkCode(code) {
-  code = String(code || '').trim();
-  try {
-    const r = await api('/admin/scan', 'POST', { code });
-    $('#scr').innerHTML = `<div class="qrb"><b>${esc(r.name)}</b><div class="hint">Mijoz: ${esc(r.userName || '')}</div><div class="hint">${r.valid ? 'Kod yaroqli' : 'Yaroqsiz: ' + esc(r.reason || '')}</div></div>${r.valid ? `<button class="btn" onclick="redeemCode('${esc(code)}')">${ic('check', 18)} Sovrinni berdim (kodni o‘chirish)</button>` : ''}`;
-  } catch (e) { toast(e.message); }
-}
-async function redeemCode(code) { try { await api('/admin/scan/redeem', 'POST', { code }); closeSheet(); toast('Sovrin berildi, kod yaroqsiz qilindi'); } catch (e) { toast(e.message); } }
+  } catch (err) { toast(err.message); }
+  btn.disabled = false;
+});
 
 boot();
+
 </script>
 </body>
 </html>
