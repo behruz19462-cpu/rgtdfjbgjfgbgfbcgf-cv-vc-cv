@@ -1,0 +1,9 @@
+{
+  "name": "Indecwo — Telegram Games",
+  "short_name": "Indecwo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10131b",
+  "theme_color": "#10131b",
+  "description": "HTML games inside Telegram"
+}
