@@ -1,0 +1,62 @@
+:root {
+  color-scheme: dark;
+  --bg: #12101c;
+  --surface: #1d1a2c;
+  --line: #332e4a;
+  --text: #f1effa;
+  --muted: #a39dbd;
+  --accent: var(--tg-theme-button-color, #ffb02e);
+  --on-accent: var(--tg-theme-button-text-color, #1b1204);
+  --top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; padding: var(--top) 14px calc(24px + env(safe-area-inset-bottom)); }
+header, main { max-width: 720px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+.brand { display: flex; gap: 8px; align-items: center; color: var(--accent); }
+.brand svg { width: 30px; height: 30px; }
+h1 { color: var(--text); font-size: 22px; font-stretch: condensed; letter-spacing: -.02em; }
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg { width: 18px; height: 18px; flex: none; }
+button svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+.wide { width: 100%; }
+
+#langs { display: flex; padding: 3px; gap: 2px; background: var(--surface); border-radius: 10px; }
+#langs button { min-height: 30px; padding: 0 9px; font-size: 12px; background: none; color: var(--muted); border-radius: 8px; }
+#langs button[aria-pressed="true"] { background: var(--line); color: var(--text); }
+
+#adminToggle { margin-bottom: 12px; }
+form { display: grid; gap: 12px; padding: 14px; margin-bottom: 16px; background: var(--surface); border-radius: 14px; }
+label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+input, textarea, select { width: 100%; padding: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font-size: 16px; }
+
+nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; }
+nav button { flex: none; min-height: 34px; }
+nav button[aria-pressed="false"] { background: var(--surface); color: var(--muted); }
+#status { color: var(--muted); text-align: center; padding: 8px 0; }
+#status:empty { display: none; }
+#retry { display: flex; margin: 0 auto; }
+
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+/* Cards are shaped like game cartridges */
+.card { display: flex; flex-direction: column; gap: 8px; padding: 14px 8px 8px; background: var(--surface); border-radius: 6px 6px 14px 14px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%); }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--line); }
+.card h2 { font-size: 16px; overflow-wrap: anywhere; }
+.card p { flex: 1; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.meta { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; }
+.meta svg { width: 14px; height: 14px; fill: currentColor; }
+.actions { display: flex; gap: 6px; }
+.actions .play { flex: 1; }
+.actions .ghost { padding: 0 10px; color: #ff7b88; }
+.actions .play svg { fill: currentColor; stroke: none; }
+
+#player { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #000; padding: var(--top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.bar { display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: var(--bg); }
+.bar strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#frame { flex: 1; width: 100%; border: 0; }
