@@ -113,9 +113,7 @@ ru: {
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 // Render backend manzili (oxirida / belgisiz)
-const API_RAW = 'https://rgtdfjbgjfgbgfbcgf-cv-vc-cv.onrender.com';
-// oxiridagi / va /api avtomatik olib tashlanadi
-const API = API_RAW.trim().replace(/\/+$/, '').replace(/\/api$/, '');
+const API = 'https://YOUR-BACKEND.onrender.com';
 const CATS = ['action', 'puzzle', 'arcade', 'race', 'strategy', 'other'];
 const S = { me: null, games: [], view: 'home', q: '', cat: 'all', lang: 'en', playing: null, editing: null };
 const $ = s => document.querySelector(s);
@@ -125,7 +123,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 async function api(path, opts = {}) {
   const r = await fetch(API + path, { ...opts, headers: { 'x-init-data': (tg && tg.initData) || '', ...(opts.headers || {}) } });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((d.error || 'HTTP ' + r.status) + '\n' + API + path);
+  if (!r.ok) throw new Error(d.error || 'HTTP ' + r.status);
   return d;
 }
 function toast(m) {
@@ -138,10 +136,6 @@ async function boot() {
     $('#app').innerHTML = `<div class="center"><div class="logo">🎮</div><h2>Indecwo Hop</h2><p>${t('openTg')}</p></div>`;
     return;
   }
-  if (API.includes('YOUR-BACKEND')) {
-    $('#app').innerHTML = '<div class="center"><div class="logo">⚠️</div><p>index.html ichida API_RAW ga Render manzilini yozing</p></div>';
-    return;
-  }
   tg.ready(); tg.expand();
   try { tg.setHeaderColor('#0f0c29'); tg.setBackgroundColor('#0f0c29'); } catch (e) {}
   try {
@@ -151,7 +145,7 @@ async function boot() {
     render();
     tg.BackButton.onClick(closeGame);
   } catch (e) {
-    $('#app').innerHTML = `<div class="center"><div class="logo">⚠️</div><p style="word-break:break-all">${esc(e.message).replace(/\n/g,'<br>')}</p></div>`;
+    $('#app').innerHTML = `<div class="center"><div class="logo">⚠️</div><p>${esc(e.message)}</p></div>`;
   }
 }
 async function loadGames() { S.games = (await api('/api/games')).games; }
