@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f0c29">
 <title>Indecwo Hop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0f0c29;--card:#1b1740;--card2:#252058;--acc:#7c5cff;--acc2:#22d3ee;--txt:#f3f2ff;--mut:#9a97c4;--red:#ff4d6d}
@@ -63,18 +64,16 @@ label{display:block;font-size:12px;color:var(--mut);margin:2px 0 4px}
 .pbar .t{flex:1;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbar button{background:var(--card2);border:0;color:#fff;border-radius:10px;padding:8px 11px;font-size:14px}
 #player iframe{flex:1;width:100%;border:0;background:#fff}
-.game-loading{padding:24px;text-align:center;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#000c;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 
 </style>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <div id="app"><div class="center"><div class="loader"></div></div></div>
 <div id="player" class="hidden"></div>
 <div id="toast"></div>
-<script>window.APP_CONFIG={API_URL:"https://rgtdfjbgjfgbgfbcgf-cv-vc-cv.onrender.com"};
+<script>
 window.I18N = {
 en: {
  games:'Games',favorites:'Favorites',profile:'Profile',admin:'Admin',search:'Search games...',all:'All',
@@ -113,23 +112,13 @@ ru: {
 </script>
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
-const API = window.APP_CONFIG.API_URL.replace(/\/$/, '');
+// Render backend manzili (oxirida / belgisiz)
+const API = 'https://YOUR-BACKEND.onrender.com';
 const CATS = ['action', 'puzzle', 'arcade', 'race', 'strategy', 'other'];
 const S = { me: null, games: [], view: 'home', q: '', cat: 'all', lang: 'en', playing: null, editing: null };
 const $ = s => document.querySelector(s);
 const t = k => (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-// Persistent per-user cache: game catalogue in localStorage and playable HTML in IndexedDB.
-let CACHE_USER = 'guest';
-const catalogKey = () => `indecwo:catalog:${CACHE_USER}`;
-const historyKey = () => `indecwo:history:${CACHE_USER}`;
-function readCatalog() { try { const x=JSON.parse(localStorage.getItem(catalogKey())||'null'); return x && Array.isArray(x.games) ? x : null; } catch { return null; } }
-function writeCatalog(games) { try { localStorage.setItem(catalogKey(), JSON.stringify({at:Date.now(),games})); } catch {} }
-function rememberPlayed(id) { try { const a=JSON.parse(localStorage.getItem(historyKey())||'[]').filter(x=>x.id!==id); a.unshift({id,at:Date.now()}); localStorage.setItem(historyKey(),JSON.stringify(a.slice(0,100))); } catch {} }
-function openGameDB() { return new Promise((resolve,reject)=>{ if(!('indexedDB' in window)) return resolve(null); const r=indexedDB.open('indecwo-game-cache',1); r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('html'))r.result.createObjectStore('html');}; r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error); }); }
-async function cachedHtml(id) { try { const db=await openGameDB(); if(!db)return null; return await new Promise(resolve=>{const r=db.transaction('html').objectStore('html').get(id);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null);});}catch{return null;} }
-async function storeHtml(id,version,html) { try {const db=await openGameDB();if(!db)return;await new Promise(resolve=>{const tx=db.transaction('html','readwrite');tx.objectStore('html').put({version,html,at:Date.now()},id);tx.oncomplete=resolve;tx.onerror=resolve;});}catch{} }
 
 async function api(path, opts = {}) {
   const r = await fetch(API + path, { ...opts, headers: { 'x-init-data': (tg && tg.initData) || '', ...(opts.headers || {}) } });
@@ -150,11 +139,7 @@ async function boot() {
   tg.ready(); tg.expand();
   try { tg.setHeaderColor('#0f0c29'); tg.setBackgroundColor('#0f0c29'); } catch (e) {}
   try {
-    const hintedId = tg.initDataUnsafe?.user?.id;
-    if (hintedId) CACHE_USER = String(hintedId);
-    try { S.me = await api('/api/me'); localStorage.setItem(`indecwo:me:${CACHE_USER}`, JSON.stringify(S.me)); }
-    catch (networkError) { const savedMe = localStorage.getItem(`indecwo:me:${CACHE_USER}`); if (!savedMe) throw networkError; S.me = JSON.parse(savedMe); }
-    CACHE_USER = String(S.me.user.tid);
+    S.me = await api('/api/me');
     S.lang = S.me.user.lang;
     await loadGames();
     render();
@@ -163,12 +148,7 @@ async function boot() {
     $('#app').innerHTML = `<div class="center"><div class="logo">⚠️</div><p>${esc(e.message)}</p></div>`;
   }
 }
-async function loadGames() {
-  const cached=readCatalog();
-  if(cached){S.games=cached.games;if($('#grid'))$('#grid').innerHTML=gridHTML();}
-  try { const fresh=(await api('/api/games')).games;S.games=fresh;writeCatalog(fresh);if($('#grid'))$('#grid').innerHTML=gridHTML(); }
-  catch(e){if(!cached)throw e;console.warn('Using cached game list',e.message);}
-}
+async function loadGames() { S.games = (await api('/api/games')).games; }
 
 function render() {
   const nav = [['home', '🏠', 'games'], ['fav', '❤️', 'favorites'], ['profile', '👤', 'profile']];
@@ -195,7 +175,7 @@ function gridHTML() {
   }
   if (!l.length) return `<div class="empty">${S.view === 'fav' ? t('noFav') : t('noGames')}</div>`;
   return l.map(g => `<div class="gcard" data-a="open" data-id="${g._id}">
-    <div class="gimg">${g.hasImage ? `<img loading="lazy" src="${API}/api/games/${g._id}/image?v=${g.v}">` : '🎮'}</div>
+    <div class="gimg">${g.imageUrl ? `<img loading="lazy" src="${esc(g.imageUrl)}">` : '🎮'}</div>
     <div class="ginfo"><div class="gtitle">${esc(g.title)}</div>
     <div class="gmeta"><span>▶ ${g.plays}</span><span>${g.liked ? '❤️' : '🤍'} ${g.likes}</span></div></div></div>`).join('');
 }
@@ -252,27 +232,18 @@ async function renderAdmin() {
 }
 
 /* ---------- Player ---------- */
-async function openGame(id) {
+function openGame(id) {
   const g = S.games.find(x => x._id === id); if (!g) return;
   S.playing = g;
   const p = $('#player');
   p.innerHTML = `<div class="pbar"><button data-a="close">←</button><div class="t">${esc(g.title)}</div>
     <button data-a="like" data-id="${g._id}" id="likeBtn">${g.liked ? '❤️' : '🤍'}</button>
     <button data-a="reload">🔄</button><button data-a="fs">⛶</button></div>
-    <div class="game-loading">${t('games')}…</div><iframe style="display:none" allow="fullscreen; autoplay; gyroscope; accelerometer; clipboard-write"
-      sandbox="allow-scripts allow-pointer-lock allow-forms allow-popups allow-modals"></iframe>`;
-  p.classList.remove('hidden'); if(tg)tg.BackButton.show(); rememberPlayed(id);
-  const frame=p.querySelector('iframe'); let saved=null;
-  try {
-    saved=await cachedHtml(id);
-    if(saved && saved.version===String(g.v)){frame.srcdoc=saved.html;frame.style.display='block';p.querySelector('.game-loading')?.remove();}
-    const response=await fetch(`${API}/api/games/${id}/play?v=${encodeURIComponent(g.v)}`,{headers:{'x-init-data':(tg&&tg.initData)||''}});
-    if(!response.ok)throw new Error('Game load failed');
-    const source=await response.text();await storeHtml(id,String(g.v),source);
-    if(!saved || saved.version!==String(g.v))frame.srcdoc=source;
-    frame.style.display='block';p.querySelector('.game-loading')?.remove();
-  } catch(err) { if(!saved)p.querySelector('.game-loading').textContent='Internet bilan ulanishda xatolik. Qayta urinib ko‘ring.'; }
-  api(`/api/games/${id}/count`,{method:'POST'}).then(()=>{g.plays++;writeCatalog(S.games);}).catch(()=>{});
+    <iframe src="${esc(g.htmlUrl)}" allow="fullscreen; autoplay; gyroscope; accelerometer; clipboard-write"
+      sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups allow-modals"></iframe>`;
+  p.classList.remove('hidden');
+  if (tg) tg.BackButton.show();
+  api(`/api/games/${id}/count`, { method: 'POST' }).then(() => { g.plays++; }).catch(() => {});
 }
 function closeGame() {
   $('#player').classList.add('hidden'); $('#player').innerHTML = '';
@@ -289,7 +260,7 @@ document.addEventListener('click', async e => {
     else if (a === 'cat') { S.cat = v; renderMain(); }
     else if (a === 'open') openGame(id);
     else if (a === 'close') closeGame();
-    else if (a === 'reload') { const id=S.playing?._id; if(id){const f=$('#player iframe');if(f)f.srcdoc='';openGame(id);} }
+    else if (a === 'reload') { const f = $('#player iframe'); if (f) f.src = f.src; }
     else if (a === 'fs') {
       const f = $('#player iframe');
       const fn = f.requestFullscreen || f.webkitRequestFullscreen;
@@ -343,6 +314,8 @@ document.addEventListener('submit', async e => {
 });
 
 boot();
+
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 
 </script>
 </body>
