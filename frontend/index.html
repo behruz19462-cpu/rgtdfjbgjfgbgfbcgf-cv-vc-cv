@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>GameHub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 7h14a8 8 0 018 8v4a6 6 0 01-10.5 4h-9A6 6 0 011 19v-4a8 8 0 018-8z"/><path stroke="#12101c" stroke-width="2.5" stroke-linecap="round" d="M9 12v6M6 15h6"/><circle cx="21" cy="13" r="2" fill="#12101c"/><circle cx="25" cy="17" r="2" fill="#12101c"/></svg>
+      <h1>GameHub</h1>
+    </div>
+    <div id="langs" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="uz">UZ</button>
+    </div>
+  </header>
+
+  <main>
+    <button id="adminToggle" class="wide ghost" hidden aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="addGame"></span>
+    </button>
+
+    <form id="adminForm" hidden>
+      <label><span data-i18n="title"></span><input name="title" maxlength="60" required></label>
+      <label><span data-i18n="description"></span><textarea name="description" maxlength="200" rows="3" required></textarea></label>
+      <label><span data-i18n="category"></span><select name="category" required></select></label>
+      <label><span data-i18n="htmlFile"></span><input type="file" name="html" accept=".html,.htm,text/html" required></label>
+      <label><span data-i18n="coverFile"></span><input type="file" name="cover" accept="image/png,image/jpeg,image/webp" required></label>
+      <button class="wide" data-i18n="publish"></button>
+    </form>
+
+    <nav id="filters"></nav>
+    <p id="status" role="status"></p>
+    <button id="retry" class="ghost" data-i18n="retry" hidden></button>
+    <section id="grid"></section>
+  </main>
+
+  <div id="player" hidden>
+    <div class="bar">
+      <button id="exit" class="ghost">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="exit"></span>
+      </button>
+      <strong id="playing"></strong>
+    </div>
+    <iframe id="frame" title="Game" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"></iframe>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
