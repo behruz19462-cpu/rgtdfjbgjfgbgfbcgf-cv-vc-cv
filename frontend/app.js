@@ -1,5 +1,5 @@
 // Set this to your Render backend URL (no trailing slash).
-const API_URL = 'https://YOUR-SERVICE.onrender.com';
+const API_URL = 'https://rgtdfjbgjfgbgfbcgf-cv-vc-cv.onrender.com';
 
 const I18N = {
   en: { all: 'All', arcade: 'Arcade', puzzle: 'Puzzle', action: 'Action', racing: 'Racing', strategy: 'Strategy', play: 'Play', plays: 'Plays', exit: 'Exit', del: 'Delete', confirm: 'Delete this game?', addGame: 'Add game', title: 'Title', description: 'Short description', category: 'Category', htmlFile: 'Game file (.html, up to 5 MB)', coverFile: 'Cover image (PNG, JPEG or WebP, up to 2 MB)', publish: 'Publish game', published: 'Game published', uploading: 'Uploading…', loading: 'Loading games…', empty: 'No games here yet.', retry: 'Try again', auth: 'Open this app from your Telegram bot. If it is already open, close and reopen it.', forbidden: 'Only the admin can do this.', badHtml: 'Choose an .html game file.', badCover: 'Choose a PNG, JPEG or WebP cover up to 2 MB.', tooLarge: 'The file is larger than 5 MB.', invalid: 'Check the fields and try again.', notFound: 'This game no longer exists.', server: 'Server unavailable. Try again in a minute.' },
