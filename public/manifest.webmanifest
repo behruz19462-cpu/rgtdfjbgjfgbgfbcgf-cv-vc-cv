@@ -1,9 +1,0 @@
-{
-  "name": "PLAYROOM HTML Games",
-  "short_name": "PLAYROOM",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#10131b",
-  "theme_color": "#10131b",
-  "icons": []
-}
